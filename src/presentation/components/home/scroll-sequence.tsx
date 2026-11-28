@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { sequence, type SequenceChapter } from "@/presentation/components/home/home-content";
 import styles from "@/presentation/components/home/home.module.css";
+import { smoothScrollTo } from "@/presentation/components/motion/smooth-scroll";
 
 const { frames } = sequence;
 const chapters: readonly SequenceChapter[] = sequence.chapters;
@@ -55,23 +56,29 @@ export function ScrollSequence() {
     const set = window.matchMedia(WIDE).matches ? frames.sets.lg : frames.sets.sm;
     canvas.width = set.width;
     canvas.height = set.height;
+    ctx.imageSmoothingQuality = "high";
 
     const loaded: (HTMLImageElement | undefined)[] = [];
     let cancelled = false;
+    /** Posición en la secuencia (0 … count - 1). */
     let target = 0;
     let drawn = -1;
 
-    /** Dibuja el frame cargado más cercano al pedido. */
-    const draw = () => {
+    /** Frame cargado más cercano al pedido. */
+    const nearest = (want: number) => {
       for (let distance = 0; distance < frames.count; distance++) {
-        const index = loaded[target - distance] ? target - distance : loaded[target + distance] ? target + distance : -1;
-        if (index < 0) continue;
-        if (index !== drawn) {
-          ctx.drawImage(loaded[index]!, 0, 0, canvas.width, canvas.height);
-          drawn = index;
-        }
-        return;
+        if (loaded[want - distance]) return want - distance;
+        if (loaded[want + distance]) return want + distance;
       }
+      return -1;
+    };
+
+    /** Dibuja siempre un frame nítido (sin mezclar frames, que desenfoca el movimiento). */
+    const draw = () => {
+      const index = nearest(Math.round(target));
+      if (index < 0 || index === drawn) return;
+      drawn = index;
+      ctx.drawImage(loaded[index]!, 0, 0, canvas.width, canvas.height);
     };
 
     const load = (index: number) => {
@@ -90,7 +97,7 @@ export function ScrollSequence() {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       target = frames.count - 1;
-      load(target);
+      load(frames.count - 1);
       return () => {
         cancelled = true;
       };
@@ -106,11 +113,11 @@ export function ScrollSequence() {
       const box = section.getBoundingClientRect();
       const progress = clamp(-box.top / (box.height - window.innerHeight));
       // Suavizado por tiempo (no por frame): se siente igual a 60 Hz que a 120 Hz.
-      eased += (progress - eased) * (1 - Math.exp(-(now - last) / 110));
+      eased += (progress - eased) * (1 - Math.exp(-(now - last) / 140));
       last = now;
       if (Math.abs(progress - eased) < 0.0005) eased = progress;
 
-      target = Math.round(clamp(eased / HOLD) * (frames.count - 1));
+      target = clamp(eased / HOLD) * (frames.count - 1);
       draw();
       section.style.setProperty("--progress", eased.toFixed(4));
 
@@ -150,7 +157,15 @@ export function ScrollSequence() {
     if (!section) return;
     const top = section.getBoundingClientRect().top + window.scrollY;
     const span = section.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + span * ((index + 0.4) / chapters.length), behavior: "smooth" });
+    smoothScrollTo(top + span * ((index + 0.4) / chapters.length));
+  };
+
+  /** Clic en el huevo o en la señal: pasa a la siguiente fase y, al final, sigue a la siguiente sección. */
+  const advance = () => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (active < chapters.length - 1) return jump(active + 1);
+    smoothScrollTo(section.getBoundingClientRect().top + window.scrollY + section.offsetHeight);
   };
 
   return (
@@ -171,10 +186,33 @@ export function ScrollSequence() {
             className={MEDIA}
           />
           <canvas ref={canvasRef} aria-hidden className={MEDIA} />
+          {/* Clic o toque sobre el huevo: siguiente fase. El teclado usa la señal de abajo. */}
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden
+            onClick={advance}
+            className="absolute inset-0 cursor-pointer motion-reduce:hidden wide:left-[38%]"
+          />
+          {/* Señal de scroll: mismo gesto en móvil y escritorio. */}
+          <button
+            type="button"
+            onClick={advance}
+            aria-label={active < chapters.length - 1 ? `Siguiente fase: ${chapters[active + 1].nav}` : "Seguir bajando"}
+            className="group absolute bottom-0 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5 rounded-full p-2 text-xs font-bold uppercase tracking-[0.25em] text-charcoal/75 transition-colors hover:text-crimson focus-visible:outline-3 focus-visible:outline-aqua motion-reduce:hidden wide:bottom-6 wide:left-auto wide:right-10 wide:translate-x-0"
+          >
+            {sequence.hint}
+            <span aria-hidden className="grid h-10 w-6 justify-center rounded-full border-2 border-current pt-2">
+              <span className={`${styles.wheel} block h-2 w-1 rounded-full bg-crimson`} />
+            </span>
+            <span aria-hidden className={`${styles.nudge} text-base leading-none`}>
+              ↓
+            </span>
+          </button>
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 wide:h-full wide:justify-center wide:gap-8 wide:pt-24">
-          <div className="relative isolate flex flex-col gap-4 wide:max-w-sm wide:gap-6 xl:wide:max-w-md">
+        <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 wide:h-full wide:justify-center wide:gap-8 wide:pt-24">
+          <div className="pointer-events-auto relative isolate flex flex-col gap-4 wide:max-w-sm wide:gap-6 xl:wide:max-w-md">
             {/* Número de capítulo de fondo: rueda como un contador. */}
             <div
               aria-hidden
@@ -267,7 +305,7 @@ export function ScrollSequence() {
             </ol>
           </div>
 
-          <div className="flex items-end justify-between gap-5 wide:max-w-sm wide:flex-col wide:items-stretch wide:gap-7 xl:wide:max-w-md">
+          <div className="pointer-events-auto flex items-end justify-between gap-5 wide:max-w-sm wide:flex-col wide:items-stretch wide:gap-7 xl:wide:max-w-md">
             {/* Barra de capítulos: cada tramo se llena con el scroll y lleva a su capítulo. */}
             <nav aria-label="Capítulos" className="flex-1 motion-reduce:hidden">
               <ol className="flex gap-2">
@@ -311,16 +349,6 @@ export function ScrollSequence() {
                   →
                 </span>
               </Link>
-              {/* Pista de scroll: solo al inicio. */}
-              <span
-                aria-hidden
-                className={`hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-charcoal/75 transition-opacity duration-500 wide:flex ${
-                  active === 0 ? "" : "opacity-0"
-                }`}
-              >
-                {sequence.hint}
-                <span className={`${styles.nudge} text-base leading-none`}>↓</span>
-              </span>
             </div>
           </div>
         </div>
