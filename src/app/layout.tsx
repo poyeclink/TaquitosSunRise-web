@@ -9,7 +9,7 @@ const leagueSpartan = League_Spartan({
 });
 
 export const metadata: Metadata = {
-  // TODO: definir `metadataBase` cuando se confirme el dominio (docs/brand/05-pendientes.md).
+  metadataBase: new URL("https://thesunrisetaquitos.com"),
   title: {
     default: "Sunrise Taquitos · The homemade way",
     template: "%s · Sunrise Taquitos",
