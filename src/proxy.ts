@@ -11,7 +11,7 @@ const COMING_SOON_PATH = "/coming-soon";
  * - Cualquier otro caso: sitio completo.
  */
 export function proxy(request: NextRequest) {
-  const host = (request.headers.get("host") ?? "").toLowerCase().replace(/:\d+$/, "");
+  const host = requestHost(request);
 
   if (host.endsWith(".vercel.app")) {
     const response = NextResponse.next();
@@ -19,11 +19,27 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  if (OWN_HOSTS.has(host) && process.env.COMING_SOON === "true") {
-    return NextResponse.rewrite(new URL(COMING_SOON_PATH, request.url));
-  }
+  if (!OWN_HOSTS.has(host)) return NextResponse.next();
 
-  return NextResponse.next();
+  const comingSoon = isComingSoonOn();
+  const response = comingSoon
+    ? NextResponse.rewrite(new URL(COMING_SOON_PATH, request.url))
+    : NextResponse.next();
+  // Diagnóstico: permite confirmar con `curl -I` si el deploy está leyendo la variable.
+  response.headers.set("X-Coming-Soon", comingSoon ? "on" : "off");
+  return response;
+}
+
+/** Vercel manda el dominio original en `x-forwarded-host`; `host` queda de respaldo. */
+function requestHost(request: NextRequest) {
+  const raw = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
+  return raw.split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
+}
+
+/** Acepta `true`, `TRUE`, `"true"`, ` true ` o `1`: un typo en el panel de Vercel no debe apagarlo. */
+function isComingSoonOn() {
+  const value = (process.env.COMING_SOON ?? "").trim().replace(/^["']|["']$/g, "").toLowerCase();
+  return value === "true" || value === "1";
 }
 
 export const config = {

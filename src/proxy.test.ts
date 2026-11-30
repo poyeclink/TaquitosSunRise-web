@@ -42,9 +42,28 @@ describe("proxy por dominio", () => {
     },
   );
 
+  it.each(["TRUE", " true ", '"true"', "1"])("tolera COMING_SOON=%j", (value) => {
+    vi.stubEnv("COMING_SOON", value);
+    const response = visit("thesunrisetaquitos.com");
+    expect(rewriteOf(response)).toMatch(/\/coming-soon$/);
+    expect(response.headers.get("x-coming-soon")).toBe("on");
+  });
+
+  it("usa x-forwarded-host cuando viene (así llega el dominio en Vercel)", () => {
+    vi.stubEnv("COMING_SOON", "true");
+    const response = proxy(
+      new NextRequest("https://internal/menu", {
+        headers: { host: "internal", "x-forwarded-host": "thesunrisetaquitos.com" },
+      }),
+    );
+    expect(rewriteOf(response)).toMatch(/\/coming-soon$/);
+  });
+
   it.each(["false", ""])("el dominio propio muestra el sitio si COMING_SOON=%j", (value) => {
     vi.stubEnv("COMING_SOON", value);
-    expect(rewriteOf(visit("thesunrisetaquitos.com"))).toBeNull();
+    const response = visit("thesunrisetaquitos.com");
+    expect(rewriteOf(response)).toBeNull();
+    expect(response.headers.get("x-coming-soon")).toBe("off");
   });
 
   it.each(["taquitos-sun-rise-web.vercel.app", "taquitos-sun-rise-web-git-feat-x.vercel.app"])(
