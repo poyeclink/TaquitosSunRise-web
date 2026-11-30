@@ -38,7 +38,7 @@ export function CateringBand() {
   };
 
   return (
-    <section aria-labelledby="catering-title" className="bg-white px-4 pb-20 sm:pb-28">
+    <section id="catering" aria-labelledby="catering-title" className="bg-white px-4 pb-20 sm:pb-28">
       <div
         className={`${motion.grow} mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] bg-charcoal text-white shadow-[0_2rem_5rem_-2.5rem] shadow-charcoal/70 sm:rounded-[2.5rem] lg:grid-cols-[0.95fr_1.05fr]`}
       >

@@ -80,6 +80,7 @@ export function SmoothScroll() {
 
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || event.defaultPrevented) return; // zoom
+      if (root.dataset.scrollLock) return; // menú móvil abierto: la página no se mueve
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return; // gesto horizontal (carrusel)
       if (insideScroller(event.target, event.deltaY)) return;
       event.preventDefault();

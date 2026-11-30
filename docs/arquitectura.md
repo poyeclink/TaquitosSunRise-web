@@ -39,12 +39,14 @@ src/
     layout.tsx            # html, fuente League Spartan, metadata global
     globals.css           # Tailwind + tokens de marca
     icon.svg, apple-icon.png
+    coming-soon/page.tsx  # portada "Coming Soon" sin header ni footer (ver "Dominios y Coming Soon")
     (site)/               # sitio público: header + footer
       page.tsx            # inicio: hero, misión, visión
       nosotros/page.tsx   # historia, propósito, cocina, comunidad y fundadores
       contacto/           # formulario (Server Action en actions.ts), ubicación y catering
       menu/page.tsx
     # Próximamente: (admin)/ para el panel, api/webhooks/toast/route.ts
+  proxy.ts                # decide qué ve cada dominio (Coming Soon / sitio completo)
   core/
     domain/{shared,menu,restaurant,contact}/
     application/{menu,restaurant,contact}/
@@ -55,6 +57,18 @@ src/
 ```
 
 Alias: `@/*` → `src/*` y `@brand/*` → `brand-assets/*`. Los logos y frases se importan directo desde `brand-assets` (sin copiarlos a `public/`), así hay una sola copia de cada archivo.
+
+## Dominios y Coming Soon
+
+`src/proxy.ts` (el Middleware de Next 16) lee el header `host`:
+
+| Dominio | Qué muestra |
+|---|---|
+| `thesunrisetaquitos.com` y `www.` con `COMING_SOON=true` | `/coming-soon` en cualquier ruta (rewrite: la URL no cambia) |
+| `thesunrisetaquitos.com` y `www.` sin `COMING_SOON` o en `false` | Sitio completo |
+| `*.vercel.app` (producción y previews) | Sitio completo + `X-Robots-Tag: noindex` |
+
+El matcher deja fuera `_next/` y cualquier archivo con extensión, así los assets cargan igual. `COMING_SOON` se cambia en Vercel → Settings → Environment Variables y requiere un redeploy para aplicarse.
 
 ## Cómo agregar una funcionalidad
 
