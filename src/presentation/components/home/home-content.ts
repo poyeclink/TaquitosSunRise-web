@@ -326,3 +326,14 @@ export const closing = {
   icons: [iconoTaco, iconoAguacate, iconoChile, iconoHuevo],
   photo: photos.sharedTable,
 };
+
+/** Película de la marca (alojada fuera del repo). */
+export const film = {
+  eyebrow: "Our film",
+  title: "Watch the sunrise.",
+  text: "Así se ve un buen día en Sunrise Taquitos.",
+  src: "https://static.spotapps.co/website_videos/Sunrise_Taquitos_Film_Vimeo720p30.mp4",
+  label: "Video de Sunrise Taquitos",
+  badge: iconoSol,
+  lettering: { src: fraseGoodTaquitos, alt: "Good taquitos, good days" } satisfies Lettering,
+};

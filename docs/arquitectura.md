@@ -92,7 +92,7 @@ Antes de usar una API de Next.js, revisa la guía en `node_modules/next/dist/doc
 
 | Fase | Qué | Cambio en el código |
 |---|---|---|
-| 1 · Bases (actual) | Sitio, menú vacío con `TODO`, perfil del restaurante | — |
+| 1 · Bases (actual) | Sitio, menú estático con los datos del cliente, perfil del restaurante | — |
 | 2 · Menú desde Toast | Leer menú y precios de la API de menús de Toast | `ToastMenuRepository` + cliente HTTP con autenticación en `infrastructure/toast/`; mapeo Toast → dominio; cambio en `di/container.ts` |
 | 3 · Panel de administración | Login del dueño; disponibilidad, fotos y descripciones | Grupo de rutas `(admin)`, Server Actions, nuevos casos de uso |
 | 4 · Órdenes | Carrito y envío de órdenes a Toast | Entidad `Order`, puerto `OrderGateway`, adaptador de la API de órdenes de Toast |

@@ -194,6 +194,11 @@
     animation: nudge 1.6s ease-in-out infinite;
   }
 
+  /* Rueda del ratón de la señal de scroll: sube, baja y se desvanece. */
+  .wheel {
+    animation: wheel 1.6s ease-in-out infinite;
+  }
+
   .float {
     animation: float 6s ease-in-out infinite;
     animation-delay: var(--delay, 0s);
@@ -271,6 +276,20 @@
 @keyframes nudge {
   50% {
     translate: 0 0.35rem;
+  }
+}
+
+@keyframes wheel {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 0.6rem;
   }
 }
 
