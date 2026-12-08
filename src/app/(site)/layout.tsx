@@ -8,7 +8,7 @@ export default async function SiteLayout({ children }: Readonly<{ children: Reac
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader phone={profile.contact.phone} />
       <main className="flex-1">{children}</main>
       <SiteFooter profile={profile} />
     </>
