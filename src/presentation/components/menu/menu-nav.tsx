@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { menuCopy } from "@/presentation/components/menu/menu-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { menuContent } from "@/presentation/components/menu/menu-content";
 import { smoothScrollTo } from "@/presentation/components/motion/smooth-scroll";
 
 interface NavItem {
@@ -13,7 +14,8 @@ interface NavItem {
  * Chips fijos bajo el header: llevan a cada sección y marcan la que se está viendo.
  * En pantallas angostas se desplazan en horizontal.
  */
-export function MenuNav({ items }: { items: readonly NavItem[] }) {
+export function MenuNav({ items, locale }: { items: readonly NavItem[]; locale: Locale }) {
+  const { menuCopy } = menuContent[locale];
   const navRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(items[0]?.id);

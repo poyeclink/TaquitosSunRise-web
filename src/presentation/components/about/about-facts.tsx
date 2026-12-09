@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
-import { facts } from "@/presentation/components/about/about-content";
+import { aboutContent } from "@/presentation/components/about/about-content";
 import styles from "@/presentation/components/about/about.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
+import { getLocale } from "@/presentation/i18n/locale";
 
 /** Número que cuenta al entrar en pantalla. El valor real queda en texto para lectores y SEO. */
 function Count({ to, from = 0, prefix = "" }: { to: number; from?: number; prefix?: string }) {
@@ -19,7 +20,8 @@ function Count({ to, from = 0, prefix = "" }: { to: number; from?: number; prefi
   );
 }
 
-export function AboutFacts({ foundedYear, pillars }: { foundedYear: number; pillars: readonly string[] }) {
+export async function AboutFacts({ foundedYear, pillars }: { foundedYear: number; pillars: readonly string[] }) {
+  const { facts, aboutUi } = aboutContent[await getLocale()];
   const items = [
     { label: facts.founded.label, value: <Count to={foundedYear} from={foundedYear - 40} />, big: true },
     { label: facts.years.label, value: <Count to={facts.years.value} prefix={facts.years.prefix} />, big: true },
@@ -28,7 +30,7 @@ export function AboutFacts({ foundedYear, pillars }: { foundedYear: number; pill
   ];
 
   return (
-    <section aria-label="Sunrise Taquitos en cifras" className="bg-white px-4 pb-6 pt-10 sm:pt-14">
+    <section aria-label={aboutUi.factsLabel} className="bg-white px-4 pb-6 pt-10 sm:pt-14">
       <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {items.map(({ label, value, big }, index) => (
           <div

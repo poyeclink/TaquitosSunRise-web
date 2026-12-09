@@ -5,20 +5,25 @@ import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import fraseTheHomemadeWay from "@brand/frases/frase-the-homemade-way-blanco.svg";
 import texturaCrimson from "@brand/texturas/textura-crimson.svg";
-import { isCurrent, MENU_LINK, NAV_LINKS } from "@/presentation/components/site-links";
+import type { Locale } from "@/core/domain/shared/locale";
+import { LanguageSwitch } from "@/presentation/components/language-switch";
+import { siteContent } from "@/presentation/components/site-content";
+import { isCurrent, localizeLinks } from "@/presentation/components/site-links";
+import { localizeHref } from "@/presentation/i18n/href";
 
 const PANEL_ID = "menu-movil";
 const pad = (value: number) => String(value).padStart(2, "0");
 
 /** Botón de tres líneas que se convierte en X (móvil y tablet). */
-export function MobileMenuButton({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+export function MobileMenuButton({ open, onToggle, locale }: { open: boolean; onToggle: () => void; locale: Locale }) {
+  const { mobileMenu } = siteContent[locale];
   return (
     <button
       type="button"
       data-menu-button
       aria-expanded={open}
       aria-controls={PANEL_ID}
-      aria-label={open ? "Cerrar navegación" : "Abrir navegación"}
+      aria-label={open ? mobileMenu.close : mobileMenu.open}
       onClick={onToggle}
       className="relative grid size-12 shrink-0 place-items-center rounded-full bg-crimson text-white shadow-lg shadow-crimson/30 transition-transform active:scale-95 lg:hidden"
     >
@@ -49,13 +54,18 @@ export function MobileMenuPanel({
   onClose,
   pathname,
   phone,
+  locale,
 }: {
   open: boolean;
   onClose: () => void;
   pathname: string;
   phone: string | null;
+  locale: Locale;
 }) {
   const panel = useRef<HTMLDivElement>(null);
+  const { mobileMenu, menuLink, navLinks } = siteContent[locale];
+  const links = localizeLinks(locale, navLinks);
+  const menuHref = localizeHref(locale, menuLink.href);
 
   useEffect(() => {
     if (!open) return;
@@ -105,9 +115,9 @@ export function MobileMenuPanel({
       <Image src={texturaCrimson} alt="" fill sizes="100vw" className="-z-10 object-cover" />
 
       <div className="mx-auto flex min-h-full max-w-6xl flex-col px-4 pb-10">
-        <nav aria-label="Principal (móvil)">
+        <nav aria-label={mobileMenu.nav}>
           <ul className="border-t border-white/20">
-            {NAV_LINKS.map(({ href, label }, index) => {
+            {links.map(({ href, label }, index) => {
               const on = isCurrent(pathname, href);
               return (
                 <li
@@ -134,29 +144,36 @@ export function MobileMenuPanel({
           </ul>
         </nav>
 
-        <div className="mt-8 transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none" style={item(NAV_LINKS.length)}>
+        <div className="mt-8 transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none" style={item(links.length)}>
           <Link
-            href={MENU_LINK.href}
+            href={menuHref}
             onClick={onClose}
-            aria-current={pathname === MENU_LINK.href ? "page" : undefined}
+            aria-current={pathname === menuHref ? "page" : undefined}
             className="flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-lg font-bold text-crimson shadow-xl shadow-charcoal/30"
           >
-            {MENU_LINK.label}
+            {menuLink.label}
             <span aria-hidden>→</span>
           </Link>
+          <div className="mt-4 flex justify-center">
+            <LanguageSwitch
+              locale={locale}
+              onClick={onClose}
+              className="inline-flex min-h-12 items-center rounded-full border-2 border-white/70 px-6 text-base font-bold hover:bg-white/10 focus-visible:outline-white"
+            />
+          </div>
           <p className="mt-6 text-center text-sm font-bold uppercase tracking-[0.2em] text-white/85">
             {phone ? (
               <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="underline-offset-4 hover:underline">
-                Llámanos · {phone}
+                {mobileMenu.callUs} · {phone}
               </a>
             ) : (
-              "Est. 1988 · Tex-Mex familiar"
+              mobileMenu.brand
             )}
           </p>
         </div>
 
-        <div className="mt-auto flex justify-center pt-10 transition-opacity duration-700 motion-reduce:transition-none" style={item(NAV_LINKS.length + 1)}>
-          <Image src={fraseTheHomemadeWay} alt="The homemade way" className="h-auto w-52" />
+        <div className="mt-auto flex justify-center pt-10 transition-opacity duration-700 motion-reduce:transition-none" style={item(links.length + 1)}>
+          <Image src={fraseTheHomemadeWay} alt={mobileMenu.letteringAlt} className="h-auto w-52" />
         </div>
       </div>
     </div>

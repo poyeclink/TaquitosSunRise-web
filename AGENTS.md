@@ -31,7 +31,8 @@ Instrucciones para cualquier agente de código (Claude Code, Cursor, Codex, etc.
 | `src/infrastructure/` | Adaptadores (repos estáticos hoy, Toast después) |
 | `src/di/container.ts` | Composition root: conecta casos de uso con adaptadores |
 | `src/presentation/` | Componentes de UI |
-| `src/app/` | Rutas de Next.js |
+| `src/app/[lang]/` | Rutas de Next.js, todas bajo el idioma (`/…` en inglés, `/es/…` en español); `globals.css` e íconos quedan en `src/app/` |
+| `src/presentation/i18n/` | `getLocale`, `localizeHref`/`switchLocaleHref` y metadata por idioma |
 | `docs/arquitectura.md` | Capas, regla de dependencias, caché y hoja de ruta de Toast |
 | `docs/brand/` | Concepto, identidad visual, voz, inventario de assets y pendientes |
 | `docs/referencias/` | Dónde están los archivos fuente (PDF, AI, PSD) y la escena de Blender de la secuencia del home |
@@ -53,6 +54,7 @@ Instrucciones para cualquier agente de código (Claude Code, Cursor, Codex, etc.
 11. **Antes de asumir algo, revisa `docs/brand/05-pendientes.md`.** Si algo no está documentado, pregunta.
 12. **Respeta las capas.** La UI consume casos de uso desde `@/di/container`; nunca importa `src/infrastructure/`. El core no importa Next.js ni React. ESLint lo hace cumplir: no desactives `no-restricted-imports`.
 13. **Colores solo de la paleta de marca.** Tailwind tiene únicamente `crimson`, `charcoal`, `aqua` y `white` (se borró la paleta por defecto en `src/app/globals.css`).
+14. **Todo texto visible va en los módulos de contenido `*.en.ts` / `*.es.ts`** (junto a cada componente; el inglés es el idioma por defecto). Los enlaces internos pasan por `localizeHref`. Excepción: los `<TodoNote>` (notas internas). Ver `docs/arquitectura.md`, "Idiomas (i18n)".
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -1,16 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { aboutHero } from "@/presentation/components/about/about-content";
+import { aboutContent } from "@/presentation/components/about/about-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { PointerField } from "@/presentation/components/motion/pointer-fx";
 import homeStyles from "@/presentation/components/home/home.module.css";
+import { localizeHref } from "@/presentation/i18n/href";
+import { getLocale } from "@/presentation/i18n/locale";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
-export function AboutHero({ foundedYear }: { foundedYear: number }) {
+export async function AboutHero() {
+  const locale = await getLocale();
+  const { aboutHero, aboutUi } = aboutContent[locale];
+
   return (
-    <section aria-labelledby="nosotros-title" className="relative isolate overflow-hidden bg-charcoal text-white">
+    <section aria-labelledby="about-title" className="relative isolate overflow-hidden bg-charcoal text-white">
       {/* Foto del local con parallax; el velo la oscurece hacia el texto. */}
       <div aria-hidden className={`${motion.heroParallax} absolute -inset-y-[10%] inset-x-0 -z-20`}>
         <Image
@@ -40,12 +45,12 @@ export function AboutHero({ foundedYear }: { foundedYear: number }) {
               {aboutHero.eyebrow}
             </p>
 
-            <h1 id="nosotros-title" className="text-balance text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+            <h1 id="about-title" className="text-balance text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
               <span className={`${motion.rise} block`} style={order(1)}>
                 {aboutHero.title}
               </span>
               <span className={`${motion.rise} block`} style={order(2)}>
-                {aboutHero.titleAccent(foundedYear)}
+                {aboutHero.titleAccent}
                 <span aria-hidden className="ml-3 inline-block h-2 w-14 rounded-full bg-aqua align-middle sm:w-20" />
               </span>
             </h1>
@@ -63,19 +68,19 @@ export function AboutHero({ foundedYear }: { foundedYear: number }) {
 
             <div className={`${motion.rise} flex flex-wrap gap-3`} style={order(5)}>
               <a
-                href="#camino"
+                href="#story"
                 className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-white"
               >
-                Nuestro camino
+                {aboutHero.cta}
                 <span aria-hidden className={`${homeStyles.nudge} transition-transform`}>
                   ↓
                 </span>
               </a>
               <Link
-                href="/menu"
+                href={localizeHref(locale, "/menu")}
                 className="inline-flex items-center rounded-full border-2 border-white/70 px-7 py-3.5 text-lg font-bold transition hover:bg-white/10 focus-visible:outline-white"
               >
-                Ver el menú
+                {aboutUi.menuCta}
               </Link>
             </div>
           </div>

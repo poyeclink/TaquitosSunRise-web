@@ -1,38 +1,39 @@
 import type { Metadata } from "next";
 import { getRestaurantProfile } from "@/di/container";
+import { aboutContent } from "@/presentation/components/about/about-content";
 import { AboutClosing } from "@/presentation/components/about/about-closing";
 import { AboutCommunity } from "@/presentation/components/about/about-community";
 import { AboutFacts } from "@/presentation/components/about/about-facts";
-import { AboutFounders } from "@/presentation/components/about/about-founders";
 import { AboutHero } from "@/presentation/components/about/about-hero";
 import { AboutPurpose } from "@/presentation/components/about/about-purpose";
-import { AboutTimeline } from "@/presentation/components/about/about-timeline";
+import { AboutStory } from "@/presentation/components/about/about-story";
 import { KitchenGallery } from "@/presentation/components/about/kitchen-gallery";
 import { ReadProgress } from "@/presentation/components/motion/read-progress";
 import { ScrollBand } from "@/presentation/components/about/scroll-band";
 import { SmoothScroll } from "@/presentation/components/motion/smooth-scroll";
+import { pageMetadata } from "@/presentation/i18n/metadata";
+import { getLocale } from "@/presentation/i18n/locale";
 
-export const metadata: Metadata = {
-  title: "Nosotros",
-  description:
-    "Sunrise Taquitos: comida Tex-Mex hecha en familia desde 1988. Conoce nuestra historia, nuestra cocina y a la familia detrás de cada taquito.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return pageMetadata(locale, "/about", aboutContent[locale].aboutMeta);
+}
 
 export default async function AboutPage() {
-  const profile = await getRestaurantProfile.execute();
+  const locale = await getLocale();
+  const profile = await getRestaurantProfile.execute(locale);
 
   return (
     <>
       <SmoothScroll />
       <ReadProgress />
-      <AboutHero foundedYear={profile.foundedYear} />
+      <AboutHero />
       <AboutFacts foundedYear={profile.foundedYear} pillars={profile.pillars} />
-      <AboutTimeline milestones={profile.milestones} />
+      <AboutStory />
       <AboutPurpose mission={profile.mission} vision={profile.vision} />
       <ScrollBand pillars={profile.pillars} />
-      <KitchenGallery />
+      <KitchenGallery locale={locale} />
       <AboutCommunity />
-      <AboutFounders story={profile.foundersStory} />
       <AboutClosing contact={profile.contact} />
     </>
   );

@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
     // la segunda compresión de next/image sobre los WebP no deje artefactos.
     qualities: [75, 90],
   },
+  // Los slugs eran en español; ahora son iguales en inglés y en español (`/es/about`).
+  async redirects() {
+    return [
+      { source: "/nosotros", destination: "/about", permanent: true },
+      { source: "/contacto", destination: "/contact", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       // Tailwind procesa todo el CSS. Los `.module.css` necesitan su propia regla:

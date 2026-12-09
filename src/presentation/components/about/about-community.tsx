@@ -1,13 +1,16 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { community } from "@/presentation/components/about/about-content";
+import { aboutContent } from "@/presentation/components/about/about-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { Tilt } from "@/presentation/components/motion/pointer-fx";
 import { RevealText } from "@/presentation/components/motion/reveal-text";
 import homeStyles from "@/presentation/components/home/home.module.css";
+import { getLocale } from "@/presentation/i18n/locale";
 
 /** "Cada persona importa: quien llega, quien trabaja y quien vuelve" (manifiesto). */
-export function AboutCommunity() {
+export async function AboutCommunity() {
+  const { community } = aboutContent[await getLocale()];
+
   return (
     <section
       aria-labelledby="comunidad-title"

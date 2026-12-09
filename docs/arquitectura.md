@@ -29,22 +29,23 @@ La regla se **hace cumplir con ESLint** (`no-restricted-imports` en `eslint.conf
 
 ## Flujo de una petición
 
-`/menu` → `app/(site)/menu/page.tsx` → `getPublicMenu.execute()` (de `di/container`) → `MenuRepository.getMenu()` (hoy `StaticMenuRepository`) → `toPublicMenu()` aplica reglas → `<MenuView menu={…} />` renderiza.
+`/menu` → `app/[lang]/(site)/menu/page.tsx` → `getPublicMenu.execute()` (de `di/container`) → `MenuRepository.getMenu()` (hoy `StaticMenuRepository`) → `toPublicMenu()` aplica reglas → `<MenuView menu={…} />` renderiza.
 
 ## Estructura
 
 ```
 src/
   app/
-    layout.tsx            # html, fuente League Spartan, metadata global
     globals.css           # Tailwind + tokens de marca
     icon.svg, apple-icon.png
-    coming-soon/page.tsx  # portada "Coming Soon" sin header ni footer (ver "Dominios y Coming Soon")
-    (site)/               # sitio público: header + footer
-      page.tsx            # inicio: hero, misión, visión
-      nosotros/page.tsx   # historia, propósito, cocina, comunidad y fundadores
-      contacto/           # formulario (Server Action en actions.ts), ubicación y catering
-      menu/page.tsx
+    [lang]/               # `en` | `es` (ver "Idiomas (i18n)")
+      layout.tsx          # html lang, fuente League Spartan, metadata global
+      coming-soon/page.tsx  # portada "Coming Soon" sin header ni footer (ver "Dominios y Coming Soon")
+      (site)/             # sitio público: header + footer
+        page.tsx          # inicio: hero, misión, visión
+        about/page.tsx    # historia de la familia, propósito, cocina y comunidad
+        contact/          # formulario (Server Action en actions.ts), ubicación y catering
+        menu/page.tsx
     # Próximamente: (admin)/ para el panel, api/webhooks/toast/route.ts
   proxy.ts                # decide qué ve cada dominio (Coming Soon / sitio completo)
   core/
@@ -69,6 +70,21 @@ Alias: `@/*` → `src/*` y `@brand/*` → `brand-assets/*`. Los logos y frases s
 | `*.vercel.app` (producción y previews) | Sitio completo + `X-Robots-Tag: noindex` |
 
 El matcher deja fuera `_next/` y cualquier archivo con extensión, así los assets cargan igual. `COMING_SOON` se cambia en Vercel → Settings → Environment Variables y requiere un redeploy para aplicarse.
+
+## Idiomas (i18n)
+
+Inglés por defecto; español opcional. Sin librería: `src/core/domain/shared/locale.ts` define `LOCALES`, `DEFAULT_LOCALE` e `isLocale`.
+
+- **URLs:** el inglés no lleva prefijo (`/`, `/about`, `/menu`, `/contact`); el español lleva `/es` (`/es`, `/es/about`…). Mismos slugs en ambos. `next.config.ts` redirige (308) `/nosotros` → `/about` y `/contacto` → `/contact`.
+- **Proxy (`src/proxy.ts`):** `/en…` → 308 a la URL sin prefijo; `/es…` pasa; lo demás se reescribe a `/en…` (la URL no cambia). Con `COMING_SOON` en el dominio propio se reescribe a `/{es|en}/coming-soon`. En `*.vercel.app` toda respuesta lleva `X-Robots-Tag: noindex`.
+- **Rutas:** todo vive bajo `src/app/[lang]/`. `generateStaticParams` devuelve ambos idiomas (Cache Components lo exige para parámetros raíz; `dynamicParams` no está disponible, así que un `lang` inválido responde 404 vía `getLocale()`).
+- **Leer el idioma:** los Server Components llaman `getLocale()` (`src/presentation/i18n/locale.ts`, usa `next/root-params`). Los Client Components reciben `locale` por prop. `next/root-params` no funciona en Client Components ni en Server Actions (la Server Action del contacto no depende del idioma: devuelve códigos de error).
+- **Enlaces:** todo enlace interno pasa por `localizeHref(locale, href)` (`src/presentation/i18n/href.ts`); `switchLocaleHref` arma el selector de idioma del header y del menú móvil. Los hrefs en los módulos de contenido van sin prefijo.
+- **Textos:** un módulo por idioma junto a cada componente: `X-content.es.ts`, `X-content.en.ts` (mismas claves) y un índice `X-content.ts` con `{ en, es } satisfies Record<Locale, typeof es>`. Header, footer y menú móvil usan `components/site-content.*`. Las fotos usan `photos.en.*` / `photos.es.*` (misma imagen, `alt` distinto).
+- **Agregar un texto:** escríbelo en `X-content.es.ts` y `X-content.en.ts`; el componente lo lee de `content[locale]`. Si falta una clave en un idioma, TypeScript falla.
+- **Metadata:** cada página tiene `generateMetadata` con `pageMetadata()` (`presentation/i18n/metadata.ts`): canónico y `alternates.languages` (`en`, `es`, `x-default`).
+- **Datos del negocio:** `GetRestaurantProfile.execute(locale)` devuelve el perfil en el idioma pedido.
+- **Menú:** los platillos y precios (`sunrise-menu-data.ts`) están en un solo idioma (nombres en inglés, como en el tablero y, después, en Toast). Solo se traduce la interfaz de la página del menú.
 
 ## Cómo agregar una funcionalidad
 

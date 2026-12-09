@@ -1,13 +1,15 @@
 import Image from "next/image";
-import { story } from "@/presentation/components/home/home-content";
+import { homeContent } from "@/presentation/components/home/home-content";
 import { PurposeTabs } from "@/presentation/components/home/purpose-tabs";
 import styles from "@/presentation/components/home/home.module.css";
+import { getLocale } from "@/presentation/i18n/locale";
 
-export function Story({ mission, vision }: { mission: string; vision: string }) {
+export async function Story({ mission, vision }: { mission: string; vision: string }) {
+  const { story, homeUi } = homeContent[await getLocale()];
   const [lead, ...rest] = story.manifesto;
 
   return (
-    <section id="historia" aria-labelledby="historia-title" className="bg-white px-4 py-20 sm:py-28">
+    <section id="story" aria-labelledby="story-title" className="bg-white px-4 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           {/* Collage: fijo en escritorio solo si la pantalla tiene altura suficiente. */}
@@ -47,7 +49,7 @@ export function Story({ mission, vision }: { mission: string; vision: string }) 
 
           <div>
             <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-crimson">{story.eyebrow}</p>
-            <h2 id="historia-title" className="text-balance text-4xl sm:text-5xl lg:text-6xl">
+            <h2 id="story-title" className="text-balance text-4xl sm:text-5xl lg:text-6xl">
               {story.title}
             </h2>
 
@@ -93,10 +95,11 @@ export function Story({ mission, vision }: { mission: string; vision: string }) 
 
         <div className={`${styles.reveal} mt-20 sm:mt-28`}>
           <PurposeTabs
+            title={homeUi.purposeTitle}
             items={[
-              { label: "Misión", text: mission },
-              { label: "Visión", text: vision },
-              { label: "Nuestro porqué", text: story.why },
+              { label: homeUi.mission, text: mission },
+              { label: homeUi.vision, text: vision },
+              { label: homeUi.why, text: story.why },
             ]}
           />
         </div>

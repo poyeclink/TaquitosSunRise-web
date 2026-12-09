@@ -9,7 +9,8 @@ import {
   type ContactField,
   type ContactTopic,
 } from "@/core/domain/contact/contact-message";
-import { errorText, formCopy } from "@/presentation/components/contact/contact-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { contactContent } from "@/presentation/components/contact/contact-content";
 import styles from "@/presentation/components/contact/contact.module.css";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
@@ -40,7 +41,8 @@ const BURST = [0, 45, 90, 135, 180, 225, 270, 315];
 const EMPTY = { name: "", reply: "", message: "" };
 const INITIAL: ContactFormState = { status: "idle" };
 
-export function ContactForm({ action }: { action: ContactFormAction }) {
+export function ContactForm({ action, locale }: { action: ContactFormAction; locale: Locale }) {
+  const { errorText, formCopy, contactUi } = contactContent[locale];
   const [state, formAction, pending] = useActionState(action, INITIAL);
   const [fields, setFields] = useState(EMPTY);
   const [topic, setTopic] = useState<ContactTopic>("general");
@@ -64,7 +66,7 @@ export function ContactForm({ action }: { action: ContactFormAction }) {
     };
     window.addEventListener(PREFILL_EVENT, onPrefill);
     return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
-  }, []);
+  }, [formCopy.topics]);
 
   // Validación en vivo con las mismas reglas que el servidor (dominio).
   const check = validateContactMessage({ ...fields, topic });
@@ -142,7 +144,7 @@ export function ContactForm({ action }: { action: ContactFormAction }) {
       {/* Trampa para bots: invisible para personas y lectores de pantalla. */}
       <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
         <label>
-          No llenar
+          {contactUi.honeypot}
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>

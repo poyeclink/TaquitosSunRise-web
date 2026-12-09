@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import iconoSol from "@brand/iconos/icono-sol.svg";
+import type { Locale } from "@/core/domain/shared/locale";
 import { smoothScrollTo } from "@/presentation/components/motion/smooth-scroll";
+import { siteContent } from "@/presentation/components/site-content";
 
 /** "Volver arriba": el sol sube y gira al pasar el cursor. Devuelve el foco al inicio. */
-export function BackToTop() {
+export function BackToTop({ locale }: { locale: Locale }) {
   const onClick = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) window.scrollTo(0, 0);
@@ -22,7 +24,7 @@ export function BackToTop() {
       <span className="grid size-9 place-items-center rounded-full bg-white transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:rotate-90">
         <Image src={iconoSol} alt="" className="h-auto w-6" />
       </span>
-      Volver arriba
+      {siteContent[locale].backToTop}
     </button>
   );
 }

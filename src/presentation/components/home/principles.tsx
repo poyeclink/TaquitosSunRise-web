@@ -2,24 +2,25 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
-import { principles } from "@/presentation/components/home/home-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { homeContent } from "@/presentation/components/home/home-content";
 import styles from "@/presentation/components/home/home.module.css";
 
-const { items } = principles;
-const STEP = 360 / items.length;
 const pad = (value: number) => String(value).padStart(2, "0");
-
-/** Posición de cada lugar alrededor de la mesa (el primero, arriba). */
-const SEATS = items.map((_, index) => {
-  const angle = ((index * STEP - 90) * Math.PI) / 180;
-  return { left: `${(50 + 50 * Math.cos(angle)).toFixed(2)}%`, top: `${(50 + 50 * Math.sin(angle)).toFixed(2)}%` };
-});
 
 /**
  * "Seis principios, una misma mesa": la lista elige el principio y la mesa gira
  * para traer su lugar al frente. La mesa es decorativa; la lista es el control accesible.
  */
-export function Principles() {
+export function Principles({ locale }: { locale: Locale }) {
+  const { principles } = homeContent[locale];
+  const { items } = principles;
+  const STEP = 360 / items.length;
+  /** Posición de cada lugar alrededor de la mesa (el primero, arriba). */
+  const SEATS = items.map((_, index) => {
+    const angle = ((index * STEP - 90) * Math.PI) / 180;
+    return { left: `${(50 + 50 * Math.cos(angle)).toFixed(2)}%`, top: `${(50 + 50 * Math.sin(angle)).toFixed(2)}%` };
+  });
   // `turns` acumula los pasos girados para que la mesa siempre tome el camino más corto.
   const [{ active, turns }, setState] = useState({ active: 0, turns: 0 });
   const baseId = useId();

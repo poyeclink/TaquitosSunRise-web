@@ -1,11 +1,14 @@
 import Image from "next/image";
-import { personality } from "@/presentation/components/home/home-content";
+import { homeContent } from "@/presentation/components/home/home-content";
 import styles from "@/presentation/components/home/home.module.css";
+import { getLocale } from "@/presentation/i18n/locale";
 
 /** Cinta infinita con la personalidad de la marca. Se pausa al pasar el cursor. */
-export function PersonalityMarquee() {
+export async function PersonalityMarquee() {
+  const { personality, homeUi } = homeContent[await getLocale()];
+
   return (
-    <section aria-label="Nuestra personalidad" className={`${styles.marqueeTrack} overflow-hidden bg-white py-6 sm:py-8`}>
+    <section aria-label={homeUi.marquee} className={`${styles.marqueeTrack} overflow-hidden bg-white py-6 sm:py-8`}>
       <div className={`${styles.marquee}`}>
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12">

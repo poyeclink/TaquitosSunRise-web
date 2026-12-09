@@ -19,7 +19,7 @@ const INTERVAL = 8000;
  * Rota solo mientras está en pantalla; se detiene al pasar el cursor, con foco,
  * cuando la persona elige una pestaña o si prefiere menos movimiento.
  */
-export function StatementSwitch({ items }: { items: readonly Statement[] }) {
+export function StatementSwitch({ items, title }: { items: readonly Statement[]; title: string }) {
   const { active, setActive, tabProps, panelProps } = useTabs(items.length);
   const root = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -74,7 +74,7 @@ export function StatementSwitch({ items }: { items: readonly Statement[] }) {
       <div>
         <div
           role="tablist"
-          aria-label="Misión y visión"
+          aria-label={title}
           className="relative mb-8 inline-grid rounded-full bg-white/10 p-1"
           style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
         >

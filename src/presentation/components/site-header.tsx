@@ -6,9 +6,13 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import logo from "@brand/logos/svg/logo-principal-full-color.svg";
 import iconoSol from "@brand/iconos/icono-sol.svg";
+import type { Locale } from "@/core/domain/shared/locale";
+import { LanguageSwitch } from "@/presentation/components/language-switch";
 import { MobileMenuButton, MobileMenuPanel } from "@/presentation/components/mobile-menu";
 import { Magnetic } from "@/presentation/components/motion/pointer-fx";
-import { isCurrent, MENU_LINK, NAV_LINKS } from "@/presentation/components/site-links";
+import { siteContent } from "@/presentation/components/site-content";
+import { isCurrent, localizeLinks } from "@/presentation/components/site-links";
+import { localizeHref, publicPathname } from "@/presentation/i18n/href";
 
 /** A partir de cuántos px de scroll el header se compacta y puede ocultarse. */
 const COMPACT_AT = 16;
@@ -22,8 +26,11 @@ const HIDE_AFTER = 480;
  *   documento, así el contenido no salta).
  * - En móvil y tablet, botón que abre el menú a pantalla completa.
  */
-export function SiteHeader({ phone }: { phone: string | null }) {
-  const pathname = usePathname();
+export function SiteHeader({ phone, locale }: { phone: string | null; locale: Locale }) {
+  const pathname = publicPathname(usePathname());
+  const { header, menuLink, navLinks } = siteContent[locale];
+  const links = localizeLinks(locale, navLinks);
+  const menuHref = localizeHref(locale, menuLink.href);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -70,21 +77,27 @@ export function SiteHeader({ phone }: { phone: string | null }) {
             <span className="grid size-5 place-items-center rounded-full bg-white">
               <Image src={iconoSol} alt="" className="h-auto w-3.5" />
             </span>
-            Est. 1988 · Tex-Mex familiar
+            {header.brand}
           </p>
-          <p className="text-white/75">Desayunos · Almuerzos · Catering</p>
-          {phone ? (
-            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="transition-colors hover:text-aqua">
-              Llámanos · {phone}
-            </a>
-          ) : (
-            <Link href="/contacto#formulario" className="group flex items-center gap-1.5 transition-colors hover:text-aqua">
-              Escríbenos
-              <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-                →
-              </span>
-            </Link>
-          )}
+          <p className="text-white/75">{header.services}</p>
+          <div className="flex items-center gap-5">
+            <LanguageSwitch
+              locale={locale}
+              className="-my-1 inline-flex h-9 items-center px-2 transition-colors hover:text-aqua"
+            />
+            {phone ? (
+              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="transition-colors hover:text-aqua">
+                {header.callUs} · {phone}
+              </a>
+            ) : (
+              <Link href={localizeHref(locale, "/contact#form")} className="group flex items-center gap-1.5 transition-colors hover:text-aqua">
+                {header.writeUs}
+                <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+                  →
+                </span>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
 
@@ -98,8 +111,8 @@ export function SiteHeader({ phone }: { phone: string | null }) {
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-2">
           <Link
-            href="/"
-            aria-label="Sunrise Taquitos, inicio"
+            href={localizeHref(locale, "/")}
+            aria-label={header.home}
             onClick={() => setMenuOpen(false)}
             className="group shrink-0 rounded-full"
           >
@@ -112,35 +125,35 @@ export function SiteHeader({ phone }: { phone: string | null }) {
             />
           </Link>
 
-          <DesktopNav pathname={pathname} />
+          <DesktopNav pathname={pathname} links={links} label={header.mainNav} />
 
           <div className="flex items-center gap-3">
             {/* En móvil el CTA vive dentro del menú; aquí aparece desde `sm`. */}
             <div className="hidden sm:block">
             <Magnetic>
               <Link
-                href={MENU_LINK.href}
-                aria-current={pathname === MENU_LINK.href ? "page" : undefined}
+                href={menuHref}
+                aria-current={pathname === menuHref ? "page" : undefined}
                 className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-crimson px-6 py-3 font-bold text-white shadow-lg shadow-crimson/25 transition hover:shadow-xl hover:shadow-crimson/35"
               >
                 <span
                   aria-hidden
                   className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/25 transition-[left] duration-700 ease-out group-hover:left-[120%]"
                 />
-                {MENU_LINK.label}
+                {menuLink.label}
                 <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </Link>
             </Magnetic>
             </div>
-            <MobileMenuButton open={menuOpen} onToggle={() => setMenuOpen((value) => !value)} />
+            <MobileMenuButton open={menuOpen} onToggle={() => setMenuOpen((value) => !value)} locale={locale} />
           </div>
         </div>
       </div>
 
       {/* Fuera de la barra principal: su `backdrop-blur` rompería el `position: fixed` del panel. */}
-      <MobileMenuPanel open={menuOpen} onClose={closeMenu} pathname={pathname} phone={phone} />
+      <MobileMenuPanel open={menuOpen} onClose={closeMenu} pathname={pathname} phone={phone} locale={locale} />
     </header>
   );
 }
@@ -160,10 +173,18 @@ function placePill(list: HTMLUListElement | null, pill: HTMLSpanElement | null, 
  * Navegación de escritorio: una pastilla suave se desliza bajo el enlace con el cursor
  * y vuelve a la página actual al salir. Se mueve con estilos directos (sin re-render).
  */
-function DesktopNav({ pathname }: { pathname: string }) {
+function DesktopNav({
+  pathname,
+  links,
+  label,
+}: {
+  pathname: string;
+  links: readonly { href: string; label: string }[];
+  label: string;
+}) {
   const list = useRef<HTMLUListElement>(null);
   const pill = useRef<HTMLSpanElement>(null);
-  const current = NAV_LINKS.findIndex(({ href }) => isCurrent(pathname, href));
+  const current = links.findIndex(({ href }) => isCurrent(pathname, href));
   const moveTo = (index: number) => placePill(list.current, pill.current, index);
 
   useEffect(() => {
@@ -177,14 +198,14 @@ function DesktopNav({ pathname }: { pathname: string }) {
   }, [current]);
 
   return (
-    <nav aria-label="Principal" className="hidden lg:block">
+    <nav aria-label={label} className="hidden lg:block">
       <ul ref={list} onPointerLeave={() => moveTo(current)} className="relative flex items-center gap-1 rounded-full bg-charcoal/[0.04] p-1.5">
         <span
           ref={pill}
           aria-hidden
           className="absolute inset-y-1.5 left-0 rounded-full bg-white opacity-0 shadow-md shadow-charcoal/15 ring-1 ring-charcoal/5 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
         />
-        {NAV_LINKS.map(({ href, label }, index) => {
+        {links.map(({ href, label }, index) => {
           const on = index === current;
           return (
             <li key={href}>

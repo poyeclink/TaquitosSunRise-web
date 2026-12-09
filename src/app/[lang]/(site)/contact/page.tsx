@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
 import { getRestaurantProfile } from "@/di/container";
 import { CateringBand } from "@/presentation/components/contact/catering-band";
+import { contactContent } from "@/presentation/components/contact/contact-content";
 import { ContactHero } from "@/presentation/components/contact/contact-hero";
 import { ContactLocation } from "@/presentation/components/contact/contact-location";
 import { ContactSection } from "@/presentation/components/contact/contact-section";
 import { ReadProgress } from "@/presentation/components/motion/read-progress";
 import { SmoothScroll } from "@/presentation/components/motion/smooth-scroll";
+import { pageMetadata } from "@/presentation/i18n/metadata";
+import { getLocale } from "@/presentation/i18n/locale";
 import { submitContact } from "./actions";
 
-export const metadata: Metadata = {
-  title: "Contacto",
-  description:
-    "Escríbenos, llámanos o visítanos. Preguntas, comentarios y catering de Sunrise Taquitos: comida Tex-Mex hecha en familia desde 1988.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return pageMetadata(locale, "/contact", contactContent[locale].contactMeta);
+}
 
 export default async function ContactPage() {
-  const profile = await getRestaurantProfile.execute();
+  const locale = await getLocale();
+  const profile = await getRestaurantProfile.execute(locale);
 
   return (
     <>
@@ -23,7 +26,7 @@ export default async function ContactPage() {
       <ReadProgress />
       <ContactHero contact={profile.contact} />
       <ContactSection action={submitContact} contact={profile.contact} />
-      <CateringBand />
+      <CateringBand locale={locale} />
       <ContactLocation contact={profile.contact} />
     </>
   );

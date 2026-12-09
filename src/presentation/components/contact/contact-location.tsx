@@ -1,18 +1,20 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import type { CSSProperties } from "react";
 import type { ContactInfo } from "@/core/domain/restaurant/restaurant";
-import { location } from "@/presentation/components/contact/contact-content";
+import { contactContent } from "@/presentation/components/contact/contact-content";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { PointerField, Tilt } from "@/presentation/components/motion/pointer-fx";
 import { RevealText } from "@/presentation/components/motion/reveal-text";
 import { TodoNote } from "@/presentation/components/todo-note";
+import { getLocale } from "@/presentation/i18n/locale";
 
 /**
  * Ubicación: la vista aérea del local con una tarjeta flotante.
  * El botón "Cómo llegar" abre Google Maps solo cuando el perfil trae la dirección.
  */
-export function ContactLocation({ contact }: { contact: ContactInfo }) {
+export async function ContactLocation({ contact }: { contact: ContactInfo }) {
+  const { location, contactUi } = contactContent[await getLocale()];
   const maps = contact.address
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`
     : null;
@@ -60,10 +62,10 @@ export function ContactLocation({ contact }: { contact: ContactInfo }) {
                   href={maps}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${location.pin}: abrir Sunrise Taquitos en Google Maps`}
+                  aria-label={contactUi.pinLink(location.pin)}
                   className={`${motion.float} group flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4 text-sm font-bold text-crimson shadow-xl shadow-charcoal/40 transition hover:scale-105 sm:text-base`}
                 >
-                  <PinLabel />
+                  <PinLabel pin={location.pin} icon={location.pinIcon} />
                   <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
                     ↗
                   </span>
@@ -73,7 +75,7 @@ export function ContactLocation({ contact }: { contact: ContactInfo }) {
                   aria-hidden
                   className={`${motion.float} flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4 text-sm font-bold text-crimson shadow-xl shadow-charcoal/40 sm:text-base`}
                 >
-                  <PinLabel />
+                  <PinLabel pin={location.pin} icon={location.pinIcon} />
                 </span>
               )}
               <span aria-hidden className="h-6 w-0.5 bg-white shadow sm:h-8" />
@@ -98,7 +100,7 @@ export function ContactLocation({ contact }: { contact: ContactInfo }) {
               </div>
             </div>
             <div className="border-t border-charcoal/10 pt-4">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal/75">Horario</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal/75">{contactUi.hours}</p>
               <p className="mt-1 text-lg">{contact.hours ?? <TodoNote>horario del cliente</TodoNote>}</p>
             </div>
             {maps ? (
@@ -127,13 +129,13 @@ export function ContactLocation({ contact }: { contact: ContactInfo }) {
 }
 
 /** Contenido de la etiqueta del pin: ícono de la marca + "Aquí estamos". */
-function PinLabel() {
+function PinLabel({ pin, icon }: { pin: string; icon: StaticImageData }) {
   return (
     <>
       <span className="grid size-7 place-items-center rounded-full bg-crimson/[0.08]">
-        <Image src={location.pinIcon} alt="" className="h-auto w-5" />
+        <Image src={icon} alt="" className="h-auto w-5" />
       </span>
-      {location.pin}
+      {pin}
     </>
   );
 }

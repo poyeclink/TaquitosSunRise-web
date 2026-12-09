@@ -2,16 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { ContactInfo } from "@/core/domain/restaurant/restaurant";
-import { aboutClosing } from "@/presentation/components/about/about-content";
+import { aboutContent } from "@/presentation/components/about/about-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { TodoNote } from "@/presentation/components/todo-note";
+import { localizeHref } from "@/presentation/i18n/href";
+import { getLocale } from "@/presentation/i18n/locale";
 
-/** Cierre: "Tu casa always" y dónde encontrarnos (datos del perfil; TODO si faltan). */
-export function AboutClosing({ contact }: { contact: ContactInfo }) {
+/** Cierre: la frase final de la historia y dónde encontrarnos (datos del perfil; TODO si faltan). */
+export async function AboutClosing({ contact }: { contact: ContactInfo }) {
+  const locale = await getLocale();
+  const { aboutClosing, aboutUi } = aboutContent[locale];
   const visit = [
-    { label: "Dirección", value: contact.address, todo: "dirección del cliente" },
-    { label: "Horario", value: contact.hours, todo: "horario del cliente" },
-    { label: "Teléfono", value: contact.phone, todo: "teléfono del cliente" },
+    { label: aboutUi.address, value: contact.address, todo: "dirección del cliente" },
+    { label: aboutUi.hours, value: contact.hours, todo: "horario del cliente" },
+    { label: aboutUi.phone, value: contact.phone, todo: "teléfono del cliente" },
   ];
 
   return (
@@ -40,7 +44,7 @@ export function AboutClosing({ contact }: { contact: ContactInfo }) {
           </h2>
           <p className="text-xl leading-relaxed sm:text-2xl">{aboutClosing.text}</p>
           <Link
-            href="/menu"
+            href={localizeHref(locale, "/menu")}
             className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-crimson px-8 py-4 text-lg font-bold text-white shadow-lg shadow-crimson/30 transition hover:-translate-y-0.5 hover:shadow-xl"
           >
             {/* Brillo que cruza el botón al pasar el cursor. */}
@@ -48,7 +52,7 @@ export function AboutClosing({ contact }: { contact: ContactInfo }) {
               aria-hidden
               className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/25 transition-[left] duration-700 ease-out group-hover:left-[120%]"
             />
-            Ver el menú
+            {aboutUi.menuCta}
             <span aria-hidden className="transition-transform group-hover:translate-x-1">
               →
             </span>
@@ -60,7 +64,7 @@ export function AboutClosing({ contact }: { contact: ContactInfo }) {
             <span className="grid size-14 place-items-center rounded-full bg-white">
               <Image src={aboutClosing.icon} alt="" className="h-auto w-9" />
             </span>
-            <h3 className="text-sm font-bold uppercase tracking-[0.25em]">Visítanos</h3>
+            <h3 className="text-sm font-bold uppercase tracking-[0.25em]">{aboutUi.visitUs}</h3>
           </div>
           <dl className="grid gap-4">
             {visit.map(({ label, value, todo }, index) => (

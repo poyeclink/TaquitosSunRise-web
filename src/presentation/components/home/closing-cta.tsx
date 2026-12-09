@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { closing } from "@/presentation/components/home/home-content";
+import { homeContent } from "@/presentation/components/home/home-content";
 import styles from "@/presentation/components/home/home.module.css";
+import { localizeHref } from "@/presentation/i18n/href";
+import { getLocale } from "@/presentation/i18n/locale";
 
 /** Posiciones de los íconos decorativos alrededor de la tarjeta final. */
 const SPOTS = [
@@ -12,7 +14,10 @@ const SPOTS = [
   "bottom-[10%] right-[6%]",
 ];
 
-export function ClosingCta() {
+export async function ClosingCta() {
+  const locale = await getLocale();
+  const { closing, homeUi } = homeContent[locale];
+
   return (
     <section aria-labelledby="cierre-title" className="relative isolate overflow-hidden px-4 py-24 sm:py-32">
       <Image src={closing.photo.src} alt="" fill sizes="100vw" quality={90} className="-z-20 object-cover" />
@@ -37,10 +42,10 @@ export function ClosingCta() {
         </h2>
         <p className="text-xl leading-relaxed sm:text-2xl">{closing.text}</p>
         <Link
-          href="/menu"
+          href={localizeHref(locale, "/menu")}
           className="group inline-flex items-center gap-2 rounded-full bg-crimson px-8 py-4 text-lg font-bold text-white shadow-lg shadow-crimson/30 transition hover:-translate-y-0.5 hover:shadow-xl"
         >
-          Ver el menú
+          {homeUi.menuCta}
           <span aria-hidden className="transition-transform group-hover:translate-x-1">
             →
           </span>

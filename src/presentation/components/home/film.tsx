@@ -1,10 +1,13 @@
 import Image from "next/image";
 import { FilmVideo } from "@/presentation/components/home/film-video";
-import { film } from "@/presentation/components/home/home-content";
+import { homeContent } from "@/presentation/components/home/home-content";
 import styles from "@/presentation/components/home/home.module.css";
+import { getLocale } from "@/presentation/i18n/locale";
 
 /** Video de la marca dentro de un marco crimson, con el sol como sello. */
-export function Film() {
+export async function Film() {
+  const { film } = homeContent[await getLocale()];
+
   return (
     <section aria-labelledby="film-title" className="bg-white px-4 py-20 sm:py-28">
       <div className="mx-auto max-w-5xl text-center">

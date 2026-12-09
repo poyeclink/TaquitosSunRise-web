@@ -4,15 +4,14 @@ import { useState } from "react";
 import { priceSelection, type Selection } from "@/core/domain/menu/build-price";
 import type { MenuItem, OptionGroup } from "@/core/domain/menu/menu";
 import { formatMoney } from "@/presentation/format/money";
-import { menuCopy } from "@/presentation/components/menu/menu-content";
-
-const copy = menuCopy.builder;
+import type { Locale } from "@/core/domain/shared/locale";
+import { menuContent } from "@/presentation/components/menu/menu-content";
 
 /** Al empezar, cada grupo de elección única ya trae su primera opción (la base). */
 const initial = (groups: readonly OptionGroup[]): Selection =>
   Object.fromEntries(groups.filter((g) => g.selection === "one").map((g) => [g.id, [g.choices[0].name]]));
 
-const groupHint = (group: OptionGroup, picked: number) => {
+const groupHint = (copy: (typeof menuContent)[Locale]["menuCopy"]["builder"], group: OptionGroup, picked: number) => {
   if (group.included !== undefined && group.extraPrice) {
     const over = picked - group.included;
     return over > 0 ? copy.extra(over, formatMoney(group.extraPrice)) : copy.included(picked, group.included);
@@ -24,7 +23,8 @@ const groupHint = (group: OptionGroup, picked: number) => {
  * Armador interactivo: elegir base, rellenos, toppings y extras con el precio en vivo.
  * Es informativo (no hay carrito); usa la misma regla de precio que el dominio.
  */
-export function TacoBuilder({ items }: { items: readonly MenuItem[] }) {
+export function TacoBuilder({ items, locale }: { items: readonly MenuItem[]; locale: Locale }) {
+  const copy = menuContent[locale].menuCopy.builder;
   const [index, setIndex] = useState(0);
   const [picks, setPicks] = useState<Record<string, Selection>>({});
 
@@ -79,7 +79,7 @@ export function TacoBuilder({ items }: { items: readonly MenuItem[] }) {
         <ol className="grid gap-10">
           {groups.map((group, position) => {
             const picked = selection[group.id] ?? [];
-            const hint = groupHint(group, picked.length);
+            const hint = groupHint(copy, group, picked.length);
             return (
               <li key={group.id}>
                 <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">

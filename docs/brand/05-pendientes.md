@@ -16,10 +16,11 @@ Estos puntos se validan con el cliente o el diseñador antes de usarlos en produ
 - [ ] Ubicación o ubicaciones, horarios, teléfonos y redes sociales.
 - [ ] Menú y precios: hoy salen del PDF del cliente (SEP 2024) en `src/infrastructure/menu/sunrise-menu-data.ts`; el cliente confirmó que siguen vigentes por ahora. Vendrán de Toast POS.
 - [x] Dominio definitivo: `https://thesunrisetaquitos.com` (confirmado por el cliente).
-- [ ] Idioma o idiomas del sitio (EN / ES / bilingüe).
-- [ ] Detalles del servicio de catering (menú, mínimo de personas, anticipación): la página `/contacto` muestra un TODO.
+- [x] Idioma o idiomas del sitio: **inglés por defecto, español opcional** (decidido en dic 2026). Ver `docs/arquitectura.md`, "Idiomas (i18n)". El menú (`sunrise-menu-data.ts`) queda en un solo idioma (nombres en inglés, como en el tablero y, después, en Toast POS) hasta que se decida cómo lo maneja Toast.
+- [ ] Detalles del servicio de catering (menú, mínimo de personas, anticipación): la página `/contact` muestra un TODO.
 - [ ] **Formulario de contacto:** a dónde llegan los mensajes (correo, CRM o Toast). Hoy `UnconfiguredContactInbox` responde "no disponible" y la página ofrece llamar o visitar; no se pierde ningún mensaje en silencio. Al conectarlo: nuevo adaptador en `src/infrastructure/contact/`, credenciales en variables de entorno y cambio en `di/container.ts`.
-- [ ] **Página "Nosotros" (`/nosotros`):** hitos de la línea de tiempo (año, título, texto y foto; hoy solo está la fundación en 1988), e historia y foto de los fundadores. Se cargan en `static-restaurant-repository.ts` (`milestones`, `foundersStory`). Mientras tanto, los hitos y los fundadores usan fotos actuales del negocio como provisionales (`timeline.photos` y `founders.photo` en `about-content.ts`); reemplazarlas cuando lleguen las reales.
+- [x] **Página "Nosotros" (`/about`):** la línea de tiempo y los fundadores se reemplazaron por la historia de la clienta (`docs/brand/06-historia-nosotros.md`, texto tal cual). Nada pendiente. Ojo: las cifras "+35 años" del hero y de las cifras son anteriores a la historia, que dice "más de 30 años"; confirmar con la clienta cuál usar.
+- [ ] **Traducciones al inglés:** los `*.en.ts`, los `alt` en inglés de `photos.ts`, el perfil `en` del restaurante y las descripciones del menú siguen en español como marcador (salvo la historia de "Nosotros").
 
 ## Integración con Toast POS
 

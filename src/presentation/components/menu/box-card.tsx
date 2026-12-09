@@ -4,10 +4,13 @@ import Link from "next/link";
 import { useState } from "react";
 import type { MenuItem } from "@/core/domain/menu/menu";
 import { formatMoney } from "@/presentation/format/money";
-import { menuCopy } from "@/presentation/components/menu/menu-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { menuContent } from "@/presentation/components/menu/menu-content";
+import { localizeHref } from "@/presentation/i18n/href";
 
 /** Box para compartir: con tamaños (20 / 50 / 100) el precio cambia al elegir uno. */
-export function BoxCard({ item }: { item: MenuItem }) {
+export function BoxCard({ item, locale }: { item: MenuItem; locale: Locale }) {
+  const { menuCopy } = menuContent[locale];
   const [size, setSize] = useState(0);
   const variants = item.variants ?? [];
   const price = variants.length ? variants[size].price : item.price;
@@ -44,7 +47,7 @@ export function BoxCard({ item }: { item: MenuItem }) {
           <p aria-live="polite" className="text-4xl font-bold tabular-nums text-crimson">
             {formatMoney(price)}
           </p>
-          <Link href="/contacto" className="text-base font-bold underline decoration-crimson decoration-2 underline-offset-4 hover:text-crimson">
+          <Link href={localizeHref(locale, "/contact")} className="text-base font-bold underline decoration-crimson decoration-2 underline-offset-4 hover:text-crimson">
             {menuCopy.boxes.cta} →
           </Link>
         </div>

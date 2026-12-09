@@ -1,19 +1,29 @@
 import Image, { type StaticImageData } from "next/image";
 import type { MenuItem } from "@/core/domain/menu/menu";
 import { formatMoney } from "@/presentation/format/money";
-import { itemPhotos, menuCopy } from "@/presentation/components/menu/menu-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { menuContent } from "@/presentation/components/menu/menu-content";
 
 /** Etiqueta para lo que solo se sirve los fines de semana (charcoal: aqua no alcanza contraste). */
-function WeekendBadge() {
+function WeekendBadge({ label }: { label: string }) {
   return (
     <span className="rounded-full bg-charcoal px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.12em] text-white">
-      {menuCopy.weekends}
+      {label}
     </span>
   );
 }
 
 /** Tarjetas con foto (o ícono de marca si no hay) y precio en una etiqueta. */
-export function SpecialCards({ items, icon }: { items: readonly MenuItem[]; icon?: StaticImageData }) {
+export function SpecialCards({
+  items,
+  icon,
+  locale,
+}: {
+  items: readonly MenuItem[];
+  icon?: StaticImageData;
+  locale: Locale;
+}) {
+  const { itemPhotos } = menuContent[locale];
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => {
@@ -49,7 +59,8 @@ export function SpecialCards({ items, icon }: { items: readonly MenuItem[]; icon
 }
 
 /** Lista compacta: nombre, línea punteada y precio. */
-export function PriceList({ items }: { items: readonly MenuItem[] }) {
+export function PriceList({ items, locale }: { items: readonly MenuItem[]; locale: Locale }) {
+  const { menuCopy } = menuContent[locale];
   return (
     <ul className="grid gap-x-12 sm:grid-cols-2">
       {items.map((item) => (
@@ -57,7 +68,7 @@ export function PriceList({ items }: { items: readonly MenuItem[] }) {
           <div className="min-w-0">
             <p className="flex flex-wrap items-center gap-2 text-lg font-bold">
               {item.name}
-              {item.weekendsOnly && <WeekendBadge />}
+              {item.weekendsOnly && <WeekendBadge label={menuCopy.weekends} />}
             </p>
             {item.description && <p className="text-sm">{item.description}</p>}
           </div>
@@ -70,7 +81,16 @@ export function PriceList({ items }: { items: readonly MenuItem[] }) {
 }
 
 /** Tabla con una columna por tamaño (Regular / Large / Small, Individual / ½ Galón). */
-export function VariantTable({ items, caption }: { items: readonly MenuItem[]; caption: string }) {
+export function VariantTable({
+  items,
+  caption,
+  locale,
+}: {
+  items: readonly MenuItem[];
+  caption: string;
+  locale: Locale;
+}) {
+  const { menuCopy } = menuContent[locale];
   const columns = [...new Set(items.flatMap((item) => (item.variants ?? []).map((v) => v.label)))];
 
   return (
@@ -100,7 +120,7 @@ export function VariantTable({ items, caption }: { items: readonly MenuItem[]; c
               const variant = item.variants?.find((v) => v.label === label);
               return (
                 <td key={label} className="px-1 py-3 text-right text-base font-bold tabular-nums text-crimson sm:px-4 sm:text-lg">
-                  {variant ? formatMoney(variant.price) : <span aria-label="No disponible">—</span>}
+                  {variant ? formatMoney(variant.price) : <span aria-label={menuCopy.unavailable}>—</span>}
                 </td>
               );
             })}

@@ -1,25 +1,28 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { ContactInfo } from "@/core/domain/restaurant/restaurant";
-import { contactHero, quickCards } from "@/presentation/components/contact/contact-content";
+import { contactContent, type QuickCard } from "@/presentation/components/contact/contact-content";
 import styles from "@/presentation/components/contact/contact.module.css";
 import { RotatingWords } from "@/presentation/components/contact/rotating-words";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { Magnetic, PointerField, Tilt } from "@/presentation/components/motion/pointer-fx";
 import { TodoNote } from "@/presentation/components/todo-note";
+import { getLocale } from "@/presentation/i18n/locale";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** Enlace útil para cada dato: llamar, o abrir la dirección en mapas. */
-function hrefFor(key: (typeof quickCards)[number]["key"], value: string | null) {
+function hrefFor(key: QuickCard["key"], value: string | null) {
   if (!value) return undefined;
   if (key === "phone") return `tel:${value.replace(/[^\d+]/g, "")}`;
   if (key === "address") return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(value)}`;
   return undefined;
 }
 
-export function ContactHero({ contact }: { contact: ContactInfo }) {
+export async function ContactHero({ contact }: { contact: ContactInfo }) {
+  const { contactHero, contactUi, quickCards } = contactContent[await getLocale()];
+
   return (
     <>
     <section aria-labelledby="contacto-title" className="relative isolate overflow-hidden bg-crimson text-white">
@@ -55,11 +58,11 @@ export function ContactHero({ contact }: { contact: ContactInfo }) {
             </p>
             <Magnetic>
               <a
-                href="#formulario"
+                href="#form"
                 className={`${motion.rise} group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:shadow-xl focus-visible:outline-white`}
                 style={order(5)}
               >
-                Escríbenos
+                {contactUi.writeUs}
                 <span aria-hidden className={homeStyles.nudge}>
                   ↓
                 </span>
@@ -112,7 +115,7 @@ export function ContactHero({ contact }: { contact: ContactInfo }) {
     </section>
 
       {/* Tarjetas rápidas: fuera de la sección (que recorta) para montarse sobre su borde. */}
-      <ul aria-label="Datos de contacto" className="relative z-10 mx-auto -mt-32 grid max-w-6xl gap-4 px-4 sm:-mt-28 sm:grid-cols-3 sm:gap-5">
+      <ul aria-label={contactUi.quickCardsLabel} className="relative z-10 mx-auto -mt-32 grid max-w-6xl gap-4 px-4 sm:-mt-28 sm:grid-cols-3 sm:gap-5">
         {quickCards.map((card, index) => {
           const value = contact[card.key];
           const href = hrefFor(card.key, value);

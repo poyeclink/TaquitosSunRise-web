@@ -1,38 +1,41 @@
 import Image from "next/image";
 import type { ContactInfo } from "@/core/domain/restaurant/restaurant";
 import { ContactForm, type ContactFormAction } from "@/presentation/components/contact/contact-form";
-import { formCopy, visitCard } from "@/presentation/components/contact/contact-content";
+import { contactContent } from "@/presentation/components/contact/contact-content";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { RevealText } from "@/presentation/components/motion/reveal-text";
 import { TodoNote } from "@/presentation/components/todo-note";
+import { getLocale } from "@/presentation/i18n/locale";
 
 /** Formulario y, al lado, una tarjeta fija con los datos para visitarnos. */
-export function ContactSection({ action, contact }: { action: ContactFormAction; contact: ContactInfo }) {
+export async function ContactSection({ action, contact }: { action: ContactFormAction; contact: ContactInfo }) {
+  const locale = await getLocale();
+  const { formCopy, visitCard, contactUi } = contactContent[locale];
   const details = [
-    { label: "Dirección", value: contact.address, todo: "dirección del cliente" },
-    { label: "Horario", value: contact.hours, todo: "horario del cliente" },
-    { label: "Teléfono", value: contact.phone, todo: "teléfono del cliente" },
-    { label: "Redes sociales", value: null, todo: "enlaces a redes sociales" },
+    { label: contactUi.address, value: contact.address, todo: "dirección del cliente" },
+    { label: contactUi.hours, value: contact.hours, todo: "horario del cliente" },
+    { label: contactUi.phone, value: contact.phone, todo: "teléfono del cliente" },
+    { label: contactUi.social, value: null, todo: "enlaces a redes sociales" },
   ];
 
   return (
-    <section id="formulario" aria-labelledby="formulario-title" className="bg-white px-4 pb-20 pt-16 sm:pb-28 sm:pt-20">
+    <section id="form" aria-labelledby="form-title" className="bg-white px-4 pb-20 pt-16 sm:pb-28 sm:pt-20">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
         <div className={`${motion.grow} rounded-[2rem] bg-white p-6 shadow-[0_2rem_5rem_-2.5rem] shadow-charcoal/40 ring-1 ring-charcoal/10 sm:rounded-[2.5rem] sm:p-10 lg:p-12`}>
           <header className="mb-8 sm:mb-10">
             <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-crimson">{formCopy.eyebrow}</p>
-            <h2 id="formulario-title" className="text-balance text-4xl sm:text-5xl">
+            <h2 id="form-title" className="text-balance text-4xl sm:text-5xl">
               <RevealText text={formCopy.title} />
             </h2>
             <p className="mt-4 max-w-lg text-lg leading-relaxed">{formCopy.lead}</p>
           </header>
-          <ContactForm action={action} />
+          <ContactForm action={action} locale={locale} />
         </div>
 
         {/* Tarjeta para visitarnos: fija mientras se llena el formulario (si cabe en pantalla). */}
         <aside
-          aria-label="Visítanos"
+          aria-label={contactUi.visitUs}
           className="lg:self-start lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-28"
         >
           <div className={`${motion.stagger} overflow-hidden rounded-[2rem] bg-charcoal text-white shadow-[0_2rem_4rem_-2rem] shadow-charcoal/60 sm:rounded-[2.5rem]`}>

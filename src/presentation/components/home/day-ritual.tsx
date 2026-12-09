@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ritual } from "@/presentation/components/home/home-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { homeContent } from "@/presentation/components/home/home-content";
 import { useTabs } from "@/presentation/components/home/use-tabs";
 import styles from "@/presentation/components/home/home.module.css";
 
@@ -11,7 +12,8 @@ const SKY = ["bg-crimson/[0.06]", "bg-aqua/[0.12]", "bg-charcoal/[0.06]"];
 /**
  * El ritual del día: el usuario elige un momento y el sol recorre el arco.
  */
-export function DayRitual() {
+export function DayRitual({ locale }: { locale: Locale }) {
+  const { ritual, homeUi } = homeContent[locale];
   const { active, tabProps, panelProps } = useTabs(ritual.moments.length);
   const moment = ritual.moments[active];
 
@@ -68,7 +70,7 @@ export function DayRitual() {
             <div className="absolute inset-x-[-8%] bottom-0 h-0.5 rounded-full bg-charcoal/30" />
           </div>
 
-          <div role="tablist" aria-label="Momentos del día" className="grid w-full max-w-md grid-cols-3 gap-2 sm:gap-3">
+          <div role="tablist" aria-label={homeUi.ritualTabs} className="grid w-full max-w-md grid-cols-3 gap-2 sm:gap-3">
             {ritual.moments.map((item, index) => (
               <button
                 key={item.id}
