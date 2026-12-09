@@ -6,9 +6,10 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import logo from "@brand/logos/svg/logo-principal-full-color.svg";
 import iconoSol from "@brand/iconos/icono-sol.svg";
-import { MobileMenuButton, MobileMenuPanel } from "@/presentation/components/mobile-menu";
+import { MobileMenuButton, MobileMenuPanel, type PhoneLine } from "@/presentation/components/mobile-menu";
 import { Magnetic } from "@/presentation/components/motion/pointer-fx";
 import { isCurrent, MENU_LINK, NAV_LINKS } from "@/presentation/components/site-links";
+import { telHref } from "@/presentation/format/location";
 
 /** A partir de cuántos px de scroll el header se compacta y puede ocultarse. */
 const COMPACT_AT = 16;
@@ -22,7 +23,7 @@ const HIDE_AFTER = 480;
  *   documento, así el contenido no salta).
  * - En móvil y tablet, botón que abre el menú a pantalla completa.
  */
-export function SiteHeader({ phone }: { phone: string | null }) {
+export function SiteHeader({ phones }: { phones: readonly PhoneLine[] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -66,17 +67,29 @@ export function SiteHeader({ phone }: { phone: string | null }) {
       {/* Barra superior (escritorio): marca a la izquierda, servicios al centro, contacto a la derecha. */}
       <div className="hidden h-9 bg-charcoal text-xs font-bold uppercase tracking-[0.2em] text-white lg:block">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 px-4">
-          <p className="flex items-center gap-2">
+          <p className="flex items-center gap-2 whitespace-nowrap">
             <span className="grid size-5 place-items-center rounded-full bg-white">
               <Image src={iconoSol} alt="" className="h-auto w-3.5" />
             </span>
             Est. 1988 · Tex-Mex familiar
           </p>
-          <p className="text-white/75">Desayunos · Almuerzos · Catering</p>
-          {phone ? (
-            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="transition-colors hover:text-aqua">
-              Llámanos · {phone}
-            </a>
+          {/* Los teléfonos de cada sucursal ocupan el espacio de los servicios (no caben los tres). */}
+          {phones.length === 0 && <p className="text-white/75">Desayunos · Almuerzos · Catering</p>}
+          {phones.length > 0 ? (
+            <p className="flex items-center gap-5 whitespace-nowrap">
+              <span className="text-white/75">Llámanos</span>
+              {phones.map(({ name, phone }) => (
+                <a
+                  key={name}
+                  href={telHref(phone)}
+                  aria-label={`Llamar a Sunrise Taquitos ${name}: ${phone}`}
+                  className="flex items-center gap-2 transition-colors hover:text-aqua"
+                >
+                  <span aria-hidden className="size-1.5 rounded-full bg-aqua" />
+                  {name} · {phone}
+                </a>
+              ))}
+            </p>
           ) : (
             <Link href="/contacto#formulario" className="group flex items-center gap-1.5 transition-colors hover:text-aqua">
               Escríbenos
@@ -140,7 +153,7 @@ export function SiteHeader({ phone }: { phone: string | null }) {
       </div>
 
       {/* Fuera de la barra principal: su `backdrop-blur` rompería el `position: fixed` del panel. */}
-      <MobileMenuPanel open={menuOpen} onClose={closeMenu} pathname={pathname} phone={phone} />
+      <MobileMenuPanel open={menuOpen} onClose={closeMenu} pathname={pathname} phones={phones} />
     </header>
   );
 }

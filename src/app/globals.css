@@ -18,6 +18,16 @@
 }
 
 /*
+ * Transiciones por defecto (`transition`, `transition-colors`, etc. sin `duration-*`):
+ * Tailwind trae 150 ms, que en los hovers de botones (fondo que pasa a blanco, color
+ * que se invierte) se siente de golpe. 400 ms con salida suave en todo el sitio.
+ */
+@theme {
+  --default-transition-duration: 400ms;
+  --default-transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/*
  * `wide:` = pantalla apaisada y con altura suficiente, con animaciones permitidas.
  * La secuencia de scroll del home usa ahí su composición de escritorio
  * (misma consulta en `scroll-sequence.tsx`).
@@ -54,5 +64,41 @@
   :focus-visible {
     outline: 3px solid var(--brand-aqua);
     outline-offset: 2px;
+  }
+
+  /*
+   * Barra de scroll de la página con los colores de la marca: una píldora carmesí sobre
+   * un riel blanco con un toque carmesí. Chrome, Edge y Safari usan los pseudo-elementos
+   * (permiten forma de píldora); Firefox, que no los tiene, usa `scrollbar-color`.
+   */
+  html::-webkit-scrollbar {
+    width: 0.875rem;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: color-mix(in srgb, var(--brand-crimson) 5%, var(--brand-white));
+    border-left: 1px solid color-mix(in srgb, var(--brand-charcoal) 8%, transparent);
+  }
+
+  /* El borde transparente separa la píldora del riel. */
+  html::-webkit-scrollbar-thumb {
+    min-height: 3rem;
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background: var(--brand-crimson) padding-box;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+  }
+
+  html::-webkit-scrollbar-thumb:active {
+    background-color: var(--brand-charcoal);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--brand-crimson) color-mix(in srgb, var(--brand-crimson) 5%, var(--brand-white));
+    }
   }
 }

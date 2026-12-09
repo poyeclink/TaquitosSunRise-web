@@ -6,6 +6,13 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import fraseTheHomemadeWay from "@brand/frases/frase-the-homemade-way-blanco.svg";
 import texturaCrimson from "@brand/texturas/textura-crimson.svg";
 import { isCurrent, MENU_LINK, NAV_LINKS } from "@/presentation/components/site-links";
+import { telHref } from "@/presentation/format/location";
+
+/** Teléfono de una sucursal, con su nombre para saber a cuál se llama. */
+export interface PhoneLine {
+  readonly name: string;
+  readonly phone: string;
+}
 
 const PANEL_ID = "menu-movil";
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -48,12 +55,12 @@ export function MobileMenuPanel({
   open,
   onClose,
   pathname,
-  phone,
+  phones,
 }: {
   open: boolean;
   onClose: () => void;
   pathname: string;
-  phone: string | null;
+  phones: readonly PhoneLine[];
 }) {
   const panel = useRef<HTMLDivElement>(null);
 
@@ -144,15 +151,28 @@ export function MobileMenuPanel({
             {MENU_LINK.label}
             <span aria-hidden>→</span>
           </Link>
-          <p className="mt-6 text-center text-sm font-bold uppercase tracking-[0.2em] text-white/85">
-            {phone ? (
-              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="underline-offset-4 hover:underline">
-                Llámanos · {phone}
-              </a>
-            ) : (
-              "Est. 1988 · Tex-Mex familiar"
-            )}
-          </p>
+          {phones.length > 0 ? (
+            <div className="mt-6 text-center text-sm font-bold uppercase tracking-[0.2em] text-white/85">
+              <p className="text-xs text-white/70">Llámanos</p>
+              <ul className="mt-2 grid gap-2">
+                {phones.map(({ name, phone }) => (
+                  <li key={name}>
+                    <a
+                      href={telHref(phone)}
+                      aria-label={`Llamar a Sunrise Taquitos ${name}: ${phone}`}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {name} · {phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p className="mt-6 text-center text-sm font-bold uppercase tracking-[0.2em] text-white/85">
+              Est. 1988 · Tex-Mex familiar
+            </p>
+          )}
         </div>
 
         <div className="mt-auto flex justify-center pt-10 transition-opacity duration-700 motion-reduce:transition-none" style={item(NAV_LINKS.length + 1)}>

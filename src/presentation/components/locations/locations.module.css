@@ -1,0 +1,205 @@
+/*
+ * Mapa de sucursales (Leaflet + OpenStreetMap). El mapa base va en escala de grises
+ * para que mande la marca: los pines son lo único en carmesí.
+ */
+
+.map {
+  background: var(--brand-white);
+  font-family: inherit;
+}
+
+.map :global(.leaflet-tile-pane) {
+  filter: grayscale(1) contrast(0.92) brightness(1.06);
+}
+
+.map :global(.leaflet-control-zoom) {
+  overflow: hidden;
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: 0 0.75rem 1.75rem -0.75rem rgb(0 0 0 / 0.35);
+}
+
+.map :global(.leaflet-control-zoom a) {
+  width: 2.5rem;
+  height: 2.5rem;
+  line-height: 2.5rem;
+  color: var(--brand-charcoal);
+  transition: background-color 0.4s, color 0.4s;
+}
+
+.map :global(.leaflet-control-zoom a:hover) {
+  background: var(--brand-crimson);
+  color: var(--brand-white);
+}
+
+.map :global(.leaflet-control-attribution) {
+  border-top-left-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.85);
+  color: var(--brand-charcoal);
+  font-size: 0.6875rem;
+}
+
+.map :global(.leaflet-control-attribution a) {
+  color: var(--brand-crimson);
+}
+
+/* ---------- Pines ---------- */
+/* El contenedor de Leaflet no tiene medidas (iconSize 0): el pin se ancla por su punta. */
+.marker {
+  background: none;
+  border: 0;
+}
+
+.marker:focus-visible {
+  outline: none;
+}
+
+.pin {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  translate: -50% 0;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 100%;
+  transition: scale 0.4s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.pinHead {
+  position: relative;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 3px solid var(--brand-crimson);
+  border-radius: 9999px 9999px 9999px 0;
+  background: var(--brand-white);
+  box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(0 0 0 / 0.45);
+  rotate: -45deg;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+
+.pinHead img {
+  width: 1.625rem;
+  height: auto;
+  rotate: 45deg;
+}
+
+.pinLabel {
+  margin-top: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 9999px;
+  background: var(--brand-charcoal);
+  color: var(--brand-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  box-shadow: 0 0.5rem 1rem -0.5rem rgb(0 0 0 / 0.5);
+  transition: background-color 0.4s;
+}
+
+/* Activo (elegido o con el cursor encima de su tarjeta) y foco de teclado. */
+.active .pin,
+.marker:focus-visible .pin {
+  scale: 1.18;
+}
+
+.active .pinHead {
+  background: var(--brand-crimson);
+  border-color: var(--brand-white);
+}
+
+/* El ícono es rojo: sobre el pin carmesí se vuelve blanco. */
+.active .pinHead img {
+  filter: brightness(0) invert(1);
+}
+
+.active .pinLabel,
+.marker:focus-visible .pinLabel {
+  background: var(--brand-crimson);
+}
+
+.marker:focus-visible .pinHead {
+  outline: 3px solid var(--brand-charcoal);
+  outline-offset: 3px;
+}
+
+/* Onda que sale del pin elegido. */
+.pulse {
+  position: absolute;
+  inset: -0.625rem;
+  border: 2px solid var(--brand-crimson);
+  border-radius: 9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .selected .pulse {
+    animation: pulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* Los pines caen en su lugar al cargar el mapa. */
+  .pin {
+    animation: drop 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+    animation-delay: calc(var(--i, 0) * 140ms + 200ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin,
+  .pinHead,
+  .pinLabel {
+    transition: none;
+  }
+}
+
+@keyframes pulse {
+  from {
+    scale: 0.6;
+    opacity: 0.9;
+  }
+  to {
+    scale: 1.7;
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    translate: -50% -2.5rem;
+    opacity: 0;
+  }
+}
+
+/* ---------- Galería: visor de fotos ---------- */
+.viewer {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.viewer::backdrop {
+  background: color-mix(in srgb, var(--brand-charcoal) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] {
+    animation: viewer-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}

@@ -33,7 +33,7 @@ export default async function AboutPage() {
       <KitchenGallery />
       <AboutCommunity />
       <AboutFounders story={profile.foundersStory} />
-      <AboutClosing contact={profile.contact} />
+      <AboutClosing locations={profile.locations} />
     </>
   );
 }

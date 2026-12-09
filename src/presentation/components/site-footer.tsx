@@ -3,16 +3,14 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import fraseGoodTaquitos from "@brand/frases/frase-good-taquitos-good-days-blanco.svg";
 import fraseHomeMade from "@brand/frases/frase-home-made-good-food-blanco.svg";
-import iconoSombrero from "@brand/iconos/icono-sombrero.svg";
-import iconoSol from "@brand/iconos/icono-sol.svg";
-import iconoTaza from "@brand/iconos/icono-taza.svg";
 import logoTagline from "@brand/logos/svg/logo-tagline-blanco.svg";
 import texturaCrimson from "@brand/texturas/textura-crimson.svg";
 import type { RestaurantProfile } from "@/core/domain/restaurant/restaurant";
 import { BackToTop } from "@/presentation/components/back-to-top";
+import { LocationsDirectory } from "@/presentation/components/locations/location-info";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { EXPLORE_LINKS, MENU_LINK, SERVICE_LINKS } from "@/presentation/components/site-links";
-import { TodoNote } from "@/presentation/components/todo-note";
+import { SocialLinks } from "@/presentation/components/social-links";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -43,13 +41,6 @@ function ColumnTitle({ children }: { children: React.ReactNode }) {
 }
 
 export function SiteFooter({ profile }: { profile: RestaurantProfile }) {
-  const { address, phone, hours } = profile.contact;
-  const visit = [
-    { label: "Dirección", value: address, todo: "dirección del cliente", icon: iconoSombrero },
-    { label: "Horario", value: hours, todo: "horario del cliente", icon: iconoSol },
-    { label: "Teléfono", value: phone, todo: "teléfono del cliente", icon: iconoTaza },
-  ];
-
   return (
     <footer className="relative isolate overflow-hidden bg-crimson text-white">
       <Image src={texturaCrimson} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-60" />
@@ -91,9 +82,7 @@ export function SiteFooter({ profile }: { profile: RestaurantProfile }) {
           <p className="max-w-xs text-lg leading-relaxed text-white/90">
             Comida Tex-Mex hecha con cariño, en familia, desde {profile.foundedYear}.
           </p>
-          <p className="text-sm">
-            <TodoNote>enlaces a redes sociales</TodoNote>
-          </p>
+          <SocialLinks socials={profile.socials} />
         </div>
 
         <nav aria-label="Pie de página" className={motion.stagger} style={order(1)}>
@@ -120,19 +109,10 @@ export function SiteFooter({ profile }: { profile: RestaurantProfile }) {
 
         <div className={`${motion.stagger} sm:col-span-2 lg:col-span-1`} style={order(3)}>
           <ColumnTitle>Visítanos</ColumnTitle>
-          <dl className="grid gap-4">
-            {visit.map(({ label, value, todo, icon }) => (
-              <div key={label} className="flex gap-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white shadow-md shadow-charcoal/20">
-                  <Image src={icon} alt="" className="h-auto w-6" />
-                </span>
-                <div className="min-w-0">
-                  <dt className="text-xs font-bold uppercase tracking-[0.2em] text-white/75">{label}</dt>
-                  <dd className="mt-0.5 text-lg leading-snug">{value ?? <TodoNote>{todo}</TodoNote>}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
+          <LocationsDirectory locations={profile.locations} />
+          <div className="mt-3">
+            <FooterLink href="/ubicaciones#mapa">Ver en el mapa</FooterLink>
+          </div>
         </div>
       </div>
 

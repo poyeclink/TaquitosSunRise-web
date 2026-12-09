@@ -1,5 +1,6 @@
 "use client";
 
+import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { menuCopy } from "@/presentation/components/menu/menu-content";
 import { smoothScrollTo } from "@/presentation/components/motion/smooth-scroll";
@@ -7,6 +8,7 @@ import { smoothScrollTo } from "@/presentation/components/motion/smooth-scroll";
 interface NavItem {
   readonly id: string;
   readonly label: string;
+  readonly icon?: StaticImageData;
 }
 
 /**
@@ -18,18 +20,34 @@ export function MenuNav({ items }: { items: readonly NavItem[] }) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(items[0]?.id);
 
-  // El nav se pega justo debajo del header sticky, sea cual sea su alto.
+  // El nav se pega justo debajo del header sticky y lo sigue cuando el header se esconde
+  // (al bajar) o se compacta (sin la barra superior): calcula dónde termina el header ya movido.
   useEffect(() => {
     const nav = navRef.current;
     const header = document.querySelector("header");
     if (!nav || !header) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const place = () => {
-      nav.style.top = `${header.getBoundingClientRect().height}px`;
+      const height = header.offsetHeight;
+      const classes = header.className;
+      const visible = classes.includes("-translate-y-full")
+        ? 0
+        : desktop.matches && classes.includes("lg:-translate-y-9")
+          ? height - 36
+          : height;
+      nav.style.top = `${visible}px`;
     };
     place();
-    const observer = new ResizeObserver(place);
-    observer.observe(header);
-    return () => observer.disconnect();
+    const resize = new ResizeObserver(place);
+    resize.observe(header);
+    const classes = new MutationObserver(place);
+    classes.observe(header, { attributes: true, attributeFilter: ["class"] });
+    desktop.addEventListener("change", place);
+    return () => {
+      resize.disconnect();
+      classes.disconnect();
+      desktop.removeEventListener("change", place);
+    };
   }, []);
 
   // Sección visible: la que cruza el tercio superior de la pantalla.
@@ -70,10 +88,13 @@ export function MenuNav({ items }: { items: readonly NavItem[] }) {
     <nav
       ref={navRef}
       aria-label={menuCopy.nav}
-      className="sticky top-[5.75rem] z-40 -mx-4 border-b border-charcoal/10 bg-white/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-white/85"
+      className="sticky top-[5.75rem] z-40 border-b transition-[top] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none border-charcoal/10 bg-white/95 shadow-[0_0.75rem_1.5rem_-1.25rem] shadow-charcoal/30 backdrop-blur supports-[backdrop-filter]:bg-white/85"
     >
-      <ul ref={trackRef} className="flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {items.map(({ id, label }) => {
+      <ul
+        ref={trackRef}
+        className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] md:justify-center [&::-webkit-scrollbar]:hidden"
+      >
+        {items.map(({ id, label, icon }) => {
           const on = id === active;
           return (
             <li key={id} className="shrink-0">
@@ -81,10 +102,21 @@ export function MenuNav({ items }: { items: readonly NavItem[] }) {
                 href={`#${id}`}
                 onClick={(event) => go(event, id)}
                 aria-current={on ? "true" : undefined}
-                className={`block rounded-full border-2 px-4 py-1.5 text-sm font-bold uppercase tracking-[0.12em] transition-colors ${
-                  on ? "border-crimson bg-crimson text-white" : "border-charcoal/15 text-charcoal hover:border-crimson hover:text-crimson"
+                className={`group flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-sm font-bold uppercase tracking-[0.12em] transition ${
+                  on
+                    ? "bg-crimson text-white shadow-lg shadow-crimson/30"
+                    : "bg-charcoal/[0.05] text-charcoal hover:bg-crimson/10 hover:text-crimson"
                 }`}
               >
+                {icon && (
+                  <span
+                    className={`grid size-7 place-items-center rounded-full bg-white transition-transform duration-500 ${
+                      on ? "rotate-0" : "group-hover:-rotate-12"
+                    }`}
+                  >
+                    <Image src={icon} alt="" className="h-auto w-4" />
+                  </span>
+                )}
                 {label}
               </a>
             </li>

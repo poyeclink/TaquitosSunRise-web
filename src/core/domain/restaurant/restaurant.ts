@@ -1,11 +1,13 @@
-/**
- * Datos de contacto. `null` = el cliente aún no los ha entregado
- * (ver docs/brand/05-pendientes.md). La UI debe mostrar un TODO visible, nunca inventarlos.
- */
-export interface ContactInfo {
-  readonly address: string | null;
-  readonly phone: string | null;
-  readonly hours: string | null;
+import type { Location } from "@/core/domain/restaurant/location";
+
+export type SocialNetwork = "facebook" | "instagram";
+
+/** Perfil oficial de la marca en una red social. */
+export interface SocialLink {
+  readonly network: SocialNetwork;
+  /** Usuario tal como se muestra, p. ej. "@sunrisetaquitos". */
+  readonly handle: string;
+  readonly url: string;
 }
 
 /** Un momento de la historia del negocio. Cada campo en `null` es un dato pendiente del cliente. */
@@ -22,7 +24,10 @@ export interface RestaurantProfile {
   readonly mission: string;
   readonly vision: string;
   readonly pillars: readonly string[];
-  readonly contact: ContactInfo;
+  /** Sucursales abiertas, en el orden en que se muestran. */
+  readonly locations: readonly Location[];
+  /** Redes oficiales, en el orden en que se muestran. */
+  readonly socials: readonly SocialLink[];
   /** Línea de tiempo de "Nosotros", en orden cronológico. */
   readonly milestones: readonly Milestone[];
   /** Historia de quienes fundaron el negocio. */

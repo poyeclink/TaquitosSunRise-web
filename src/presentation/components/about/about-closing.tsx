@@ -1,19 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import type { ContactInfo } from "@/core/domain/restaurant/restaurant";
+import type { Location } from "@/core/domain/restaurant/location";
 import { aboutClosing } from "@/presentation/components/about/about-content";
 import motion from "@/presentation/components/motion/motion.module.css";
-import { TodoNote } from "@/presentation/components/todo-note";
+import { LocationsDirectory } from "@/presentation/components/locations/location-info";
 
-/** Cierre: "Tu casa always" y dónde encontrarnos (datos del perfil; TODO si faltan). */
-export function AboutClosing({ contact }: { contact: ContactInfo }) {
-  const visit = [
-    { label: "Dirección", value: contact.address, todo: "dirección del cliente" },
-    { label: "Horario", value: contact.hours, todo: "horario del cliente" },
-    { label: "Teléfono", value: contact.phone, todo: "teléfono del cliente" },
-  ];
-
+/** Cierre: "Tu casa always" y dónde encontrarnos: las sucursales del perfil. */
+export function AboutClosing({ locations }: { locations: readonly Location[] }) {
   return (
     <section aria-labelledby="visita-title" className="relative isolate overflow-hidden px-4 py-20 sm:py-28">
       {/* La foto aérea se aleja mientras la tarjeta sube a primer plano. */}
@@ -62,18 +55,9 @@ export function AboutClosing({ contact }: { contact: ContactInfo }) {
             </span>
             <h3 className="text-sm font-bold uppercase tracking-[0.25em]">Visítanos</h3>
           </div>
-          <dl className="grid gap-4">
-            {visit.map(({ label, value, todo }, index) => (
-              <div
-                key={label}
-                className={`${motion.stagger} border-b border-white/20 pb-4 last:border-0 last:pb-0`}
-                style={{ "--i": index + 1 } as CSSProperties}
-              >
-                <dt className="text-sm text-white/80">{label}</dt>
-                <dd className="mt-1 text-lg">{value ?? <TodoNote>{todo}</TodoNote>}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className={motion.stagger}>
+            <LocationsDirectory locations={locations} heading="h4" />
+          </div>
         </div>
       </div>
     </section>

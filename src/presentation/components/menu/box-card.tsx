@@ -1,26 +1,37 @@
 "use client";
 
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { MenuItem } from "@/core/domain/menu/menu";
-import { formatMoney } from "@/presentation/format/money";
 import { menuCopy } from "@/presentation/components/menu/menu-content";
+import motion from "@/presentation/components/motion/motion.module.css";
+import { formatMoney } from "@/presentation/format/money";
 
 /** Box para compartir: con tamaños (20 / 50 / 100) el precio cambia al elegir uno. */
-export function BoxCard({ item }: { item: MenuItem }) {
+export function BoxCard({ item, icon }: { item: MenuItem; icon?: StaticImageData }) {
   const [size, setSize] = useState(0);
   const variants = item.variants ?? [];
   const price = variants.length ? variants[size].price : item.price;
 
   return (
-    <article className="flex flex-col rounded-[1.75rem] border-2 border-charcoal/10 bg-white p-6 shadow-[0_1.5rem_3rem_-2rem] shadow-charcoal/30 sm:p-8">
-      <h3 className="text-2xl font-bold sm:text-3xl">{item.name}</h3>
-      {item.notes && <p className="mt-1 text-sm font-bold uppercase tracking-[0.15em] text-crimson">{item.notes}</p>}
-      {item.description && <p className="mt-3 text-lg leading-relaxed">{item.description}</p>}
+    <article className="group flex h-full flex-col rounded-[1.75rem] bg-white p-6 text-charcoal shadow-[0_2rem_4rem_-2rem] shadow-charcoal/60 sm:p-8">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-crimson">{item.notes ?? menuCopy.boxes.serves}</p>
+          <h3 className="mt-1 text-2xl font-bold sm:text-3xl">{item.name}</h3>
+        </div>
+        {icon && (
+          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-crimson/[0.08] transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
+            <Image src={icon} alt="" className="h-auto w-8" />
+          </span>
+        )}
+      </div>
+      {item.description && <p className="mt-3 leading-relaxed text-charcoal/85 sm:text-lg">{item.description}</p>}
 
       <div className="mt-auto pt-6">
         {variants.length > 0 && (
-          <div role="radiogroup" aria-label={menuCopy.boxes.size} className="mb-4 flex flex-wrap gap-2">
+          <div role="radiogroup" aria-label={menuCopy.boxes.size} className="mb-5 grid grid-flow-col gap-1 rounded-full bg-charcoal/[0.06] p-1">
             {variants.map((variant, position) => {
               const on = position === size;
               return (
@@ -30,8 +41,8 @@ export function BoxCard({ item }: { item: MenuItem }) {
                   role="radio"
                   aria-checked={on}
                   onClick={() => setSize(position)}
-                  className={`rounded-full border-2 px-4 py-2 text-base font-bold transition ${
-                    on ? "border-crimson bg-crimson text-white" : "border-charcoal/20 hover:border-crimson hover:text-crimson"
+                  className={`rounded-full px-3 py-2 text-sm font-bold transition sm:text-base ${
+                    on ? "bg-crimson text-white shadow-md shadow-crimson/30" : "text-charcoal hover:bg-white"
                   }`}
                 >
                   {variant.label}
@@ -40,12 +51,20 @@ export function BoxCard({ item }: { item: MenuItem }) {
             })}
           </div>
         )}
-        <div className="flex items-end justify-between gap-4">
-          <p aria-live="polite" className="text-4xl font-bold tabular-nums text-crimson">
-            {formatMoney(price)}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-charcoal/20 pt-5">
+          <p aria-live="polite" className="text-4xl font-bold tabular-nums text-crimson sm:text-5xl">
+            <span key={price.amountInCents} className={`${motion.enter} inline-block`}>
+              {formatMoney(price)}
+            </span>
           </p>
-          <Link href="/contacto" className="text-base font-bold underline decoration-crimson decoration-2 underline-offset-4 hover:text-crimson">
-            {menuCopy.boxes.cta} →
+          <Link
+            href="/contacto#catering"
+            className="group/cta inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-3 text-sm font-bold text-white transition hover:bg-crimson"
+          >
+            {menuCopy.boxes.cta}
+            <span aria-hidden className="transition-transform group-hover/cta:translate-x-1">
+              →
+            </span>
           </Link>
         </div>
       </div>

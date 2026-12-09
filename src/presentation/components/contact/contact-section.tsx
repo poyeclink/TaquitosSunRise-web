@@ -1,21 +1,24 @@
 import Image from "next/image";
-import type { ContactInfo } from "@/core/domain/restaurant/restaurant";
+import type { Location } from "@/core/domain/restaurant/location";
+import type { SocialLink } from "@/core/domain/restaurant/restaurant";
 import { ContactForm, type ContactFormAction } from "@/presentation/components/contact/contact-form";
 import { formCopy, visitCard } from "@/presentation/components/contact/contact-content";
+import { LocationsDirectory } from "@/presentation/components/locations/location-info";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { RevealText } from "@/presentation/components/motion/reveal-text";
-import { TodoNote } from "@/presentation/components/todo-note";
+import { SocialLinks } from "@/presentation/components/social-links";
 
 /** Formulario y, al lado, una tarjeta fija con los datos para visitarnos. */
-export function ContactSection({ action, contact }: { action: ContactFormAction; contact: ContactInfo }) {
-  const details = [
-    { label: "Dirección", value: contact.address, todo: "dirección del cliente" },
-    { label: "Horario", value: contact.hours, todo: "horario del cliente" },
-    { label: "Teléfono", value: contact.phone, todo: "teléfono del cliente" },
-    { label: "Redes sociales", value: null, todo: "enlaces a redes sociales" },
-  ];
-
+export function ContactSection({
+  action,
+  locations,
+  socials,
+}: {
+  action: ContactFormAction;
+  locations: readonly Location[];
+  socials: readonly SocialLink[];
+}) {
   return (
     <section id="formulario" aria-labelledby="formulario-title" className="bg-white px-4 pb-20 pt-16 sm:pb-28 sm:pt-20">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
@@ -30,10 +33,10 @@ export function ContactSection({ action, contact }: { action: ContactFormAction;
           <ContactForm action={action} />
         </div>
 
-        {/* Tarjeta para visitarnos: fija mientras se llena el formulario (si cabe en pantalla). */}
+        {/* Tarjeta para visitarnos: fija mientras se llena el formulario, solo si cabe completa en pantalla. */}
         <aside
           aria-label="Visítanos"
-          className="lg:self-start lg:[@media(min-height:46rem)]:sticky lg:[@media(min-height:46rem)]:top-28"
+          className="lg:self-start lg:[@media(min-height:68rem)]:sticky lg:[@media(min-height:68rem)]:top-28"
         >
           <div className={`${motion.stagger} overflow-hidden rounded-[2rem] bg-charcoal text-white shadow-[0_2rem_4rem_-2rem] shadow-charcoal/60 sm:rounded-[2.5rem]`}>
             <div className={`${homeStyles.zoomOnHover} relative aspect-[16/10] overflow-hidden`}>
@@ -51,14 +54,13 @@ export function ContactSection({ action, contact }: { action: ContactFormAction;
               <p className="absolute bottom-4 left-6 text-3xl font-bold">{visitCard.title}</p>
             </div>
 
-            <dl className="grid gap-4 p-6 sm:p-8">
-              {details.map(({ label, value, todo }) => (
-                <div key={label} className="border-b border-white/15 pb-4 last:border-0 last:pb-0">
-                  <dt className="text-xs font-bold uppercase tracking-[0.2em] text-white/75">{label}</dt>
-                  <dd className="mt-1 text-lg">{value ?? <TodoNote>{todo}</TodoNote>}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="grid gap-4 p-6 sm:p-8">
+              <LocationsDirectory locations={locations} />
+              <div className="border-t border-white/15 pt-4">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/75">Redes sociales</p>
+                <SocialLinks socials={socials} className="mt-3" />
+              </div>
+            </div>
 
             <div className="flex justify-center bg-white px-6 py-5">
               <Image src={visitCard.lettering.src} alt={visitCard.lettering.alt} className={`${motion.stamp} h-auto w-44`} />
