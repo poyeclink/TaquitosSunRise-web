@@ -21,10 +21,10 @@ export default async function ContactPage() {
     <>
       <SmoothScroll />
       <ReadProgress />
-      <ContactHero contact={profile.contact} />
-      <ContactSection action={submitContact} contact={profile.contact} />
+      <ContactHero locations={profile.locations} />
+      <ContactSection action={submitContact} locations={profile.locations} socials={profile.socials} />
       <CateringBand />
-      <ContactLocation contact={profile.contact} />
+      <ContactLocation locations={profile.locations} />
     </>
   );
 }

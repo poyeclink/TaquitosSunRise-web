@@ -1,22 +1,18 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import type { ContactInfo } from "@/core/domain/restaurant/restaurant";
+import type { Location } from "@/core/domain/restaurant/location";
 import { location } from "@/presentation/components/contact/contact-content";
+import { LocationSwitch } from "@/presentation/components/contact/location-switch";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { PointerField, Tilt } from "@/presentation/components/motion/pointer-fx";
 import { RevealText } from "@/presentation/components/motion/reveal-text";
-import { TodoNote } from "@/presentation/components/todo-note";
 
 /**
- * Ubicación: la vista aérea del local con una tarjeta flotante.
- * El botón "Cómo llegar" abre Google Maps solo cuando el perfil trae la dirección.
+ * Ubicación: la vista aérea del local con una tarjeta flotante donde se elige la sucursal
+ * (dirección, teléfono, horario y "Cómo llegar" de cada una).
  */
-export function ContactLocation({ contact }: { contact: ContactInfo }) {
-  const maps = contact.address
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`
-    : null;
-
+export function ContactLocation({ locations }: { locations: readonly Location[] }) {
   return (
     <section aria-labelledby="ubicacion-title" className="bg-white px-4 pb-20 sm:pb-28">
       <div className="mx-auto max-w-6xl">
@@ -48,34 +44,20 @@ export function ContactLocation({ contact }: { contact: ContactInfo }) {
 
             {/*
              * Pin que señala el local: la punta queda justo arriba del letrero (sin taparlo) y se
-             * mueve con la foto. Con dirección en el perfil, abre Google Maps; sin ella, solo señala.
+             * mueve con la foto.
              */}
             <span
               className={`${homeStyles.parallax} absolute left-[49%] top-[30%] z-10`}
             style={{ "--depth": -14 } as CSSProperties}
           >
             <span className="flex -translate-x-1/2 -translate-y-full flex-col items-center">
-              {maps ? (
-                <a
-                  href={maps}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${location.pin}: abrir Sunrise Taquitos en Google Maps`}
-                  className={`${motion.float} group flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4 text-sm font-bold text-crimson shadow-xl shadow-charcoal/40 transition hover:scale-105 sm:text-base`}
-                >
-                  <PinLabel />
-                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-                    ↗
-                  </span>
-                </a>
-              ) : (
-                <span
-                  aria-hidden
-                  className={`${motion.float} flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4 text-sm font-bold text-crimson shadow-xl shadow-charcoal/40 sm:text-base`}
-                >
-                  <PinLabel />
-                </span>
-              )}
+              {/* Decorativo: con dos sucursales, "Cómo llegar" vive en la tarjeta de cada una. */}
+              <span
+                aria-hidden
+                className={`${motion.float} flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4 text-sm font-bold text-crimson shadow-xl shadow-charcoal/40 sm:text-base`}
+              >
+                <PinLabel />
+              </span>
               <span aria-hidden className="h-6 w-0.5 bg-white shadow sm:h-8" />
               <span aria-hidden className="relative grid size-4 place-items-center">
                 <span className={`${homeStyles.ping} -inset-2 border-white`} />
@@ -85,8 +67,8 @@ export function ContactLocation({ contact }: { contact: ContactInfo }) {
           </span>
           </div>
 
-          {/* Tarjeta: sobre la foto en pantallas grandes; debajo en móvil. */}
-          <div className={`${motion.stagger} relative z-10 -mt-16 mx-4 sm:mx-8 md:absolute md:bottom-8 md:left-8 md:mx-0 md:mt-0 md:w-[24rem]`}>
+          {/* Tarjeta: sobre la foto desde `xl` (antes no cabe a lo alto); debajo en pantallas menores. */}
+          <div className={`${motion.stagger} relative z-10 -mt-16 mx-4 sm:mx-8 sm:max-w-md xl:absolute xl:bottom-8 xl:left-8 xl:mx-0 xl:mt-0 xl:w-[24rem]`}>
           <Tilt max={4} className="flex flex-col gap-5 rounded-[1.75rem] bg-white p-6 shadow-[0_2rem_4rem_-1.5rem] shadow-charcoal/50 ring-1 ring-charcoal/5 sm:p-8">
             <div className="flex items-center gap-4">
               <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl">
@@ -94,30 +76,10 @@ export function ContactLocation({ contact }: { contact: ContactInfo }) {
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-crimson">Sunrise Taquitos</p>
-                <p className="mt-1 text-lg font-medium leading-snug">{contact.address ?? <TodoNote>dirección del cliente</TodoNote>}</p>
+                <h3 className="mt-1 text-2xl font-bold">{location.cardTitle}</h3>
               </div>
             </div>
-            <div className="border-t border-charcoal/10 pt-4">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal/75">Horario</p>
-              <p className="mt-1 text-lg">{contact.hours ?? <TodoNote>horario del cliente</TodoNote>}</p>
-            </div>
-            {maps ? (
-              <a
-                href={maps}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-crimson px-6 py-3 font-bold text-white shadow-lg shadow-crimson/30 transition hover:-translate-y-0.5"
-              >
-                {location.directions}
-                <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                  ↗
-                </span>
-              </a>
-            ) : (
-              <p className="text-sm">
-                <TodoNote>botón &quot;{location.directions}&quot; (se activa con la dirección)</TodoNote>
-              </p>
-            )}
+            <LocationSwitch locations={locations} />
           </Tilt>
           </div>
         </PointerField>

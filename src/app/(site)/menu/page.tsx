@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { getPublicMenu } from "@/di/container";
+import { MenuClosing } from "@/presentation/components/menu/menu-closing";
+import { MenuHero } from "@/presentation/components/menu/menu-hero";
 import { MenuView } from "@/presentation/components/menu-view";
+import { ReadProgress } from "@/presentation/components/motion/read-progress";
 
 export const metadata: Metadata = {
   title: "Menú",
@@ -11,10 +14,11 @@ export default async function MenuPage() {
   const menu = await getPublicMenu.execute();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-16">
-      <h1 className="text-crimson">Menú</h1>
-      <p className="mt-3 mb-8 text-xl">Home of the breakfast taco.</p>
+    <>
+      <ReadProgress />
+      <MenuHero menu={menu} />
       <MenuView menu={menu} />
-    </div>
+      <MenuClosing />
+    </>
   );
 }

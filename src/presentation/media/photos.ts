@@ -31,6 +31,8 @@ import mesaCompartida from "@brand/fotos/dsc09266.webp";
 import amigasMesa from "@brand/fotos/dsc09291.webp";
 import flatlay from "@brand/fotos/flatlay.webp";
 import tacoSalsa from "@brand/fotos/dsc09286.webp";
+import mostrador from "@brand/fotos/dsc09005.webp";
+import frenteLocal from "@brand/fotos/dsc08978.webp";
 
 export interface Photo {
   readonly src: StaticImageData;
@@ -137,6 +139,14 @@ export const photos = {
   cookStir: {
     src: cocineroGuiso,
     alt: "Cocinero revolviendo un guiso en la estufa de la cocina",
+  },
+  counter: {
+    src: mostrador,
+    alt: "Mostrador de Sunrise Taquitos con el equipo atendiendo bajo el menú iluminado",
+  },
+  storefront: {
+    src: frenteLocal,
+    alt: "Frente de Sunrise Taquitos con su letrero, la entrada y autos en el estacionamiento",
   },
   familyKid: {
     src: familiaNina,

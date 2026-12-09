@@ -1,29 +1,38 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import type { ContactInfo } from "@/core/domain/restaurant/restaurant";
-import { contactHero, quickCards } from "@/presentation/components/contact/contact-content";
+import type { Location } from "@/core/domain/restaurant/location";
+import { branchCards, contactHero } from "@/presentation/components/contact/contact-content";
 import styles from "@/presentation/components/contact/contact.module.css";
 import { RotatingWords } from "@/presentation/components/contact/rotating-words";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { Magnetic, PointerField, Tilt } from "@/presentation/components/motion/pointer-fx";
-import { TodoNote } from "@/presentation/components/todo-note";
+import { AddressLink, HoursList, PhoneLink } from "@/presentation/components/locations/location-info";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
-/** Enlace útil para cada dato: llamar, o abrir la dirección en mapas. */
-function hrefFor(key: (typeof quickCards)[number]["key"], value: string | null) {
-  if (!value) return undefined;
-  if (key === "phone") return `tel:${value.replace(/[^\d+]/g, "")}`;
-  if (key === "address") return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(value)}`;
-  return undefined;
-}
-
-export function ContactHero({ contact }: { contact: ContactInfo }) {
+export function ContactHero({ locations }: { locations: readonly Location[] }) {
   return (
     <>
     <section aria-labelledby="contacto-title" className="relative isolate overflow-hidden bg-crimson text-white">
-      <Image src={contactHero.texture} alt="" fill sizes="100vw" className="-z-10 object-cover" />
+      {/* Foto del local con parallax, como en "Nosotros"; el velo carmesí la tiñe hacia el texto. */}
+      <div aria-hidden className={`${motion.heroParallax} absolute -inset-y-[10%] inset-x-0 -z-20`}>
+        <Image
+          src={contactHero.photo.src}
+          alt=""
+          fill
+          sizes="100vw"
+          quality={90}
+          preload
+          className={`${motion.heroPhoto} object-cover object-[70%_center]`}
+        />
+      </div>
+      {/* En móvil el texto cae sobre la foto: el multiply apaga los blancos para mantener el contraste. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-crimson mix-blend-multiply md:hidden" />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-linear-to-t from-crimson from-45% via-crimson/90 to-crimson/60 md:bg-linear-to-r md:from-crimson md:from-35% md:via-crimson/85 md:via-55% md:to-crimson/20"
+      />
 
       <PointerField className="relative">
         <div aria-hidden className={styles.spotlight} />
@@ -32,7 +41,7 @@ export function ContactHero({ contact }: { contact: ContactInfo }) {
         >
           <div className="flex flex-col items-start gap-6">
             <p
-              className={`${motion.rise} rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] sm:text-sm`}
+              className={`${motion.rise} rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] backdrop-blur-sm sm:text-sm`}
               style={order(0)}
             >
               {contactHero.eyebrow}
@@ -111,39 +120,42 @@ export function ContactHero({ contact }: { contact: ContactInfo }) {
       </svg>
     </section>
 
-      {/* Tarjetas rápidas: fuera de la sección (que recorta) para montarse sobre su borde. */}
-      <ul aria-label="Datos de contacto" className="relative z-10 mx-auto -mt-32 grid max-w-6xl gap-4 px-4 sm:-mt-28 sm:grid-cols-3 sm:gap-5">
-        {quickCards.map((card, index) => {
-          const value = contact[card.key];
-          const href = hrefFor(card.key, value);
-          const Body = (
-            <>
-              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-crimson/[0.08] transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
-                <Image src={card.icon} alt="" className="h-auto w-9" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-bold uppercase tracking-[0.2em] text-crimson">{card.label}</span>
-                <span className="mt-1 block text-lg font-medium leading-snug">{value ?? <TodoNote>{card.todo}</TodoNote>}</span>
-              </span>
-            </>
-          );
-          return (
-            <li key={card.key} className={motion.rise} style={order(5 + index)}>
-              <Tilt
-                max={5}
-                className="group h-full rounded-[1.75rem] bg-white text-charcoal shadow-[0_1.5rem_3rem_-1.5rem] shadow-charcoal/50 ring-1 ring-charcoal/5"
-              >
-                {href ? (
-                  <a href={href} className="flex h-full items-center gap-4 rounded-[inherit] p-5 sm:p-6">
-                    {Body}
-                  </a>
-                ) : (
-                  <div className="flex h-full items-center gap-4 p-5 sm:p-6">{Body}</div>
-                )}
-              </Tilt>
-            </li>
-          );
-        })}
+      {/* Una tarjeta por sucursal: fuera de la sección (que recorta) para montarse sobre su borde. */}
+      <ul aria-label="Sucursales" className="relative z-10 mx-auto -mt-32 grid max-w-6xl gap-4 px-4 sm:-mt-28 md:grid-cols-2 md:gap-5">
+        {locations.map((location, index) => (
+          <li key={location.id} className={motion.rise} style={order(5 + index)}>
+            <Tilt
+              max={4}
+              className="group h-full rounded-[1.75rem] bg-white text-charcoal shadow-[0_1.5rem_3rem_-1.5rem] shadow-charcoal/50 ring-1 ring-charcoal/5"
+            >
+              <div className="grid h-full gap-5 p-5 sm:p-6 lg:grid-cols-[1fr_auto] lg:gap-6">
+                <div className="flex gap-4">
+                  <span className="grid size-14 shrink-0 place-items-center rounded-full bg-crimson/[0.08] transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
+                    <Image src={branchCards.icons[index % branchCards.icons.length]} alt="" className="h-auto w-9" />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-crimson">
+                      {branchCards.label} {location.name}
+                    </h2>
+                    <p className="mt-1 text-2xl font-bold">
+                      <PhoneLink location={location} />
+                    </p>
+                    <p className="mt-1 leading-snug text-charcoal/85">
+                      <AddressLink location={location} />
+                    </p>
+                  </div>
+                </div>
+                <div className="border-t border-charcoal/10 pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-charcoal/80">
+                    <Image src={branchCards.hoursIcon} alt="" className="h-auto w-4" />
+                    {branchCards.hoursLabel}
+                  </p>
+                  <HoursList hours={location.hours} className="mt-2 text-sm" />
+                </div>
+              </div>
+            </Tilt>
+          </li>
+        ))}
       </ul>
     </>
   );

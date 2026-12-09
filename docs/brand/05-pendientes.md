@@ -13,7 +13,14 @@ Estos puntos se validan con el cliente o el diseñador antes de usarlos en produ
 
 ## Contenido del negocio (no inventar)
 
-- [ ] Ubicación o ubicaciones, horarios, teléfonos y redes sociales.
+- [x] Sucursales, teléfonos y horarios: Spring y Copperfield, confirmados en dic 2026 con sus perfiles de pedidos en Toast, el Facebook oficial y prensa local (la de Memorial Dr. cerró en feb 2026). Viven en `LOCATIONS` de `static-restaurant-repository.ts`; cada sucursal tiene su propio teléfono y horario.
+- [ ] **Teléfono de Copperfield:** el sitio usa (281) 656-8679 (Toast y listados). En la puerta del local, en las fotos de la sesión (`dsc08978`, `dji-0191`), se lee **281-656-8659**. Confirmar con el cliente cuál es el correcto.
+- [ ] **Fotos por sucursal (`/ubicaciones`):** la sesión de fotos es del local de Copperfield (se ven el 8552, la suite 400 y MOD Pizza al lado). Falta una sesión de Spring (fachada e interior); mientras tanto, Spring se muestra con fotos de la cocina y un TODO visible (`branchPhotos` en `locations-content.ts`).
+- [x] Coordenadas de las sucursales para el mapa: tomadas de OpenStreetMap (`coordinates` en `LOCATIONS`).
+- [x] Redes sociales: Facebook e Instagram oficiales (`@sunrisetaquitos` en ambas), en `SOCIALS` de `static-restaurant-repository.ts`. No se encontró TikTok, X ni YouTube.
+- [ ] **Actividad en redes:** Facebook no publica desde abril de 2026 e Instagram tiene 0 publicaciones (dic 2026). Por eso el sitio solo enlaza; no muestra un feed. Revisar cuando Instagram tenga contenido constante.
+- [ ] **Año de fundación:** el sitio usa *Est. 1988*, pero el Houston Chronicle (feb 2026) dice que el primer Sunrise abrió en 1983 (Bellaire y Gessner) y Yelp habla de "Taquito Joe's" en 1988. Confirmar con el cliente.
+- [ ] **Sitio actual del cliente:** `sunrisetaquitostx.com` responde con un certificado SSL de otro dominio (los navegadores muestran advertencia). Avisar al cliente.
 - [ ] Menú y precios: hoy salen del PDF del cliente (SEP 2024) en `src/infrastructure/menu/sunrise-menu-data.ts`; el cliente confirmó que siguen vigentes por ahora. Vendrán de Toast POS.
 - [x] Dominio definitivo: `https://thesunrisetaquitos.com` (confirmado por el cliente).
 - [ ] Idioma o idiomas del sitio (EN / ES / bilingüe).

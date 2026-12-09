@@ -5,6 +5,7 @@
 export const NAV_LINKS = [
   { href: "/", label: "Inicio" },
   { href: "/nosotros", label: "Nosotros" },
+  { href: "/ubicaciones", label: "Ubicaciones" },
   { href: "/contacto#catering", label: "Catering" },
   { href: "/contacto", label: "Contacto" },
 ] as const;
@@ -16,6 +17,7 @@ export const EXPLORE_LINKS = [
   { href: "/", label: "Inicio" },
   { href: "/nosotros", label: "Nosotros" },
   { href: "/menu", label: "Menú" },
+  { href: "/ubicaciones", label: "Ubicaciones" },
   { href: "/contacto", label: "Contacto" },
 ] as const;
 

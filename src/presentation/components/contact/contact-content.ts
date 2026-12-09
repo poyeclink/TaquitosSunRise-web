@@ -1,7 +1,6 @@
 /**
  * Copy y assets de "Contacto". El texto sigue docs/brand/03-voz-y-mensajes.md.
- * Los datos del negocio (dirección, teléfono, horario) llegan por props desde el perfil;
- * si faltan, la UI muestra un TODO visible.
+ * Los datos del negocio (sucursales: dirección, teléfono, horario) llegan por props desde el perfil.
  */
 import type { ContactError, ContactField, ContactTopic } from "@/core/domain/contact/contact-message";
 import type { Lettering } from "@/presentation/components/home/home-content";
@@ -20,7 +19,6 @@ import iconoTaco from "@brand/iconos/icono-taco.svg";
 import iconoTaza from "@brand/iconos/icono-taza.svg";
 
 import isotipoBlanco from "@brand/logos/svg/isotipo-blanco.svg";
-import texturaCrimson from "@brand/texturas/textura-crimson.svg";
 
 export const contactHero = {
   eyebrow: "Contacto",
@@ -29,7 +27,8 @@ export const contactHero = {
   /** "Pregúntanos por…" + palabra que rota (servicios documentados de la marca). */
   askPrefix: "Pregúntanos por",
   askWords: ["desayunos", "almuerzos", "catering", "tu próxima reunión"],
-  texture: texturaCrimson,
+  /** Foto de fondo: el mostrador, donde siempre hay alguien para atenderte. */
+  photo: photos.counter,
   isotipo: isotipoBlanco,
   /** Texto que gira alrededor del sello. */
   ring: "Escríbenos · Llámanos · Visítanos · ",
@@ -40,12 +39,14 @@ export const contactHero = {
   ],
 };
 
-/** Tarjetas rápidas bajo el hero. `key` indica qué dato del perfil muestran. */
-export const quickCards = [
-  { key: "phone", label: "Llámanos", icon: iconoTaza, todo: "teléfono del cliente" },
-  { key: "address", label: "Visítanos", icon: iconoSombrero, todo: "dirección del cliente" },
-  { key: "hours", label: "Horario", icon: iconoSol, todo: "horario del cliente" },
-] as const;
+/** Tarjetas bajo el hero: una por sucursal, cada una con su teléfono, dirección y horario. */
+export const branchCards = {
+  label: "Sucursal",
+  /** Un ícono por tarjeta, en orden; se repiten si hay más sucursales. */
+  icons: [iconoSombrero, iconoTaza],
+  hoursLabel: "Horario",
+  hoursIcon: iconoSol,
+};
 
 export const formCopy = {
   eyebrow: "Escríbenos",
@@ -121,6 +122,11 @@ export const location = {
   photo: photos.aerial,
   facade: photos.sunrise,
   directions: "Cómo llegar",
+  cardTitle: "Elige tu sucursal",
+  switchLabel: "Sucursales",
+  addressLabel: "Dirección",
+  phoneLabel: "Teléfono",
+  hoursLabel: "Horario",
   /** Etiqueta del pin que señala el local en la foto aérea. */
   pin: "Aquí estamos",
   pinIcon: iconoTaco,
