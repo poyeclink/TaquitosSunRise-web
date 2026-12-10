@@ -4,7 +4,7 @@
  */
 export function TodoNote({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded border border-dashed border-current px-2 py-0.5 font-bold">
+    <span className="inline-block rounded border border-dashed border-current px-2 py-0.5 font-bold">
       TODO: {children}
     </span>
   );

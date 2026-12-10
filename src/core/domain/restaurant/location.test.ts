@@ -20,7 +20,7 @@ const weekdays6to2: WeeklyHours = {
   sun: day("08:00", "14:00"),
 };
 
-const location = (id: string, hours: WeeklyHours): Location => ({
+const location = (id: string, hours: WeeklyHours | null): Location => ({
   id,
   name: id,
   address: { street: "1 Main St", city: "Houston", state: "TX", zip: "77000" },
@@ -62,6 +62,11 @@ describe("sharedHours", () => {
 
   it("devuelve null sin sucursales", () => {
     expect(sharedHours([])).toBeNull();
+  });
+
+  it("devuelve null si alguna sucursal aún no tiene horario", () => {
+    expect(sharedHours([location("a", weekdays6to2), location("b", null)])).toBeNull();
+    expect(sharedHours([location("a", null), location("b", weekdays6to2)])).toBeNull();
   });
 });
 

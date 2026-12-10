@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useId, useState, type CSSProperties } from "react";
-import { catering } from "@/presentation/components/contact/contact-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { contactContent } from "@/presentation/components/contact/contact-content";
 import { PREFILL_EVENT, type PrefillDetail } from "@/presentation/components/contact/contact-form";
 import styles from "@/presentation/components/contact/contact.module.css";
 import homeStyles from "@/presentation/components/home/home.module.css";
@@ -12,14 +13,15 @@ import { RevealText } from "@/presentation/components/motion/reveal-text";
 import { smoothScrollTo } from "@/presentation/components/motion/smooth-scroll";
 import { TodoNote } from "@/presentation/components/todo-note";
 
-const { planner } = catering;
 
 /**
  * Invitación al catering con un planificador: tipo de evento + personas arman un
  * borrador del mensaje, que pasa al formulario con el motivo "Catering" ya elegido.
  * No calcula precios ni promete mínimos: eso lo define el cliente.
  */
-export function CateringBand() {
+export function CateringBand({ locale }: { locale: Locale }) {
+  const { catering } = contactContent[locale];
+  const { planner } = catering;
   const [eventIndex, setEventIndex] = useState(0);
   const [guests, setGuests] = useState(planner.guests.initial);
   const baseId = useId();
@@ -31,7 +33,7 @@ export function CateringBand() {
   const prefill = () => {
     const detail: PrefillDetail = { topic: "catering", message };
     window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail }));
-    const form = document.getElementById("formulario-title");
+    const form = document.getElementById("form-title");
     if (!form) return;
     const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     smoothScrollTo(form.getBoundingClientRect().top + window.scrollY - offset);

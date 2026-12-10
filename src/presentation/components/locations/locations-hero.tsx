@@ -3,21 +3,23 @@ import type { CSSProperties } from "react";
 import type { Location } from "@/core/domain/restaurant/location";
 import contactStyles from "@/presentation/components/contact/contact.module.css";
 import homeStyles from "@/presentation/components/home/home.module.css";
-import { locationsHero as copy } from "@/presentation/components/locations/locations-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { locationsContent } from "@/presentation/components/locations/locations-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { PointerField, Tilt } from "@/presentation/components/motion/pointer-fx";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
-const names = (locations: readonly Location[]) =>
-  new Intl.ListFormat("es", { type: "conjunction" }).format(locations.map(({ name }) => name));
+const names = (locations: readonly Location[], locale: Locale) =>
+  new Intl.ListFormat(locale, { type: "conjunction" }).format(locations.map(({ name }) => name));
 
 /**
  * Hero de "Ubicaciones": la vista aérea del local con el velo carmesí del sitio y, a la derecha,
  * una tarjeta por sucursal que lleva a su lugar en el mapa (`#id`).
  */
-export function LocationsHero({ locations }: { locations: readonly Location[] }) {
+export function LocationsHero({ locations, locale }: { locations: readonly Location[]; locale: Locale }) {
+  const copy = locationsContent[locale].locationsHero;
   return (
-    <section aria-labelledby="ubicaciones-title" className="relative isolate overflow-hidden bg-crimson text-white">
+    <section aria-labelledby="locations-title" className="relative isolate overflow-hidden bg-crimson text-white">
       <div aria-hidden className={`${motion.heroParallax} absolute -inset-y-[10%] inset-x-0 -z-20`}>
         <Image
           src={copy.photo.src}
@@ -47,7 +49,7 @@ export function LocationsHero({ locations }: { locations: readonly Location[] })
             >
               {copy.eyebrow}
             </p>
-            <h1 id="ubicaciones-title" className="text-balance text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+            <h1 id="locations-title" className="text-balance text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
               {copy.title.map((line, index) => (
                 <span key={line} className={`${motion.rise} block`} style={order(index + 1)}>
                   {line}
@@ -58,7 +60,7 @@ export function LocationsHero({ locations }: { locations: readonly Location[] })
               ))}
             </h1>
             <p className={`${motion.rise} max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl`} style={order(3)}>
-              {copy.lead(names(locations))}
+              {copy.lead(names(locations, locale))}
             </p>
           </div>
 

@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { openStatus, type WeeklyHours } from "@/core/domain/restaurant/location";
+import type { Locale } from "@/core/domain/shared/locale";
 import { localMoment, statusLabel } from "@/presentation/format/location";
 
 const MINUTE = 60_000;
@@ -19,12 +20,12 @@ const noMinute = () => null;
  * Insignia "Abierto ahora · cierra a las 2 pm" / "Cerrado · abre mañana a las 6 am",
  * calculada con la hora de Houston, no la del visitante.
  */
-export function OpenStatus({ hours, className = "" }: { hours: WeeklyHours; className?: string }) {
+export function OpenStatus({ hours, locale, className = "" }: { hours: WeeklyHours; locale: Locale; className?: string }) {
   const minute = useSyncExternalStore(subscribe, currentMinute, noMinute);
   if (minute === null) return null;
 
   const status = openStatus(hours, localMoment(new Date(minute * MINUTE)));
-  const { state, detail } = statusLabel(status);
+  const { state, detail } = statusLabel(status, locale);
 
   return (
     <p

@@ -9,7 +9,8 @@ import {
   type ContactField,
   type ContactTopic,
 } from "@/core/domain/contact/contact-message";
-import { errorText, formCopy } from "@/presentation/components/contact/contact-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { contactContent } from "@/presentation/components/contact/contact-content";
 import styles from "@/presentation/components/contact/contact.module.css";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
@@ -40,7 +41,8 @@ const BURST = [0, 45, 90, 135, 180, 225, 270, 315];
 const EMPTY = { name: "", reply: "", message: "" };
 const INITIAL: ContactFormState = { status: "idle" };
 
-export function ContactForm({ action }: { action: ContactFormAction }) {
+export function ContactForm({ action, locale }: { action: ContactFormAction; locale: Locale }) {
+  const { errorText, formCopy, contactUi } = contactContent[locale];
   const [state, formAction, pending] = useActionState(action, INITIAL);
   const [fields, setFields] = useState(EMPTY);
   const [topic, setTopic] = useState<ContactTopic>("general");
@@ -64,7 +66,7 @@ export function ContactForm({ action }: { action: ContactFormAction }) {
     };
     window.addEventListener(PREFILL_EVENT, onPrefill);
     return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
-  }, []);
+  }, [formCopy.topics]);
 
   // Validación en vivo con las mismas reglas que el servidor (dominio).
   const check = validateContactMessage({ ...fields, topic });
@@ -142,7 +144,7 @@ export function ContactForm({ action }: { action: ContactFormAction }) {
       {/* Trampa para bots: invisible para personas y lectores de pantalla. */}
       <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
         <label>
-          No llenar
+          {contactUi.honeypot}
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
@@ -189,7 +191,7 @@ export function ContactForm({ action }: { action: ContactFormAction }) {
         </div>
       </fieldset>
 
-      <div className="grid gap-7 sm:grid-cols-2 sm:gap-5">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-5">
         <Field
           id={`${baseId}-name`}
           name="name"
@@ -283,11 +285,11 @@ export function ContactForm({ action }: { action: ContactFormAction }) {
         </div>
       )}
 
-      <Magnetic className="relative self-start">
+      <Magnetic className="relative self-stretch sm:self-start">
       <button
         type="submit"
         disabled={pending}
-        className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-crimson px-9 py-4 text-lg font-bold text-white shadow-lg shadow-crimson/30 transition hover:-translate-y-0.5 hover:shadow-xl disabled:pointer-events-none disabled:opacity-80"
+        className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-crimson px-9 py-4 sm:w-auto text-lg font-bold text-white shadow-lg shadow-crimson/30 transition hover:-translate-y-0.5 hover:shadow-xl disabled:pointer-events-none disabled:opacity-80"
       >
         {/* Brillo que cruza el botón al pasar el cursor. */}
         <span

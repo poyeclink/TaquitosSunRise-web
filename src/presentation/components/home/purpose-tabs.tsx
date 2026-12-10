@@ -15,16 +15,16 @@ export interface PurposeItem {
  * con un fundido; los demás quedan invisibles (fuera del árbol de accesibilidad),
  * pero siguen en el HTML para SEO.
  */
-export function PurposeTabs({ items }: { items: readonly PurposeItem[] }) {
+export function PurposeTabs({ items, title }: { items: readonly PurposeItem[]; title: string }) {
   const { active, tabProps, panelProps } = useTabs(items.length);
 
   return (
     <div className="grid gap-8 rounded-[2rem] bg-charcoal p-6 text-white shadow-[0_2.5rem_5rem_-2.5rem] shadow-charcoal sm:gap-10 sm:rounded-[2.5rem] sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16 lg:p-16">
       <div>
-        <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] sm:mb-6 sm:text-sm">Lo que nos mueve</p>
+        <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] sm:mb-6 sm:text-sm">{title}</p>
         <div
           role="tablist"
-          aria-label="Lo que nos mueve"
+          aria-label={title}
           aria-orientation="vertical"
           className="flex flex-col items-start gap-1"
         >

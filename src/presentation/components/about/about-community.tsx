@@ -1,13 +1,16 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { community } from "@/presentation/components/about/about-content";
+import { aboutContent } from "@/presentation/components/about/about-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { Tilt } from "@/presentation/components/motion/pointer-fx";
 import { RevealText } from "@/presentation/components/motion/reveal-text";
 import homeStyles from "@/presentation/components/home/home.module.css";
+import { getLocale } from "@/presentation/i18n/locale";
 
 /** "Cada persona importa: quien llega, quien trabaja y quien vuelve" (manifiesto). */
-export function AboutCommunity() {
+export async function AboutCommunity() {
+  const { community } = aboutContent[await getLocale()];
+
   return (
     <section
       aria-labelledby="comunidad-title"
@@ -31,7 +34,7 @@ export function AboutCommunity() {
               style={{ "--i": index } as CSSProperties}
             >
               <Tilt
-                className={`${homeStyles.zoomOnHover} group isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[2rem] bg-charcoal p-6 shadow-[0_2rem_4rem_-2rem] shadow-charcoal/70 sm:p-8 md:aspect-[3/4]`}
+                className={`${homeStyles.zoomOnHover} group isolate flex aspect-square flex-col justify-end overflow-hidden rounded-[2rem] bg-charcoal p-6 shadow-[0_2rem_4rem_-2rem] shadow-charcoal/70 sm:aspect-[4/5] sm:p-8 md:aspect-[3/4]`}
               >
                 {/* Parallax interno: la foto se desplaza dentro del marco con el scroll. */}
                 <div aria-hidden className={`${motion.drift} absolute inset-x-0 -inset-y-[10%] -z-20`}>

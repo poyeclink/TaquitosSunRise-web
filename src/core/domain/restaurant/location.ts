@@ -33,9 +33,10 @@ export interface Location {
   /** Nombre corto con el que el cliente identifica la sucursal, p. ej. "Spring". */
   readonly name: string;
   readonly address: PostalAddress;
-  /** Teléfono tal como se muestra, p. ej. "(281) 528-2181". */
-  readonly phone: string;
-  readonly hours: WeeklyHours;
+  /** Teléfono tal como se muestra, p. ej. "(281) 528-2181". `null` = el cliente aún no lo entrega. */
+  readonly phone: string | null;
+  /** `null` = el cliente aún no entrega el horario (la UI muestra un TODO, nunca un horario inventado). */
+  readonly hours: WeeklyHours | null;
   readonly coordinates: GeoPoint;
 }
 
@@ -63,12 +64,13 @@ export function groupHours(hours: WeeklyHours): HoursGroup[] {
   return groups;
 }
 
-/** El horario común si todas las sucursales abren igual; `null` si alguna difiere. */
+/** El horario común si todas las sucursales abren igual; `null` si alguna difiere o no tiene horario. */
 export function sharedHours(locations: readonly Location[]): WeeklyHours | null {
   const [first, ...rest] = locations;
-  if (!first) return null;
-  const allSame = rest.every((location) => WEEKDAYS.every((day) => sameRange(location.hours[day], first.hours[day])));
-  return allSame ? first.hours : null;
+  const base = first?.hours;
+  if (!base) return null;
+  const allSame = rest.every(({ hours }) => hours !== null && WEEKDAYS.every((day) => sameRange(hours[day], base[day])));
+  return allSame ? base : null;
 }
 
 /** Dirección en una línea, lista para mostrar o buscar en mapas. */

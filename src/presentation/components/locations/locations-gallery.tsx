@@ -5,7 +5,8 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import type { Location } from "@/core/domain/restaurant/location";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import { useTabs } from "@/presentation/components/home/use-tabs";
-import { branchPhotos, locationsGallery as copy } from "@/presentation/components/locations/locations-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { branchPhotos, locationsContent } from "@/presentation/components/locations/locations-content";
 import styles from "@/presentation/components/locations/locations.module.css";
 import { TodoNote } from "@/presentation/components/todo-note";
 import type { Photo } from "@/presentation/media/photos";
@@ -17,9 +18,10 @@ const TILE = ["col-span-2 row-span-2", "", "row-span-2", "", "col-span-2", "col-
  * Fotos por sucursal en pestañas, con un visor a pantalla completa (`<dialog>` nativo:
  * Esc cierra y el foco vuelve a la foto). Si aún no hay fotos del local, lo dice con un TODO.
  */
-export function LocationsGallery({ locations }: { locations: readonly Location[] }) {
+export function LocationsGallery({ locations, locale }: { locations: readonly Location[]; locale: Locale }) {
+  const copy = locationsContent[locale].locationsGallery;
   // Abre en la primera sucursal que ya tiene fotos del local.
-  const withPhotos = locations.findIndex(({ id }) => branchPhotos(id).ofThisBranch);
+  const withPhotos = locations.findIndex(({ id }) => branchPhotos(id, locale).ofThisBranch);
   const { active, tabProps, panelProps } = useTabs(locations.length, Math.max(withPhotos, 0));
   const dialog = useRef<HTMLDialogElement>(null);
   const [viewer, setViewer] = useState<{ photos: readonly Photo[]; index: number } | null>(null);
@@ -47,12 +49,12 @@ export function LocationsGallery({ locations }: { locations: readonly Location[]
             </h2>
           </div>
           {locations.length > 1 && (
-            <div role="tablist" aria-label={copy.tabsLabel} className="flex gap-1 rounded-full bg-white p-1 shadow-lg shadow-charcoal/10 ring-1 ring-charcoal/10">
+            <div role="tablist" aria-label={copy.tabsLabel} className="grid w-full auto-cols-fr grid-flow-col gap-1 rounded-full bg-white p-1 shadow-lg shadow-charcoal/10 ring-1 ring-charcoal/10 sm:w-auto">
               {locations.map((location, index) => (
                 <button
                   key={location.id}
                   {...tabProps(index)}
-                  className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${
+                  className={`min-w-0 rounded-full px-1.5 py-2.5 text-[0.8125rem] font-bold transition max-[359px]:text-xs sm:px-5 sm:text-sm ${
                     index === active ? "bg-crimson text-white shadow-md shadow-crimson/30" : "text-charcoal hover:bg-crimson/[0.08]"
                   }`}
                 >
@@ -64,7 +66,7 @@ export function LocationsGallery({ locations }: { locations: readonly Location[]
         </header>
 
         {locations.map((location, index) => {
-          const { gallery, ofThisBranch } = branchPhotos(location.id);
+          const { gallery, ofThisBranch } = branchPhotos(location.id, locale);
           return (
             <div key={location.id} {...panelProps(index)} className="outline-none">
               {!ofThisBranch && (

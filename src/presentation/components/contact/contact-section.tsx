@@ -2,15 +2,16 @@ import Image from "next/image";
 import type { Location } from "@/core/domain/restaurant/location";
 import type { SocialLink } from "@/core/domain/restaurant/restaurant";
 import { ContactForm, type ContactFormAction } from "@/presentation/components/contact/contact-form";
-import { formCopy, visitCard } from "@/presentation/components/contact/contact-content";
+import { contactContent } from "@/presentation/components/contact/contact-content";
 import { LocationsDirectory } from "@/presentation/components/locations/location-info";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { RevealText } from "@/presentation/components/motion/reveal-text";
 import { SocialLinks } from "@/presentation/components/social-links";
+import { getLocale } from "@/presentation/i18n/locale";
 
 /** Formulario y, al lado, una tarjeta fija con los datos para visitarnos. */
-export function ContactSection({
+export async function ContactSection({
   action,
   locations,
   socials,
@@ -19,23 +20,26 @@ export function ContactSection({
   locations: readonly Location[];
   socials: readonly SocialLink[];
 }) {
+  const locale = await getLocale();
+  const { formCopy, visitCard, contactUi } = contactContent[locale];
+
   return (
-    <section id="formulario" aria-labelledby="formulario-title" className="bg-white px-4 pb-20 pt-16 sm:pb-28 sm:pt-20">
+    <section id="form" aria-labelledby="form-title" className="bg-white px-4 pb-20 pt-16 sm:pb-28 sm:pt-20">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
         <div className={`${motion.grow} rounded-[2rem] bg-white p-6 shadow-[0_2rem_5rem_-2.5rem] shadow-charcoal/40 ring-1 ring-charcoal/10 sm:rounded-[2.5rem] sm:p-10 lg:p-12`}>
           <header className="mb-8 sm:mb-10">
             <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-crimson">{formCopy.eyebrow}</p>
-            <h2 id="formulario-title" className="text-balance text-4xl sm:text-5xl">
+            <h2 id="form-title" className="text-balance text-4xl sm:text-5xl">
               <RevealText text={formCopy.title} />
             </h2>
             <p className="mt-4 max-w-lg text-lg leading-relaxed">{formCopy.lead}</p>
           </header>
-          <ContactForm action={action} />
+          <ContactForm action={action} locale={locale} />
         </div>
 
         {/* Tarjeta para visitarnos: fija mientras se llena el formulario, solo si cabe completa en pantalla. */}
         <aside
-          aria-label="Visítanos"
+          aria-label={contactUi.visitUs}
           className="lg:self-start lg:[@media(min-height:68rem)]:sticky lg:[@media(min-height:68rem)]:top-28"
         >
           <div className={`${motion.stagger} overflow-hidden rounded-[2rem] bg-charcoal text-white shadow-[0_2rem_4rem_-2rem] shadow-charcoal/60 sm:rounded-[2.5rem]`}>
@@ -55,10 +59,10 @@ export function ContactSection({
             </div>
 
             <div className="grid gap-4 p-6 sm:p-8">
-              <LocationsDirectory locations={locations} />
+              <LocationsDirectory locations={locations} locale={locale} compact />
               <div className="border-t border-white/15 pt-4">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/75">Redes sociales</p>
-                <SocialLinks socials={socials} className="mt-3" />
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/75">{contactUi.social}</p>
+                <SocialLinks socials={socials} locale={locale} className="mt-3" />
               </div>
             </div>
 

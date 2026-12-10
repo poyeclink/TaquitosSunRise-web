@@ -5,6 +5,8 @@ import { createMoney } from "@/core/domain/shared/money";
  * Menú general del cliente (PDF "Menú Pantallas", SEP 2024). Precios en centavos.
  * Es temporal: cuando exista `ToastMenuRepository`, el menú y los precios vienen de Toast POS.
  * Para un cambio de precios basta con editar los números de este archivo.
+ * Los textos van en inglés (idioma por defecto, como en el tablero y en Toast); el español
+ * vive en `sunrise-menu-translations.ts`.
  */
 
 type Spec = {
@@ -94,61 +96,61 @@ const drink = (id: string, name: string, cents: number): Spec => ({ id, name, va
 export const sunriseMenu: Menu = {
   categories: [
     category("build-your-own", "Build Your Own Tacos", 0, [
-      { id: "breakfast-taco", name: "Breakfast Taco", cents: 355, description: "Incluye hasta 2 ingredientes.", optionGroups: breakfastTaco },
-      { id: "lunch-tacos", name: "Lunch Tacos", cents: 425, description: "Incluye 1 carne.", optionGroups: lunchTaco },
-      { id: "breakfast-kid-box", name: "Breakfast Kid Box", cents: 300, description: "1 taco bite (dos ingredientes) + jugo de manzana o naranja (Apple or Orange juice)." },
-      { id: "lunch-kid-box", name: "Lunch Kid Box", cents: 350, description: "1 lunch taco bite + jugo de manzana o naranja (Apple or Orange juice)." },
+      { id: "breakfast-taco", name: "Breakfast Taco", cents: 355, description: "Includes up to 2 fillings.", optionGroups: breakfastTaco },
+      { id: "lunch-tacos", name: "Lunch Tacos", cents: 425, description: "Includes 1 protein.", optionGroups: lunchTaco },
+      { id: "breakfast-kid-box", name: "Breakfast Kid Box", cents: 300, description: "1 taco bite (two fillings) + apple or orange juice." },
+      { id: "lunch-kid-box", name: "Lunch Kid Box", cents: 350, description: "1 lunch taco bite + apple or orange juice." },
     ]),
     category("boxes", "Taco & Fajita Boxes", 1, [
       {
         id: "breakfast-taco-box",
         name: "Breakfast Taco Box",
         variants: [["20 tacos", 6500], ["50 tacos", 16250], ["100 tacos", 32500]],
-        description: "Elige dos ingredientes. Puedes cambiar los ingredientes cada 5 tacos.",
+        description: "Pick two fillings. You can change fillings every 5 tacos.",
       },
       {
         id: "lunch-taco-box",
         name: "Lunch Taco Box",
         variants: [["20 tacos", 7990], ["50 tacos", 19950], ["100 tacos", 39900]],
-        description: "Elige una opción de relleno.",
+        description: "Pick one protein option.",
       },
       {
         id: "fajita-box",
         name: "Fajita Box",
         cents: 4800,
-        notes: "Rinde de 2 a 4 personas",
-        description: "1 lb de fajitas (beef o chicken), 1 pinta de frijoles (refried o charros), 1 pinta de arroz, 6 tortillas, pico de gallo y salsa.",
+        notes: "Serves 2 to 4 people",
+        description: "1 lb of fajitas (beef or chicken), 1 pint of beans (refried or charros), 1 pint of rice, 6 tortillas, pico de gallo, and salsa.",
       },
       {
         id: "family-fajita-box",
         name: "Family Fajita Box",
         cents: 7200,
-        notes: "Rinde de 4 a 6 personas",
-        description: "2 lbs de fajitas (beef o chicken), 1 ½ pinta de frijoles (refried o charros), 1 ½ pinta de arroz, 1 docena de tortillas, pico de gallo y salsa.",
+        notes: "Serves 4 to 6 people",
+        description: "2 lbs of fajitas (beef or chicken), 1½ pints of beans (refried or charros), 1½ pints of rice, 1 dozen tortillas, pico de gallo, and salsa.",
       },
     ]),
     category("breakfast-specials", "Breakfast Specials", 2, [
-      { id: "rodeo-taco", name: "Rodeo Taco", cents: 698, description: "Brisket, huevo, papa y queso." },
-      { id: "mamas-migas-taco", name: "Mamas Migas Taco", cents: 550, description: "Chorizo, tocino, huevos a la mexicana con totopos (tortilla chips) y queso." },
-      { id: "el-jefe-taco", name: "El Jefe Taco", cents: 598, description: "Huevos a la mexicana, beef fajita y queso." },
-      { id: "machacado-taco", name: "Machacado Taco", cents: 550, description: "Carne seca deshebrada (shredded beef jerky), huevo, tomate, cebolla y jalapeño." },
-      { id: "mindful-taco", name: "Mindful Taco", cents: 325, description: "Frijoles, papa, pico de gallo asado y aguacate." },
-      { id: "machacado-plate", name: "Machacado Plate", cents: 1269, description: "Dos huevos revueltos a la mexicana mezclados con carne seca deshebrada, acompañado de frijoles, papas y 2 tortillas." },
-      { id: "ranchero-plate", name: "Ranchero Plate", cents: 1269, description: "Dos huevos estrellados (over easy) bañados en salsa ranchera, acompañado de beef fajita, frijoles, papa y 2 tortillas." },
-      { id: "a-la-mexicana-plate", name: "A La Mexicana Plate", cents: 1164, description: "Dos huevos revueltos mezclados con cebolla, tomate y jalapeño, acompañado de frijoles, papas y 2 tortillas." },
-      { id: "barbacoa-plate", name: "Barbacoa Plate", cents: 1269, description: "Dos huevos estrellados (over easy) bañados en salsa ranchera, acompañado de barbacoa, frijoles, papas y 2 tortillas." },
-      { id: "migas-plate", name: "Migas Plate", cents: 1164, description: "Dos huevos revueltos mezclados con tortilla de maíz crujiente, cebolla, tomate y jalapeño, acompañado de frijoles, papas y 2 tortillas." },
+      { id: "rodeo-taco", name: "Rodeo Taco", cents: 698, description: "Brisket, egg, potato, and cheese." },
+      { id: "mamas-migas-taco", name: "Mamas Migas Taco", cents: 550, description: "Chorizo, bacon, scrambled eggs with tortilla chips, and cheese." },
+      { id: "el-jefe-taco", name: "El Jefe Taco", cents: 598, description: "Scrambled eggs, beef fajita, and cheese." },
+      { id: "machacado-taco", name: "Machacado Taco", cents: 550, description: "Shredded beef jerky, egg, tomato, onion, and jalapeño." },
+      { id: "mindful-taco", name: "Mindful Taco", cents: 325, description: "Beans, potato, charred pico de gallo, and avocado." },
+      { id: "machacado-plate", name: "Machacado Plate", cents: 1269, description: "Two scrambled eggs mixed with shredded beef jerky, served with beans, potatoes, and 2 tortillas." },
+      { id: "ranchero-plate", name: "Ranchero Plate", cents: 1269, description: "Two fried eggs covered in ranchero sauce, served with beef fajita, beans, potato, and 2 tortillas." },
+      { id: "a-la-mexicana-plate", name: "A La Mexicana Plate", cents: 1164, description: "Two scrambled eggs mixed with onion, tomato, and jalapeño, served with beans, potatoes, and 2 tortillas." },
+      { id: "barbacoa-plate", name: "Barbacoa Plate", cents: 1269, description: "Two fried eggs covered in ranchero sauce, served with barbacoa, beans, potatoes, and 2 tortillas." },
+      { id: "migas-plate", name: "Migas Plate", cents: 1164, description: "Two scrambled eggs mixed with crispy corn tortilla, onion, tomato, and jalapeño, served with beans, potatoes, and 2 tortillas." },
     ]),
     category("lunch-specials", "Lunch Specials", 3, [
-      { id: "stewy-taco", name: "Stewy Taco", cents: 750, description: "Carne guisada, frijoles refritos, arroz, aguacate y queso." },
-      { id: "casita-taco", name: "Casita Taco", cents: 750, description: "Beef o chicken fajita, frijoles refritos, aguacate, queso y pico de gallo." },
-      { id: "crispy-corn-tacos-plate", name: "Crispy Corn Tacos Plate (3)", cents: 1269, description: "3 tacos dorados rellenos de picadillo, lechuga, tomate, queso y crema agria, acompañados de arroz y frijoles." },
-      { id: "flauta-plate", name: "Flauta Plate", cents: 1269, description: "3 taquitos rellenos de pollo, acompañados de arroz, frijoles y crema agria.", notes: "Agregar guacamole: +$0.75" },
-      { id: "enchilada-plate", name: "Enchilada Plate (3)", cents: 1080, description: "3 enchiladas de queso con salsa gravy, acompañadas de arroz y frijoles." },
-      { id: "carne-guisada-plate", name: "Carne Guisada Plate", cents: 1269, description: "Trozos de res guisada (beef tips), acompañados de arroz, frijoles, ensalada y 2 tortillas." },
-      { id: "fajita-plate", name: "Fajita Plate", cents: 1269, description: "Beef o chicken fajita, acompañados de arroz, frijoles, ensalada y 2 tortillas." },
-      { id: "quesadilla", name: "Quesadilla", cents: 1269, description: "Quesadilla de beef o chicken fajita, acompañada de arroz, frijoles y crema agria.", notes: "Agregar guacamole: +$0.75" },
-      { id: "torta", name: "Torta", cents: 1080, description: "Pan de torta relleno de beef o chicken fajita, crema agria, frijoles, lechuga, tomate, aguacate y queso." },
+      { id: "stewy-taco", name: "Stewy Taco", cents: 750, description: "Carne guisada, refried beans, rice, avocado, and cheese." },
+      { id: "casita-taco", name: "Casita Taco", cents: 750, description: "Beef or chicken fajita, refried beans, avocado, cheese, and pico de gallo." },
+      { id: "crispy-corn-tacos-plate", name: "Crispy Corn Tacos Plate (3)", cents: 1269, description: "3 crispy tacos filled with picadillo, lettuce, tomato, cheese, and sour cream, served with rice and beans." },
+      { id: "flauta-plate", name: "Flauta Plate", cents: 1269, description: "3 flautas filled with chicken, served with rice, beans, and sour cream.", notes: "Add guacamole: +$0.75" },
+      { id: "enchilada-plate", name: "Enchilada Plate (3)", cents: 1080, description: "3 cheese enchiladas with gravy sauce, served with rice and beans." },
+      { id: "carne-guisada-plate", name: "Carne Guisada Plate", cents: 1269, description: "Beef tips in stew, served with rice, beans, salad, and 2 tortillas." },
+      { id: "fajita-plate", name: "Fajita Plate", cents: 1269, description: "Beef or chicken fajita, served with rice, beans, salad, and 2 tortillas." },
+      { id: "quesadilla", name: "Quesadilla", cents: 1269, description: "Beef or chicken fajita quesadilla, served with rice, beans, and sour cream.", notes: "Add guacamole: +$0.75" },
+      { id: "torta", name: "Torta", cents: 1080, description: "Torta bread filled with beef or chicken fajita, sour cream, beans, lettuce, tomato, avocado, and cheese." },
     ]),
     category("sides-pint", "By the Pint", 4, [
       { id: "pint-charro-beans", name: "Charro Beans", cents: 420 },
@@ -173,13 +175,13 @@ export const sunriseMenu: Menu = {
       { id: "menudo-large", name: "Menudo (Large)", cents: 1299, weekendsOnly: true },
     ]),
     category("coffee", "Hot or Iced Coffee", 7, [
-      coffee("hand-roasted-coffee", "Hand-Roasted Coffee", 250, 300, undefined, "Incluye refill"),
+      coffee("hand-roasted-coffee", "Hand-Roasted Coffee", 250, 300, undefined, "Includes refill"),
       coffee("americano", "Americano", 299, 349),
       coffee("cappuccino", "Cappuccino", 399, 429),
       coffee("latte", "Latte", 449, 499),
-      coffee("xocolatl-mocha", "Xocolatl Mocha", 499, 549, "Café negro mezclado con cacao puro y canela."),
+      coffee("xocolatl-mocha", "Xocolatl Mocha", 499, 549, "Black coffee blended with pure cacao and cinnamon."),
       coffee("horchalatte", "Horchalatte", 499, 549),
-      coffee("tres-leches-latte", "Tres Leches Latte", 499, 549, "Café negro mezclado con leche condensada."),
+      coffee("tres-leches-latte", "Tres Leches Latte", 499, 549, "Black coffee blended with sweetened condensed milk."),
       { id: "espresso", name: "Espresso", variants: [["Small", 249]] },
       { id: "grandmas-hot-chocolate", name: "Grandmas Hot Chocolate", variants: [["Small", 295]] },
     ]),

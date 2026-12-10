@@ -1,12 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { menuClosing as copy } from "@/presentation/components/menu/menu-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { menuContent } from "@/presentation/components/menu/menu-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { Magnetic } from "@/presentation/components/motion/pointer-fx";
+import { localizeHref } from "@/presentation/i18n/href";
 
 /** Cierre del menú: invitación al catering y a encontrar la sucursal más cercana. */
-export function MenuClosing() {
+export function MenuClosing({ locale }: { locale: Locale }) {
+  const copy = menuContent[locale].menuClosing;
   return (
     <section aria-labelledby="menu-cierre" className="bg-white px-4 py-16 sm:py-24">
       <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-crimson px-6 py-14 text-center text-white shadow-[0_2.5rem_5rem_-3rem] shadow-crimson sm:px-12 sm:py-16">
@@ -28,7 +31,7 @@ export function MenuClosing() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Magnetic>
             <Link
-              href={copy.primary.href}
+              href={localizeHref(locale, copy.primary.href)}
               className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-white"
             >
               {copy.primary.label}
@@ -38,7 +41,7 @@ export function MenuClosing() {
             </Link>
           </Magnetic>
           <Link
-            href={copy.secondary.href}
+            href={localizeHref(locale, copy.secondary.href)}
             className="inline-flex items-center rounded-full border-2 border-white/70 px-7 py-3.5 text-lg font-bold transition hover:bg-white hover:text-crimson focus-visible:outline-white"
           >
             {copy.secondary.label}

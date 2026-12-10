@@ -14,22 +14,32 @@ describe("formatTime", () => {
 });
 
 describe("hoursRows", () => {
+  const at = (opens: string, closes: string) => ({ opens, closes });
+  const week = {
+    mon: at("06:00", "14:00"),
+    tue: at("06:00", "14:00"),
+    wed: at("06:00", "14:00"),
+    thu: at("06:00", "14:00"),
+    fri: at("06:00", "15:00"),
+    sat: at("06:30", "15:00"),
+    sun: null,
+  };
+
   it("agrupa días y nombra el rango completo para lectores de pantalla", () => {
-    const at = (opens: string, closes: string) => ({ opens, closes });
-    const rows = hoursRows({
-      mon: at("06:00", "14:00"),
-      tue: at("06:00", "14:00"),
-      wed: at("06:00", "14:00"),
-      thu: at("06:00", "14:00"),
-      fri: at("06:00", "15:00"),
-      sat: at("06:30", "15:00"),
-      sun: null,
-    });
-    expect(rows).toEqual([
+    expect(hoursRows(week, "es")).toEqual([
       { days: "Lun–Jue", daysLong: "lunes a jueves", time: "6 am – 2 pm" },
       { days: "Vie", daysLong: "viernes", time: "6 am – 3 pm" },
       { days: "Sáb", daysLong: "sábado", time: "6:30 am – 3 pm" },
       { days: "Dom", daysLong: "domingo", time: "Cerrado" },
+    ]);
+  });
+
+  it("en inglés usa los nombres de los días en inglés", () => {
+    expect(hoursRows(week, "en")).toEqual([
+      { days: "Mon–Thu", daysLong: "Monday through Thursday", time: "6 am – 2 pm" },
+      { days: "Fri", daysLong: "Friday", time: "6 am – 3 pm" },
+      { days: "Sat", daysLong: "Saturday", time: "6:30 am – 3 pm" },
+      { days: "Sun", daysLong: "Sunday", time: "Closed" },
     ]);
   });
 });
@@ -64,6 +74,14 @@ describe("statusLabel", () => {
     [{ open: false, next: { day: "sun", time: "07:00", daysAhead: 1 } } as const, "Cerrado", "abre mañana a las 7 am"],
     [{ open: false, next: { day: "mon", time: "06:00", daysAhead: 3 } } as const, "Cerrado", "abre el lunes a las 6 am"],
   ])("%o", (status, state, detail) => {
-    expect(statusLabel(status)).toEqual({ state, detail });
+    expect(statusLabel(status, "es")).toEqual({ state, detail });
+  });
+
+  it.each([
+    [{ open: true, closes: "14:00" } as const, "Open now", "closes at 2 pm"],
+    [{ open: false, next: { day: "sun", time: "07:00", daysAhead: 1 } } as const, "Closed", "opens tomorrow at 7 am"],
+    [{ open: false, next: { day: "mon", time: "06:00", daysAhead: 3 } } as const, "Closed", "opens on Monday at 6 am"],
+  ])("en inglés: %o", (status, state, detail) => {
+    expect(statusLabel(status, "en")).toEqual({ state, detail });
   });
 });

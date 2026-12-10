@@ -1,9 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeroOrbit } from "@/presentation/components/home/hero-orbit";
-import { hero } from "@/presentation/components/home/home-content";
+import { homeContent } from "@/presentation/components/home/home-content";
+import { localizeHref } from "@/presentation/i18n/href";
+import { getLocale } from "@/presentation/i18n/locale";
 
-export function Hero() {
+export async function Hero() {
+  const locale = await getLocale();
+  const { hero, homeUi } = homeContent[locale];
+
   return (
     <section className="relative isolate overflow-hidden bg-crimson text-white">
       <Image src={hero.texture} alt="" fill sizes="100vw" className="-z-10 object-cover" />
@@ -26,19 +31,19 @@ export function Hero() {
           </p>
           <div className="flex flex-wrap justify-center gap-3 md:justify-start">
             <Link
-              href="/menu"
+              href={localizeHref(locale, "/menu")}
               className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-white"
             >
-              Ver el menú
+              {homeUi.menuCta}
               <span aria-hidden className="transition-transform group-hover:translate-x-1">
                 →
               </span>
             </Link>
             <a
-              href="#historia"
+              href="#story"
               className="inline-flex items-center rounded-full border-2 border-white/70 px-7 py-3.5 text-lg font-bold transition hover:bg-white/10 focus-visible:outline-white"
             >
-              Conócenos
+              {homeUi.learnMore}
             </a>
           </div>
           <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.18em] sm:gap-x-5 sm:text-sm sm:tracking-[0.2em] text-white/90 md:justify-start">
@@ -51,7 +56,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <HeroOrbit />
+        <HeroOrbit locale={locale} />
       </div>
 
       {/* Horizonte: el arco blanco evoca el sol que sale. */}

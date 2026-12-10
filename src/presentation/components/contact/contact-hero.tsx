@@ -1,17 +1,21 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Location } from "@/core/domain/restaurant/location";
-import { branchCards, contactHero } from "@/presentation/components/contact/contact-content";
+import { contactContent } from "@/presentation/components/contact/contact-content";
 import styles from "@/presentation/components/contact/contact.module.css";
 import { RotatingWords } from "@/presentation/components/contact/rotating-words";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { Magnetic, PointerField, Tilt } from "@/presentation/components/motion/pointer-fx";
 import { AddressLink, HoursList, PhoneLink } from "@/presentation/components/locations/location-info";
+import { getLocale } from "@/presentation/i18n/locale";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
-export function ContactHero({ locations }: { locations: readonly Location[] }) {
+export async function ContactHero({ locations }: { locations: readonly Location[] }) {
+  const locale = await getLocale();
+  const { contactHero, contactUi, branchCards, location: locationCopy } = contactContent[locale];
+
   return (
     <>
     <section aria-labelledby="contacto-title" className="relative isolate overflow-hidden bg-crimson text-white">
@@ -64,11 +68,11 @@ export function ContactHero({ locations }: { locations: readonly Location[] }) {
             </p>
             <Magnetic>
               <a
-                href="#formulario"
+                href="#form"
                 className={`${motion.rise} group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:shadow-xl focus-visible:outline-white`}
                 style={order(5)}
               >
-                Escríbenos
+                {contactUi.writeUs}
                 <span aria-hidden className={homeStyles.nudge}>
                   ↓
                 </span>
@@ -120,15 +124,21 @@ export function ContactHero({ locations }: { locations: readonly Location[] }) {
       </svg>
     </section>
 
-      {/* Una tarjeta por sucursal: fuera de la sección (que recorta) para montarse sobre su borde. */}
-      <ul aria-label="Sucursales" className="relative z-10 mx-auto -mt-32 grid max-w-6xl gap-4 px-4 sm:-mt-28 md:grid-cols-2 md:gap-5">
+      {/*
+        Una tarjeta por sucursal: fuera de la sección (que recorta) para montarse sobre su borde.
+        Tres por fila en escritorio; en tablet, si queda una sola al final, ocupa todo el ancho.
+      */}
+      <ul
+        aria-label={locationCopy.switchLabel}
+        className="relative z-10 mx-auto -mt-32 grid max-w-6xl gap-4 px-4 sm:-mt-28 md:grid-cols-2 md:gap-5 lg:grid-cols-3"
+      >
         {locations.map((location, index) => (
-          <li key={location.id} className={motion.rise} style={order(5 + index)}>
+          <li key={location.id} className={`${motion.rise} md:last:odd:col-span-2 lg:last:odd:col-span-1`} style={order(5 + index)}>
             <Tilt
               max={4}
               className="group h-full rounded-[1.75rem] bg-white text-charcoal shadow-[0_1.5rem_3rem_-1.5rem] shadow-charcoal/50 ring-1 ring-charcoal/5"
             >
-              <div className="grid h-full gap-5 p-5 sm:p-6 lg:grid-cols-[1fr_auto] lg:gap-6">
+              <div className="flex h-full flex-col gap-5 p-5 sm:p-6">
                 <div className="flex gap-4">
                   <span className="grid size-14 shrink-0 place-items-center rounded-full bg-crimson/[0.08] transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
                     <Image src={branchCards.icons[index % branchCards.icons.length]} alt="" className="h-auto w-9" />
@@ -138,19 +148,19 @@ export function ContactHero({ locations }: { locations: readonly Location[] }) {
                       {branchCards.label} {location.name}
                     </h2>
                     <p className="mt-1 text-2xl font-bold">
-                      <PhoneLink location={location} />
+                      <PhoneLink location={location} locale={locale} />
                     </p>
                     <p className="mt-1 leading-snug text-charcoal/85">
-                      <AddressLink location={location} />
+                      <AddressLink location={location} locale={locale} />
                     </p>
                   </div>
                 </div>
-                <div className="border-t border-charcoal/10 pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                <div className="border-t border-charcoal/10 pt-4">
                   <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-charcoal/80">
                     <Image src={branchCards.hoursIcon} alt="" className="h-auto w-4" />
                     {branchCards.hoursLabel}
                   </p>
-                  <HoursList hours={location.hours} className="mt-2 text-sm" />
+                  <HoursList hours={location.hours} locale={locale} name={location.name} className="mt-2 text-sm" />
                 </div>
               </div>
             </Tilt>

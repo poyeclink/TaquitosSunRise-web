@@ -5,7 +5,9 @@ import contactStyles from "@/presentation/components/contact/contact.module.css"
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { Magnetic, PointerField, Tilt } from "@/presentation/components/motion/pointer-fx";
-import { notFoundHero, notFoundSuggestions } from "@/presentation/components/not-found/not-found-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { notFoundContent } from "@/presentation/components/not-found/not-found-content";
+import { localizeHref } from "@/presentation/i18n/href";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 const depth = (value: number) => ({ "--depth": value }) as CSSProperties;
@@ -15,7 +17,8 @@ const depth = (value: number) => ({ "--depth": value }) as CSSProperties;
  * (rayos que giran, texto en círculo y el personaje), íconos que siguen al cursor y,
  * debajo, accesos a las páginas principales.
  */
-export function NotFoundView() {
+export function NotFoundView({ locale }: { locale: Locale }) {
+  const { notFoundHero } = notFoundContent[locale];
   return (
     <>
       <section aria-labelledby="not-found-title" className="relative isolate overflow-hidden bg-crimson text-white">
@@ -31,7 +34,7 @@ export function NotFoundView() {
               >
                 {notFoundHero.eyebrow}
               </p>
-              <h1 id="not-found-title" className="text-balance text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+              <h1 id="not-found-title" className="text-balance text-[2.5rem] leading-[1.05] min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
                 {notFoundHero.title.map((line, index) => (
                   <span key={line} className={`${motion.rise} block`} style={order(index + 1)}>
                     {line}
@@ -48,7 +51,7 @@ export function NotFoundView() {
               <div className={`${motion.rise} flex flex-wrap justify-center gap-3 md:justify-start`} style={order(4)}>
                 <Magnetic>
                   <Link
-                    href={notFoundHero.primary.href}
+                    href={localizeHref(locale, notFoundHero.primary.href)}
                     className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-white"
                   >
                     <span aria-hidden className="transition-transform group-hover:-translate-x-1">
@@ -58,7 +61,7 @@ export function NotFoundView() {
                   </Link>
                 </Magnetic>
                 <Link
-                  href={notFoundHero.secondary.href}
+                  href={localizeHref(locale, notFoundHero.secondary.href)}
                   className="inline-flex items-center rounded-full border-2 border-white/70 px-7 py-3.5 text-lg font-bold transition hover:bg-white/10 focus-visible:outline-white"
                 >
                   {notFoundHero.secondary.label}
@@ -68,7 +71,7 @@ export function NotFoundView() {
               <p className={`${motion.rise} text-white/90`} style={order(5)}>
                 {notFoundHero.help.prefix}{" "}
                 <Link
-                  href={notFoundHero.help.href}
+                  href={localizeHref(locale, notFoundHero.help.href)}
                   className="group inline-flex items-center gap-1 font-bold underline decoration-white/50 underline-offset-4 transition hover:decoration-white"
                 >
                   {notFoundHero.help.label}
@@ -79,7 +82,7 @@ export function NotFoundView() {
               </p>
             </div>
 
-            <FourOhFour />
+            <FourOhFour locale={locale} />
           </div>
         </PointerField>
 
@@ -94,14 +97,15 @@ export function NotFoundView() {
         </svg>
       </section>
 
-      <Suggestions />
+      <Suggestions locale={locale} />
     </>
   );
 }
 
 /** "4 ☀ 4": decorativo (el h1 y el eyebrow ya dicen que es un 404). */
-function FourOhFour() {
-  const digit = "block text-[7rem] font-bold leading-none drop-shadow-[0_0.5rem_1.5rem_rgb(0_0_0/0.18)] sm:text-[9rem] lg:text-[11rem]";
+function FourOhFour({ locale }: { locale: Locale }) {
+  const { notFoundHero } = notFoundContent[locale];
+  const digit = "block text-[5.5rem] font-bold min-[400px]:text-[7rem] leading-none drop-shadow-[0_0.5rem_1.5rem_rgb(0_0_0/0.18)] sm:text-[9rem] lg:text-[11rem]";
 
   return (
     <div aria-hidden className={`${motion.rise} order-first flex justify-center md:order-none`} style={order(2)}>
@@ -158,7 +162,8 @@ function FourOhFour() {
 }
 
 /** Accesos a las páginas principales, con el cierre "Tu casa always". */
-function Suggestions() {
+function Suggestions({ locale }: { locale: Locale }) {
+  const { notFoundSuggestions } = notFoundContent[locale];
   return (
     <section aria-labelledby="sugerencias-title" className="bg-white px-4 pb-20 pt-14 sm:pb-28 sm:pt-16">
       <div className="mx-auto max-w-6xl">
@@ -176,7 +181,7 @@ function Suggestions() {
                 max={5}
                 className="group h-full rounded-[1.75rem] bg-white text-charcoal shadow-[0_1.5rem_3rem_-1.5rem] shadow-charcoal/40 ring-1 ring-charcoal/10 transition hover:ring-crimson/30"
               >
-                <Link href={link.href} className="flex h-full flex-col gap-4 rounded-[inherit] p-6 sm:p-7">
+                <Link href={localizeHref(locale, link.href)} className="flex h-full flex-col gap-4 rounded-[inherit] p-6 sm:p-7">
                   <span className="grid size-14 place-items-center rounded-full bg-crimson/[0.08] transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
                     <Image src={link.icon} alt="" className="h-auto w-9" />
                   </span>

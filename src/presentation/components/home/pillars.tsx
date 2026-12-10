@@ -2,14 +2,16 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
-import { pillars } from "@/presentation/components/home/home-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { homeContent } from "@/presentation/components/home/home-content";
 import styles from "@/presentation/components/home/home.module.css";
 
 /**
  * Los pilares como paneles de foto: el activo se abre y muestra su lettering y su texto;
  * los demás quedan como franjas en gris. Se abren al pasar el cursor, con foco o al tocar.
  */
-export function Pillars({ names }: { names: readonly string[] }) {
+export function Pillars({ names, locale }: { names: readonly string[]; locale: Locale }) {
+  const { pillars, homeUi } = homeContent[locale];
   const [active, setActive] = useState(0);
   const baseId = useId();
   const items = names.flatMap((name) => (pillars[name] ? [{ name, ...pillars[name] }] : []));
@@ -17,12 +19,12 @@ export function Pillars({ names }: { names: readonly string[] }) {
   return (
     <section aria-labelledby="pilares-title" className="bg-charcoal px-4 py-20 text-white sm:py-28">
       <header className={`${styles.reveal} mx-auto mb-12 max-w-2xl text-center sm:mb-16`}>
-        <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em]">Nuestros pilares</p>
-        <h2 id="pilares-title" className="text-4xl sm:text-5xl">
+        <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em]">{homeUi.pillarsEyebrow}</p>
+        <h2 id="pilares-title" className="text-balance text-[1.75rem] leading-tight min-[360px]:text-[2rem] sm:text-5xl">
           {items.map(({ name }, index) => (
             <span key={name}>
               {index > 0 && (
-                <span aria-hidden className="mx-3 text-aqua">
+                <span aria-hidden className="mx-2 text-aqua sm:mx-3">
                   ›
                 </span>
               )}

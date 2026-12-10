@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { kitchen } from "@/presentation/components/about/about-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { aboutContent } from "@/presentation/components/about/about-content";
 import styles from "@/presentation/components/about/about.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { RevealText } from "@/presentation/components/motion/reveal-text";
@@ -16,7 +17,8 @@ const pad = (value: number) => String(value).padStart(2, "0");
  *   (CSS scroll-driven; el componente solo mide `--shift`, lo que sobra del carril).
  * - Resto: carrusel con scroll nativo (táctil, rueda, teclado), arrastre con mouse y botones.
  */
-export function KitchenGallery() {
+export function KitchenGallery({ locale }: { locale: Locale }) {
+  const { kitchen, aboutUi } = aboutContent[locale];
   const track = useRef<HTMLOListElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
   const [shift, setShift] = useState(0);
@@ -96,15 +98,15 @@ export function KitchenGallery() {
             </h2>
           </header>
           <div className={`${styles.kitchenNav} flex items-center gap-3`}>
-            <button type="button" onClick={() => go(-1)} disabled={state.atStart} aria-label="Paso anterior" className={`${arrow} border-2 border-charcoal/20 hover:border-crimson hover:text-crimson`}>
+            <button type="button" onClick={() => go(-1)} disabled={state.atStart} aria-label={aboutUi.kitchenPrev} className={`${arrow} border-2 border-charcoal/20 hover:border-crimson hover:text-crimson`}>
               <span aria-hidden>←</span>
             </button>
-            <button type="button" onClick={() => go(1)} disabled={state.atEnd} aria-label="Paso siguiente" className={`${arrow} bg-crimson text-white shadow-lg shadow-crimson/30 hover:-translate-y-0.5`}>
+            <button type="button" onClick={() => go(1)} disabled={state.atEnd} aria-label={aboutUi.kitchenNext} className={`${arrow} bg-crimson text-white shadow-lg shadow-crimson/30 hover:-translate-y-0.5`}>
               <span aria-hidden>→</span>
             </button>
           </div>
           <p className={`${styles.kitchenHint} items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-charcoal/70`}>
-            Sigue bajando <span aria-hidden className={homeStyles.nudge}>↓</span>
+            {aboutUi.kitchenHint} <span aria-hidden className={homeStyles.nudge}>↓</span>
           </p>
         </div>
 
@@ -118,7 +120,7 @@ export function KitchenGallery() {
           onPointerCancel={endDrag}
           onLostPointerCapture={endDrag}
           tabIndex={0}
-          aria-label="Pasos de nuestra cocina"
+          aria-label={aboutUi.kitchenTrackLabel}
           className={`${styles.kitchenTrack} ${dragging ? styles.dragging : "cursor-grab"} relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[max(1rem,calc((100%_-_72rem)/2_+_1rem))] pb-4 [scrollbar-width:none] scroll-px-[max(1rem,calc((100%_-_72rem)/2_+_1rem))] focus-visible:-outline-offset-4 sm:gap-6 [&::-webkit-scrollbar]:hidden`}
         >
           {kitchen.steps.map((step, index) => (

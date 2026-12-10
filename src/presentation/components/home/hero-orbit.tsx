@@ -3,15 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { hero } from "@/presentation/components/home/home-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { homeContent } from "@/presentation/components/home/home-content";
 import styles from "@/presentation/components/home/home.module.css";
+import { localizeHref } from "@/presentation/i18n/href";
 
-/** Lo que abre cada círculo: los íconos de la órbita y, al final, el sello del personaje. */
-const ITEMS = [
-  ...hero.orbit.map((icon) => ({ icon: icon.src, ...icon.reveal })),
-  { icon: hero.isotipo, ...hero.sealReveal },
-];
-const SEAL = ITEMS.length - 1;
 const SPARKS = Array.from({ length: 10 }, (_, index) => index * 36);
 
 /**
@@ -19,7 +15,14 @@ const SPARKS = Array.from({ length: 10 }, (_, index) => index * 36);
  * y siguen sutilmente al cursor. Cada ícono (y el sello) abre una tarjeta con su lettering:
  * la tarjeta nace desde el círculo tocado, con un destello de chispas.
  */
-export function HeroOrbit() {
+export function HeroOrbit({ locale }: { locale: Locale }) {
+  const { hero, homeUi } = homeContent[locale];
+  /** Lo que abre cada círculo: los íconos de la órbita y, al final, el sello del personaje. */
+  const ITEMS = [
+    ...hero.orbit.map((icon) => ({ icon: icon.src, ...icon.reveal })),
+    { icon: hero.isotipo, ...hero.sealReveal },
+  ];
+  const SEAL = ITEMS.length - 1;
   const ref = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -212,7 +215,7 @@ export function HeroOrbit() {
       >
         <button
           type="button"
-          aria-label="Cerrar"
+          aria-label={homeUi.close}
           onClick={() => {
             const last = open;
             setOpen(null);
@@ -245,7 +248,7 @@ export function HeroOrbit() {
         <p className="mt-4 text-base leading-relaxed">{item.text}</p>
 
         <Link
-          href={item.cta.href}
+          href={localizeHref(locale, item.cta.href)}
           onClick={() => setOpen(null)}
           className="group mt-5 inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-base font-bold text-white shadow-lg shadow-crimson/30 transition hover:-translate-y-0.5"
         >

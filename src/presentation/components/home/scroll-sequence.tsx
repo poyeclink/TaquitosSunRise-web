@@ -3,12 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { sequence, type SequenceChapter } from "@/presentation/components/home/home-content";
+import { DEFAULT_LOCALE, type Locale } from "@/core/domain/shared/locale";
+import { homeContent, type SequenceChapter } from "@/presentation/components/home/home-content";
 import styles from "@/presentation/components/home/home.module.css";
 import { smoothScrollTo } from "@/presentation/components/motion/smooth-scroll";
+import { localizeHref } from "@/presentation/i18n/href";
 
-const { frames } = sequence;
-const chapters: readonly SequenceChapter[] = sequence.chapters;
+/** Los frames son iguales en todos los idiomas; solo cambian los textos. */
+const { frames } = homeContent[DEFAULT_LOCALE].sequence;
 
 /** Los frames terminan al 92 % del scroll: el último capítulo descansa sobre la imagen final. */
 const HOLD = 0.92;
@@ -42,7 +44,9 @@ const MEDIA = `${styles.sequenceMedia} absolute inset-0 size-full object-contain
  * La sección es alta y el escenario queda fijo (sticky) mientras se recorre.
  * Con `prefers-reduced-motion` no hay scroll largo: imagen final fija y capítulos apilados.
  */
-export function ScrollSequence() {
+export function ScrollSequence({ locale }: { locale: Locale }) {
+  const { sequence, homeUi } = homeContent[locale];
+  const chapters: readonly SequenceChapter[] = sequence.chapters;
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(0);
@@ -149,7 +153,7 @@ export function ScrollSequence() {
       observer.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [chapters.length]);
 
   /** Lleva el scroll al capítulo elegido en la barra. */
   const jump = (index: number) => {
@@ -198,7 +202,7 @@ export function ScrollSequence() {
           <button
             type="button"
             onClick={advance}
-            aria-label={active < chapters.length - 1 ? `Siguiente fase: ${chapters[active + 1].nav}` : "Seguir bajando"}
+            aria-label={active < chapters.length - 1 ? homeUi.sequenceNext(chapters[active + 1].nav) : homeUi.sequenceKeepScrolling}
             className="group absolute bottom-0 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5 rounded-full p-2 text-xs font-bold uppercase tracking-[0.25em] text-charcoal/75 transition-colors hover:text-crimson focus-visible:outline-3 focus-visible:outline-aqua motion-reduce:hidden wide:bottom-6 wide:left-auto wide:right-10 wide:translate-x-0"
           >
             {sequence.hint}
@@ -307,7 +311,7 @@ export function ScrollSequence() {
 
           <div className="pointer-events-auto flex items-end justify-between gap-5 wide:max-w-sm wide:flex-col wide:items-stretch wide:gap-7 xl:wide:max-w-md">
             {/* Barra de capítulos: cada tramo se llena con el scroll y lleva a su capítulo. */}
-            <nav aria-label="Capítulos" className="flex-1 motion-reduce:hidden">
+            <nav aria-label={homeUi.sequenceChapters} className="flex-1 motion-reduce:hidden">
               <ol className="flex gap-2">
                 {chapters.map((chapter, index) => (
                   <li key={chapter.title} className="flex-1">
@@ -315,7 +319,7 @@ export function ScrollSequence() {
                       type="button"
                       onClick={() => jump(index)}
                       aria-current={index === active ? "step" : undefined}
-                      aria-label={`Ir al capítulo ${index + 1}: ${chapter.title}`}
+                      aria-label={homeUi.sequenceGoTo(index + 1, chapter.title)}
                       className="group block w-full pt-3 text-left"
                     >
                       <span aria-hidden className="block h-0.5 overflow-hidden rounded-full bg-charcoal/15">
@@ -341,10 +345,10 @@ export function ScrollSequence() {
 
             <div className="flex items-center gap-6">
               <Link
-                href="/menu"
+                href={localizeHref(locale, "/menu")}
                 className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-crimson px-5 py-2.5 text-base font-bold text-white shadow-lg shadow-crimson/30 transition hover:-translate-y-0.5 sm:px-6 sm:py-3 sm:text-lg"
               >
-                Ver el menú
+                {homeUi.menuCta}
                 <span aria-hidden className="transition-transform group-hover:translate-x-1">
                   →
                 </span>

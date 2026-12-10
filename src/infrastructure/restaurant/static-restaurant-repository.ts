@@ -1,6 +1,7 @@
 import type { RestaurantRepository } from "@/core/application/restaurant/restaurant-repository";
 import type { Location } from "@/core/domain/restaurant/location";
 import type { RestaurantProfile, SocialLink } from "@/core/domain/restaurant/restaurant";
+import type { Locale } from "@/core/domain/shared/locale";
 
 const open = (opens: string, closes: string) => ({ opens, closes });
 
@@ -44,6 +45,16 @@ const LOCATIONS: readonly Location[] = [
     // Edificio 8552 Highway 6 N (OpenStreetMap), junto a MOD Pizza como en las fotos del local.
     coordinates: { lat: 29.90336, lng: -95.63268 },
   },
+  {
+    id: "westheimer",
+    name: "Westheimer",
+    // Dirección enviada por el cliente (dic. 2026). TODO: teléfono y horario (ver docs/brand/05-pendientes.md).
+    address: { street: "9327 Westheimer Rd", city: "Houston", state: "TX", zip: "77063" },
+    phone: null,
+    hours: null,
+    // OpenStreetMap ubica el número 9327 de Westheimer Road.
+    coordinates: { lat: 29.73715, lng: -95.52857 },
+  },
 ];
 
 /**
@@ -59,34 +70,35 @@ const SOCIALS: readonly SocialLink[] = [
  * Contenido institucional tomado de docs/brand/01-concepto.md (Brand Guidelines, ago 2026).
  * Más adelante podrá editarse desde el panel de administración (otro adaptador, misma interfaz).
  */
-const PROFILE: RestaurantProfile = {
+const SHARED = {
   name: "Sunrise Taquitos",
   tagline: "Good taquitos, good days. The homemade way.",
   foundedYear: 1988,
-  mission:
-    "Brindar comida Tex-Mex hecha con cariño que acompañe el ritmo del día de las personas, creando experiencias cálidas, accesibles y familiares donde cada visita se sienta cercana, auténtica y hecha en casa.",
-  vision:
-    "Convertirse en una marca referente de comida familiar y hecha como en casa, reconocida por transformar pequeños rituales diarios en momentos memorables mediante una experiencia cercana, optimista y construida desde la comunidad.",
-  pillars: ["Fe", "Servir", "Familia"],
   locations: LOCATIONS,
   socials: SOCIALS,
-  // Solo la fundación está documentada ("Est. 1988"). Los demás hitos y la historia de
-  // los fundadores los entrega el cliente (docs/brand/05-pendientes.md).
-  milestones: [
-    {
-      year: "1988",
-      title: "Nace Sunrise Taquitos",
-      text: "Desde la fe, la familia y el cariño por servir a los demás.",
-    },
-    { year: null, title: null, text: null },
-    { year: null, title: null, text: null },
-    { year: null, title: null, text: null },
-  ],
-  foundersStory: null,
+} as const;
+
+const PROFILES: Record<Locale, RestaurantProfile> = {
+  es: {
+    ...SHARED,
+    mission:
+      "Brindar comida Tex-Mex hecha con cariño que acompañe el ritmo del día de las personas, creando experiencias cálidas, accesibles y familiares donde cada visita se sienta cercana, auténtica y hecha en casa.",
+    vision:
+      "Convertirse en una marca referente de comida familiar y hecha como en casa, reconocida por transformar pequeños rituales diarios en momentos memorables mediante una experiencia cercana, optimista y construida desde la comunidad.",
+    pillars: ["Fe", "Servir", "Familia"],
+  },
+  en: {
+    ...SHARED,
+    mission:
+      "Bring Tex-Mex food made with cariño that keeps pace with people's day, creating warm, accessible, and family experiences where each visit feels close, authentic, and made at home.",
+    vision:
+      "Become a leading brand in family and homemade food, recognized for turning small daily rituals into memorable moments through a close, optimistic experience built by the community.",
+    pillars: ["Faith", "Serve", "Familia"],
+  },
 };
 
 export class StaticRestaurantRepository implements RestaurantRepository {
-  async getProfile(): Promise<RestaurantProfile> {
-    return PROFILE;
+  async getProfile(locale: Locale): Promise<RestaurantProfile> {
+    return PROFILES[locale];
   }
 }

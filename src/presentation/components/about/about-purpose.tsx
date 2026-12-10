@@ -1,14 +1,16 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { purpose } from "@/presentation/components/about/about-content";
+import { aboutContent } from "@/presentation/components/about/about-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { PurposeStack } from "@/presentation/components/about/purpose-stack";
 import { RevealText } from "@/presentation/components/motion/reveal-text";
 import { StatementSwitch } from "@/presentation/components/about/statement-switch";
 import homeStyles from "@/presentation/components/home/home.module.css";
+import { getLocale } from "@/presentation/i18n/locale";
 
 /** Quiénes somos: Qué · Por qué · Cómo apilados con el scroll y, debajo, misión y visión. */
-export function AboutPurpose({ mission, vision }: { mission: string; vision: string }) {
+export async function AboutPurpose({ mission, vision }: { mission: string; vision: string }) {
+  const { purpose, aboutUi } = aboutContent[await getLocale()];
   const [missionIcon, visionIcon] = purpose.statementIcons;
 
   return (
@@ -39,9 +41,10 @@ export function AboutPurpose({ mission, vision }: { mission: string; vision: str
 
         <div className={`${motion.grow} mt-16 sm:mt-24`}>
           <StatementSwitch
+            title={aboutUi.missionVisionLabel}
             items={[
-              { label: "Misión", text: mission, icon: missionIcon },
-              { label: "Visión", text: vision, icon: visionIcon },
+              { label: aboutUi.mission, text: mission, icon: missionIcon },
+              { label: aboutUi.vision, text: vision, icon: visionIcon },
             ]}
           />
         </div>

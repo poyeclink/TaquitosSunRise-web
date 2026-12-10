@@ -4,13 +4,12 @@ import Image from "next/image";
 import { useState } from "react";
 import { priceSelection, type Selection } from "@/core/domain/menu/build-price";
 import type { MenuItem, OptionGroup } from "@/core/domain/menu/menu";
-import { menuCopy } from "@/presentation/components/menu/menu-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { menuContent } from "@/presentation/components/menu/menu-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { formatMoney } from "@/presentation/format/money";
 import iconoHuevo from "@brand/iconos/icono-huevo.svg";
 import iconoTaco from "@brand/iconos/icono-taco.svg";
-
-const copy = menuCopy.builder;
 
 /** Ícono por platillo armable (desayuno: huevo; el resto: taco). */
 const itemIcon = (item: MenuItem) => (/breakfast/i.test(item.id) ? iconoHuevo : iconoTaco);
@@ -19,7 +18,9 @@ const itemIcon = (item: MenuItem) => (/breakfast/i.test(item.id) ? iconoHuevo : 
 const initial = (groups: readonly OptionGroup[]): Selection =>
   Object.fromEntries(groups.filter((g) => g.selection === "one").map((g) => [g.id, [g.choices[0].name]]));
 
-const groupHint = (group: OptionGroup, picked: number) => {
+type BuilderCopy = (typeof menuContent)[Locale]["menuCopy"]["builder"];
+
+const groupHint = (copy: BuilderCopy, group: OptionGroup, picked: number) => {
   if (group.included !== undefined && group.extraPrice) {
     const over = picked - group.included;
     return over > 0 ? copy.extra(over, formatMoney(group.extraPrice)) : copy.included(picked, group.included);
@@ -44,7 +45,8 @@ function Check({ on }: { on: boolean }) {
  * Armador interactivo: elegir base, rellenos, toppings y extras con el precio en vivo.
  * Es informativo (no hay carrito); usa la misma regla de precio que el dominio.
  */
-export function TacoBuilder({ items }: { items: readonly MenuItem[] }) {
+export function TacoBuilder({ items, locale }: { items: readonly MenuItem[]; locale: Locale }) {
+  const copy = menuContent[locale].menuCopy.builder;
   const [index, setIndex] = useState(0);
   const [picks, setPicks] = useState<Record<string, Selection>>({});
 
@@ -103,7 +105,7 @@ export function TacoBuilder({ items }: { items: readonly MenuItem[] }) {
         <ol className="grid gap-4">
           {groups.map((group, position) => {
             const picked = selection[group.id] ?? [];
-            const hint = groupHint(group, picked.length);
+            const hint = groupHint(copy, group, picked.length);
             const over = group.included !== undefined && picked.length > group.included;
             return (
               <li key={group.id} className="rounded-[1.5rem] bg-white p-5 shadow-[0_1rem_2rem_-1.75rem] shadow-charcoal/40 ring-1 ring-charcoal/10 sm:p-6">

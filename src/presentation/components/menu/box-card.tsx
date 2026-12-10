@@ -4,12 +4,15 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { MenuItem } from "@/core/domain/menu/menu";
-import { menuCopy } from "@/presentation/components/menu/menu-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { menuContent } from "@/presentation/components/menu/menu-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { formatMoney } from "@/presentation/format/money";
+import { localizeHref } from "@/presentation/i18n/href";
 
 /** Box para compartir: con tamaños (20 / 50 / 100) el precio cambia al elegir uno. */
-export function BoxCard({ item, icon }: { item: MenuItem; icon?: StaticImageData }) {
+export function BoxCard({ item, icon, locale }: { item: MenuItem; icon?: StaticImageData; locale: Locale }) {
+  const { menuCopy } = menuContent[locale];
   const [size, setSize] = useState(0);
   const variants = item.variants ?? [];
   const price = variants.length ? variants[size].price : item.price;
@@ -58,7 +61,7 @@ export function BoxCard({ item, icon }: { item: MenuItem; icon?: StaticImageData
             </span>
           </p>
           <Link
-            href="/contacto#catering"
+            href={localizeHref(locale, "/contact#catering")}
             className="group/cta inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-3 text-sm font-bold text-white transition hover:bg-crimson"
           >
             {menuCopy.boxes.cta}

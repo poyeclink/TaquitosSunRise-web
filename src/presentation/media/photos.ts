@@ -2,9 +2,12 @@
  * Fotografía propia del negocio (brand-assets/fotos/, WebP desde los originales).
  * Se importan de forma estática: `next/image` conoce sus medidas y las optimiza por tamaño.
  * Inventario completo en docs/brand/04-inventario-assets.md.
+ *
+ * `photos.en` y `photos.es` comparten la misma imagen; solo cambia el texto alternativo.
  */
 import type { StaticImageData } from "next/image";
 
+import type { Locale } from "@/core/domain/shared/locale";
 import barbacoaPlate3 from "@brand/fotos/barbacoa-plate-3.webp";
 import barbacoaTaco2 from "@brand/fotos/barbacoa-taco-2.webp";
 import fajitaTaco from "@brand/fotos/fajita-taco.webp";
@@ -31,6 +34,9 @@ import mesaCompartida from "@brand/fotos/dsc09266.webp";
 import amigasMesa from "@brand/fotos/dsc09291.webp";
 import flatlay from "@brand/fotos/flatlay.webp";
 import tacoSalsa from "@brand/fotos/dsc09286.webp";
+import familiaHuevosCarrito from "@brand/fotos/familia-huevos-carrito.webp";
+import ninoBurrito from "@brand/fotos/nino-burrito.webp";
+import interiorMostradorFamilia from "@brand/fotos/interior-mostrador-familia.webp";
 import mostrador from "@brand/fotos/dsc09005.webp";
 import frenteLocal from "@brand/fotos/dsc08978.webp";
 
@@ -39,117 +45,121 @@ export interface Photo {
   readonly alt: string;
 }
 
-export const photos = {
-  tacos: {
-    src: tacoSalsa,
-    alt: "Salsa verde cayendo sobre un taco de carne, huevo y queso envuelto en papel aluminio",
+const src = {
+  tacos: tacoSalsa,
+  breakfast: barbacoaPlate3,
+  lunchTable: carneGuisada3,
+  cateringTray: flatlay,
+  sunrise: fachada,
+  dough: cocinaMasa,
+  familyDinner: familiaMesa,
+  familyTable: cocineraTortillas,
+  tortillas: comalTortilla,
+  sharedTable: mesaCompartida,
+  interior: interiorClientes,
+  aerial: vistaAerea,
+  kneading: cocineraAmasando,
+  filling: rellenoHojas,
+  eggs: huevosSarten,
+  breakfastPlate: platoDesayuno,
+  friends: amigasMesa,
+  regulars: clientasDesayuno,
+  barbacoaTaco: barbacoaTaco2,
+  fajitaTaco: fajitaTaco,
+  rancheroPlate: rancheroPlate,
+  dining: comedorClientes,
+  masaHusk: masaHoja,
+  tamales: tamalesManos,
+  cookStir: cocineroGuiso,
+  familyKid: familiaNina,
+  familyEggs: familiaHuevosCarrito,
+  kidTaco: ninoBurrito,
+  counterFamily: interiorMostradorFamilia,
+  counter: mostrador,
+  storefront: frenteLocal,
+} satisfies Record<string, StaticImageData>;
+
+type PhotoKey = keyof typeof src;
+
+const es: Record<PhotoKey, string> = {
+  tacos: "Salsa verde cayendo sobre un taco de carne, huevo y queso envuelto en papel aluminio",
+  breakfast: "Plato de desayuno con huevo, salsa, barbacoa, papas, frijoles y tortilla de harina",
+  lunchTable: "Plato de carne guisada con arroz, frijoles y ensalada",
+  cateringTray: "Mesa vista desde arriba con tacos, platos y salsas para compartir",
+  sunrise: "Fachada de Sunrise Taquitos con su letrero bajo el cielo azul",
+  dough: "Manos con guantes formando bolitas de masa para tortillas",
+  familyDinner: "Familia con una niña pequeña compartiendo la comida en una mesa del restaurante",
+  familyTable: "Cocinera sonriendo mientras prepara la masa de las tortillas",
+  tortillas: "Tortillas de harina cociéndose en el comal",
+  sharedTable: "Clientas comiendo y conversando alrededor de una mesa con platos y bebidas",
+  interior: "Interior de Sunrise Taquitos con paredes naranjas, mesas y clientes comiendo",
+  aerial: "Vista aérea del local de Sunrise Taquitos y su estacionamiento",
+  kneading: "Cocinera amasando en un bowl grande junto a una charola con bolitas de masa",
+  filling: "Cucharón sirviendo guiso rojo sobre masa extendida en hojas de maíz",
+  eggs: "Huevos estrellados cocinándose en un sartén sobre la estufa",
+  breakfastPlate: "Plato de desayuno con huevos estrellados, frijoles y papas sobre una charola",
+  friends: "Dos clientas sonriendo en una mesa con tacos, salsas y refrescos",
+  regulars: "Clientas compartiendo platos de desayuno en una mesa del restaurante",
+  barbacoaTaco: "Taco de barbacoa con cilantro y cebolla sobre una tortilla de harina",
+  fajitaTaco: "Tacos de fajita en canasta con papel a cuadros, junto a salsas y un refresco",
+  rancheroPlate: "Plato ranchero con huevos, salsa, carne, papas, frijoles y tortilla de harina",
+  dining: "Clientes comiendo en el comedor de Sunrise Taquitos, de paredes naranjas con cuadros",
+  masaHusk: "Mano con guante sosteniendo una hoja de maíz con masa, junto a un bowl de masa",
+  tamales: "Manos con guantes extendiendo masa sobre hojas de maíz para preparar tamales",
+  cookStir: "Cocinero revolviendo un guiso en la estufa de la cocina",
+  familyKid: "Familia con una niña pequeña comiendo en una mesa del restaurante",
+  familyEggs:
+    "Una niña pequeña con dos coletas, de pie en un carrito del súper cargado de cartones de huevo, levanta los brazos de alegría.",
+  kidTaco:
+    "Un niño le da una gran mordida a un taco de tortilla de harina con huevo y queso, envuelto en papel aluminio.",
+  counterFamily:
+    "Dentro de Sunrise Taquitos: un mostrador con azulejos Talavera coloridos bajo un gran menú, con dos jóvenes sonrientes y un niño jugando entre las sillas.",
+  counter: "Mostrador de Sunrise Taquitos con el equipo atendiendo bajo el menú iluminado",
+  storefront: "Frente de Sunrise Taquitos con su letrero, la entrada y autos en el estacionamiento",
+};
+
+const alt: Record<Locale, Record<PhotoKey, string>> = {
+  es,
+  en: {
+    tacos: "Green salsa pouring over a taco of meat, egg, and cheese wrapped in foil",
+    breakfast: "Breakfast plate with egg, sauce, barbacoa, potatoes, beans, and flour tortilla",
+    lunchTable: "Plate of carne guisada with rice, beans, and salad",
+    cateringTray: "Overhead view of a table with tacos, plates, and salsas ready to share",
+    sunrise: "Sunrise Taquitos storefront with sign under a blue sky",
+    dough: "Gloved hands forming masa balls for tortillas",
+    familyDinner: "Family with a small child sharing a meal at a restaurant table",
+    familyTable: "Cook smiling while preparing tortilla dough",
+    tortillas: "Flour tortillas cooking on the comal",
+    sharedTable: "Customers eating and talking around a table with plates and drinks",
+    interior: "Inside Sunrise Taquitos with orange walls, tables, and customers eating",
+    aerial: "Aerial view of Sunrise Taquitos location and parking lot",
+    kneading: "Cook kneading in a large bowl next to a tray of masa balls",
+    filling: "Ladle serving red stew over masa spread on corn husks",
+    eggs: "Fried eggs cooking in a pan on the stove",
+    breakfastPlate: "Breakfast plate with fried eggs, beans, and potatoes on a tray",
+    friends: "Two customers smiling at a table with tacos, salsas, and drinks",
+    regulars: "Customers sharing breakfast plates at a restaurant table",
+    barbacoaTaco: "Barbacoa taco with cilantro and onion on a flour tortilla",
+    fajitaTaco: "Fajita tacos in a basket with checkered paper, next to salsas and a drink",
+    rancheroPlate: "Ranchero plate with eggs, sauce, meat, potatoes, beans, and flour tortilla",
+    dining: "Customers eating in the dining room of Sunrise Taquitos with orange walls and pictures",
+    masaHusk: "Gloved hand holding a corn husk with masa, next to a bowl of masa",
+    tamales: "Gloved hands spreading masa on corn husks to prepare tamales",
+    cookStir: "Cook stirring a stew on the stove in the kitchen",
+    familyKid: "Family with a small child eating at a restaurant table",
+    familyEggs:
+      "A young child with pigtails stands in a shopping cart loaded with egg cartons, arms raised in joy.",
+    kidTaco: "A little boy takes a big bite of a foil-wrapped flour tortilla taco with egg and cheese.",
+    counterFamily:
+      "Inside Sunrise Taquitos: a counter with colorful Talavera tiles beneath a large menu board, with two smiling young men and a child playing among the chairs.",
+    counter: "Sunrise Taquitos counter with the team serving beneath the lit menu board",
+    storefront: "Sunrise Taquitos storefront with its sign, the entrance, and cars in the parking lot",
   },
-  breakfast: {
-    src: barbacoaPlate3,
-    alt: "Plato de desayuno con huevo, salsa, barbacoa, papas, frijoles y tortilla de harina",
-  },
-  lunchTable: {
-    src: carneGuisada3,
-    alt: "Plato de carne guisada con arroz, frijoles y ensalada",
-  },
-  cateringTray: {
-    src: flatlay,
-    alt: "Mesa vista desde arriba con tacos, platos y salsas para compartir",
-  },
-  sunrise: {
-    src: fachada,
-    alt: "Fachada de Sunrise Taquitos con su letrero bajo el cielo azul",
-  },
-  dough: {
-    src: cocinaMasa,
-    alt: "Manos con guantes formando bolitas de masa para tortillas",
-  },
-  familyDinner: {
-    src: familiaMesa,
-    alt: "Familia con una niña pequeña compartiendo la comida en una mesa del restaurante",
-  },
-  familyTable: {
-    src: cocineraTortillas,
-    alt: "Cocinera sonriendo mientras prepara la masa de las tortillas",
-  },
-  tortillas: {
-    src: comalTortilla,
-    alt: "Tortillas de harina cociéndose en el comal",
-  },
-  sharedTable: {
-    src: mesaCompartida,
-    alt: "Clientas comiendo y conversando alrededor de una mesa con platos y bebidas",
-  },
-  interior: {
-    src: interiorClientes,
-    alt: "Interior de Sunrise Taquitos con paredes naranjas, mesas y clientes comiendo",
-  },
-  aerial: {
-    src: vistaAerea,
-    alt: "Vista aérea del local de Sunrise Taquitos y su estacionamiento",
-  },
-  kneading: {
-    src: cocineraAmasando,
-    alt: "Cocinera amasando en un bowl grande junto a una charola con bolitas de masa",
-  },
-  filling: {
-    src: rellenoHojas,
-    alt: "Cucharón sirviendo guiso rojo sobre masa extendida en hojas de maíz",
-  },
-  eggs: {
-    src: huevosSarten,
-    alt: "Huevos estrellados cocinándose en un sartén sobre la estufa",
-  },
-  breakfastPlate: {
-    src: platoDesayuno,
-    alt: "Plato de desayuno con huevos estrellados, frijoles y papas sobre una charola",
-  },
-  friends: {
-    src: amigasMesa,
-    alt: "Dos clientas sonriendo en una mesa con tacos, salsas y refrescos",
-  },
-  regulars: {
-    src: clientasDesayuno,
-    alt: "Clientas compartiendo platos de desayuno en una mesa del restaurante",
-  },
-  barbacoaTaco: {
-    src: barbacoaTaco2,
-    alt: "Taco de barbacoa con cilantro y cebolla sobre una tortilla de harina",
-  },
-  fajitaTaco: {
-    src: fajitaTaco,
-    alt: "Tacos de fajita en canasta con papel a cuadros, junto a salsas y un refresco",
-  },
-  rancheroPlate: {
-    src: rancheroPlate,
-    alt: "Plato ranchero con huevos, salsa, carne, papas, frijoles y tortilla de harina",
-  },
-  dining: {
-    src: comedorClientes,
-    alt: "Clientes comiendo en el comedor de Sunrise Taquitos, de paredes naranjas con cuadros",
-  },
-  masaHusk: {
-    src: masaHoja,
-    alt: "Mano con guante sosteniendo una hoja de maíz con masa, junto a un bowl de masa",
-  },
-  tamales: {
-    src: tamalesManos,
-    alt: "Manos con guantes extendiendo masa sobre hojas de maíz para preparar tamales",
-  },
-  cookStir: {
-    src: cocineroGuiso,
-    alt: "Cocinero revolviendo un guiso en la estufa de la cocina",
-  },
-  counter: {
-    src: mostrador,
-    alt: "Mostrador de Sunrise Taquitos con el equipo atendiendo bajo el menú iluminado",
-  },
-  storefront: {
-    src: frenteLocal,
-    alt: "Frente de Sunrise Taquitos con su letrero, la entrada y autos en el estacionamiento",
-  },
-  familyKid: {
-    src: familiaNina,
-    alt: "Familia con una niña pequeña comiendo en una mesa del restaurante",
-  },
-} satisfies Record<string, Photo>;
+};
+
+const build = (locale: Locale) =>
+  Object.fromEntries(
+    (Object.keys(src) as PhotoKey[]).map((key) => [key, { src: src[key], alt: alt[locale][key] }]),
+  ) as Record<PhotoKey, Photo>;
+
+export const photos: Record<Locale, Record<PhotoKey, Photo>> = { en: build("en"), es: build("es") };

@@ -1,9 +1,10 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Menu, MenuItem } from "@/core/domain/menu/menu";
+import type { Locale } from "@/core/domain/shared/locale";
 import contactStyles from "@/presentation/components/contact/contact.module.css";
 import homeStyles from "@/presentation/components/home/home.module.css";
-import { itemPhotos, menuHero as copy } from "@/presentation/components/menu/menu-content";
+import { featuredItems, itemPhotos, menuContent } from "@/presentation/components/menu/menu-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { Magnetic, PointerField, Tilt } from "@/presentation/components/motion/pointer-fx";
 import { formatMoney } from "@/presentation/format/money";
@@ -25,11 +26,13 @@ const cheapest = (items: readonly MenuItem[]) =>
  * Hero del menú: carmesí con la textura de la marca, el lettering "Home of the breakfast taco",
  * datos rápidos sacados del propio menú y un collage de platillos con su precio real.
  */
-export function MenuHero({ menu }: { menu: Menu }) {
+export function MenuHero({ menu, locale }: { menu: Menu; locale: Locale }) {
+  const copy = menuContent[locale].menuHero;
+  const photos = itemPhotos(locale);
   const items = allItems(menu);
-  const featured = copy.featured.flatMap((id) => {
+  const featured = featuredItems.flatMap((id) => {
     const item = items.find((candidate) => candidate.id === id);
-    const photo = itemPhotos[id];
+    const photo = photos[id];
     return item && photo ? [{ item, photo }] : [];
   });
   const byCategory = (id: string) => menu.categories.find((category) => category.id === id)?.items ?? [];
@@ -69,11 +72,11 @@ export function MenuHero({ menu }: { menu: Menu }) {
             <p className={`${motion.rise} max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl`} style={order(3)}>
               {copy.lead}
             </p>
-            <div className={`${motion.rise} flex flex-wrap gap-3`} style={order(4)}>
+            <div className={`${motion.rise} grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap`} style={order(4)}>
               <Magnetic>
                 <a
                   href={copy.primary.href}
-                  className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-white"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-white"
                 >
                   {copy.primary.label}
                   <span aria-hidden className={homeStyles.nudge}>
@@ -83,7 +86,7 @@ export function MenuHero({ menu }: { menu: Menu }) {
               </Magnetic>
               <a
                 href={copy.secondary.href}
-                className="inline-flex items-center rounded-full border-2 border-white/70 px-7 py-3.5 text-lg font-bold transition hover:bg-white hover:text-crimson focus-visible:outline-white"
+                className="inline-flex items-center justify-center rounded-full border-2 border-white/70 px-7 py-3.5 text-lg font-bold transition hover:bg-white hover:text-crimson focus-visible:outline-white"
               >
                 {copy.secondary.label}
               </a>

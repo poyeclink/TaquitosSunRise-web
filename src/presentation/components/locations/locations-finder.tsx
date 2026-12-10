@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import type { Location } from "@/core/domain/restaurant/location";
 import homeStyles from "@/presentation/components/home/home.module.css";
 import { AddressLink, HoursList, PhoneLink } from "@/presentation/components/locations/location-info";
-import { branchPhotos, locationsFinder as copy } from "@/presentation/components/locations/locations-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { branchPhotos, locationsContent } from "@/presentation/components/locations/locations-content";
 import { LocationsMap } from "@/presentation/components/locations/locations-map";
 import { OpenStatus } from "@/presentation/components/locations/open-status";
 import motion from "@/presentation/components/motion/motion.module.css";
@@ -23,7 +24,8 @@ const idFromHash = (locations: readonly Location[]) => {
  * Buscador de sucursales: tarjetas con foto, estado, dirección, teléfono y horario a un lado,
  * y el mapa al otro (arriba en móvil). Elegir una tarjeta mueve el mapa; tocar un pin marca su tarjeta.
  */
-export function LocationsFinder({ locations }: { locations: readonly Location[] }) {
+export function LocationsFinder({ locations, locale }: { locations: readonly Location[]; locale: Locale }) {
+  const copy = locationsContent[locale].locationsFinder;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const mapBox = useRef<HTMLDivElement>(null);
@@ -56,11 +58,11 @@ export function LocationsFinder({ locations }: { locations: readonly Location[] 
   const selected = locations.find(({ id }) => id === selectedId) ?? null;
 
   return (
-    <section id="mapa" aria-labelledby="mapa-title" className="scroll-mt-28 bg-white px-4 pb-20 pt-6 sm:pb-28">
+    <section id="map" aria-labelledby="map-title" className="scroll-mt-28 bg-white px-4 pb-20 pt-6 sm:pb-28">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,28rem)_1fr] lg:gap-10">
         <header className="lg:col-start-1">
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-crimson">{copy.eyebrow}</p>
-          <h2 id="mapa-title" className="text-4xl sm:text-5xl">
+          <h2 id="map-title" className="text-4xl sm:text-5xl">
             {copy.title}
           </h2>
           <p className="mt-3 max-w-md text-lg leading-relaxed text-charcoal/85">{copy.lead}</p>
@@ -74,6 +76,7 @@ export function LocationsFinder({ locations }: { locations: readonly Location[] 
               selectedId={selectedId}
               highlightedId={hoveredId}
               onSelect={selectFromMap}
+              locale={locale}
             />
 
             {/* Sucursal elegida, sobre el mapa. */}
@@ -84,7 +87,7 @@ export function LocationsFinder({ locations }: { locations: readonly Location[] 
               >
                 <div className="pointer-events-auto flex min-w-0 items-center gap-3 rounded-2xl bg-white/95 py-2 pl-2 pr-4 shadow-xl shadow-charcoal/25 backdrop-blur">
                   <Image
-                    src={branchPhotos(selected.id).cover.src}
+                    src={branchPhotos(selected.id, locale).cover.src}
                     alt=""
                     sizes="3rem"
                     className="size-12 shrink-0 rounded-xl object-cover"
@@ -121,7 +124,7 @@ export function LocationsFinder({ locations }: { locations: readonly Location[] 
         <ul aria-label={copy.eyebrow} className="flex flex-col gap-5 lg:col-start-1">
           {locations.map((location, index) => {
             const isSelected = location.id === selectedId;
-            const { cover } = branchPhotos(location.id);
+            const { cover } = branchPhotos(location.id, locale);
             return (
               <li key={location.id} className={motion.rise} style={order(index + 2)}>
                 <article
@@ -143,7 +146,7 @@ export function LocationsFinder({ locations }: { locations: readonly Location[] 
                       className={`${homeStyles.zoom} object-cover`}
                     />
                     <div aria-hidden className="absolute inset-0 bg-linear-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
-                    <OpenStatus hours={location.hours} className="absolute left-4 top-4" />
+                    {location.hours && <OpenStatus hours={location.hours} locale={locale} className="absolute left-4 top-4" />}
                     <div className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-3 text-white">
                       <h3 id={`${location.id}-title`} className="text-3xl font-bold leading-none sm:text-4xl">
                         <span className="sr-only">Sunrise Taquitos </span>
@@ -160,28 +163,29 @@ export function LocationsFinder({ locations }: { locations: readonly Location[] 
                       <div>
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal/80">{copy.addressLabel}</p>
                         <p className="mt-1 font-medium leading-snug">
-                          <AddressLink location={location} />
+                          <AddressLink location={location} locale={locale} />
                         </p>
                       </div>
                       <div>
                         <p className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal/80">{copy.phoneLabel}</p>
                         <p className="mt-1 text-xl font-bold">
-                          <PhoneLink location={location} />
+                          <PhoneLink location={location} locale={locale} />
                         </p>
                       </div>
                     </div>
                     <div className="border-t border-charcoal/10 pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
                       <p className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal/80">{copy.hoursLabel}</p>
-                      <HoursList hours={location.hours} className="mt-2 text-sm" />
+                      <HoursList hours={location.hours} locale={locale} name={location.name} className="mt-2 text-sm" />
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-2 border-t border-charcoal/10 p-4 sm:px-5">
+                  {/* En móvil: "ver en el mapa" a todo lo ancho y las otras dos acciones lado a lado. */}
+                  <div className="grid grid-cols-2 gap-2 border-t border-charcoal/10 p-4 sm:flex sm:flex-wrap sm:px-5 [&>:last-child:nth-child(2)]:col-span-2">
                     <button
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => selectFromCard(isSelected ? null : location.id)}
-                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition ${
+                      className={`col-span-2 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition ${
                         isSelected
                           ? "bg-crimson text-white shadow-lg shadow-crimson/30"
                           : "bg-crimson/[0.08] text-crimson hover:bg-crimson hover:text-white"
@@ -194,18 +198,20 @@ export function LocationsFinder({ locations }: { locations: readonly Location[] 
                       href={mapsHref(location.address)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border-2 border-charcoal/15 px-4 py-2 text-sm font-bold transition hover:border-crimson hover:text-crimson"
+                      className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-charcoal/15 px-2 py-2 text-sm font-bold sm:px-4 transition hover:border-crimson hover:text-crimson"
                     >
                       {copy.directions} <span aria-hidden>↗</span>
-                      <span className="sr-only"> a {location.name} (se abre en otra pestaña)</span>
+                      <span className="sr-only">{copy.directionsTo(location.name)}</span>
                     </a>
-                    <a
-                      href={telHref(location.phone)}
-                      className="inline-flex items-center rounded-full border-2 border-charcoal/15 px-4 py-2 text-sm font-bold transition hover:border-crimson hover:text-crimson"
-                    >
-                      {copy.call}
-                      <span className="sr-only"> a {location.name}</span>
-                    </a>
+                    {location.phone && (
+                      <a
+                        href={telHref(location.phone)}
+                        className="inline-flex items-center justify-center whitespace-nowrap rounded-full border-2 border-charcoal/15 px-2 py-2 text-sm font-bold sm:px-4 transition hover:border-crimson hover:text-crimson"
+                      >
+                        {copy.call}
+                        <span className="sr-only"> {copy.callTo(location.name)}</span>
+                      </a>
+                    )}
                   </div>
                 </article>
               </li>

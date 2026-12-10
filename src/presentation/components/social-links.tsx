@@ -1,6 +1,12 @@
 import type { SocialLink, SocialNetwork } from "@/core/domain/restaurant/restaurant";
+import type { Locale } from "@/core/domain/shared/locale";
 
 const NAMES: Record<SocialNetwork, string> = { facebook: "Facebook", instagram: "Instagram" };
+
+const LABELS: Record<Locale, { list: string; link: (network: string, handle: string) => string }> = {
+  es: { list: "Redes sociales", link: (network, handle) => `Sunrise Taquitos en ${network} (${handle}), se abre en otra pestaña` },
+  en: { list: "Social media", link: (network, handle) => `Sunrise Taquitos on ${network} (${handle}), opens in a new tab` },
+};
 
 /** Glifos simples de cada red: heredan el color del texto (`currentColor`). */
 function SocialIcon({ network }: { network: SocialNetwork }) {
@@ -24,16 +30,24 @@ function SocialIcon({ network }: { network: SocialNetwork }) {
  * Enlaces a las redes oficiales, para fondos oscuros (footer y tarjeta "Te esperamos").
  * Abren en otra pestaña; el nombre de la red queda visible para que se entienda a dónde lleva.
  */
-export function SocialLinks({ socials, className = "" }: { socials: readonly SocialLink[]; className?: string }) {
+export function SocialLinks({
+  socials,
+  locale,
+  className = "",
+}: {
+  socials: readonly SocialLink[];
+  locale: Locale;
+  className?: string;
+}) {
   return (
-    <ul aria-label="Redes sociales" className={`flex flex-wrap gap-2 ${className}`}>
+    <ul aria-label={LABELS[locale].list} className={`flex flex-wrap gap-2 ${className}`}>
       {socials.map(({ network, handle, url }) => (
         <li key={network}>
           <a
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Sunrise Taquitos en ${NAMES[network]} (${handle}), se abre en otra pestaña`}
+            aria-label={LABELS[locale].link(NAMES[network], handle)}
             className="group inline-flex items-center gap-2 rounded-full bg-white/10 py-2 pl-2 pr-4 font-bold ring-1 ring-white/25 transition hover:bg-white hover:text-crimson focus-visible:outline-white"
           >
             <span className="grid size-8 place-items-center rounded-full bg-white text-crimson transition-transform duration-300 group-hover:-rotate-12">

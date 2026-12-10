@@ -1,11 +1,13 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Menu, MenuCategory } from "@/core/domain/menu/menu";
+import type { Locale } from "@/core/domain/shared/locale";
 import { BoxCard } from "@/presentation/components/menu/box-card";
 import { DishShowcase, PriceCard, SimpleCards, VariantTable } from "@/presentation/components/menu/menu-blocks";
 import {
   categoryIcons,
   itemPhotos,
+  menuContent,
   menuSections,
   type MenuSection,
   type SectionTone,
@@ -24,10 +26,10 @@ interface ResolvedSection {
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** Une las secciones de la página con las categorías que trae el menú. Las sobrantes van como lista. */
-function resolve(menu: Menu): ResolvedSection[] {
+function resolve(menu: Menu, locale: Locale): ResolvedSection[] {
   const byId = new Map(menu.categories.map((category) => [category.id, category]));
   const used = new Set<string>();
-  const sections = menuSections.flatMap((section) => {
+  const sections = menuSections(locale).flatMap((section) => {
     const categories = section.categories.flatMap((id) => byId.get(id) ?? []);
     categories.forEach((category) => used.add(category.id));
     return categories.length ? [{ section, categories }] : [];
@@ -81,7 +83,7 @@ function SectionHeader({ section, index, tone }: { section: MenuSection; index: 
   );
 }
 
-function SectionBody({ section, categories }: ResolvedSection) {
+function SectionBody({ section, categories, locale }: ResolvedSection & { locale: Locale }) {
   const [first] = categories;
 
   switch (section.layout) {
@@ -90,7 +92,7 @@ function SectionBody({ section, categories }: ResolvedSection) {
       const kids = first.items.filter((item) => !item.optionGroups);
       return (
         <>
-          {builders.length > 0 && <TacoBuilder items={builders} />}
+          {builders.length > 0 && <TacoBuilder items={builders} locale={locale} />}
           {kids.length > 0 && (
             <div className="mt-16">
               <h3 className="mb-5 text-2xl font-bold sm:text-3xl">Kid Box</h3>
@@ -105,17 +107,17 @@ function SectionBody({ section, categories }: ResolvedSection) {
         <ul className="grid gap-5 lg:grid-cols-2 lg:gap-6">
           {first.items.map((item, index) => (
             <li key={item.id} className={motion.stagger} style={order(index)}>
-              <BoxCard item={item} icon={section.icon} />
+              <BoxCard item={item} icon={section.icon} locale={locale} />
             </li>
           ))}
         </ul>
       );
     case "cards":
-      return <DishShowcase items={first.items} icon={section.icon} />;
+      return <DishShowcase items={first.items} icon={section.icon} locale={locale} />;
     case "coffee":
     case "drinks": {
       const [table, ...rest] = categories;
-      const photos = table.items.flatMap((item) => itemPhotos[item.id] ?? []);
+      const photos = table.items.flatMap((item) => itemPhotos(locale)[item.id] ?? []);
       const dark = section.tone === "charcoal";
       return (
         <div className={`grid gap-10 ${photos.length ? "lg:grid-cols-[0.8fr_1.2fr] lg:gap-14" : ""}`}>
@@ -143,7 +145,7 @@ function SectionBody({ section, categories }: ResolvedSection) {
               <VariantTable items={table.items} caption={table.name} dark={dark} />
             </div>
             {rest.map((category) => (
-              <PriceCard key={category.id} title={category.name} items={category.items} icon={categoryIcons[category.id]} />
+              <PriceCard key={category.id} title={category.name} items={category.items} locale={locale} icon={categoryIcons[category.id]} />
             ))}
           </div>
         </div>
@@ -157,6 +159,7 @@ function SectionBody({ section, categories }: ResolvedSection) {
               <PriceCard
                 title={category.name}
                 items={category.items}
+                locale={locale}
                 icon={categoryIcons[category.id] ?? section.icon}
                 highlight={category.items.every((item) => item.weekendsOnly)}
               />
@@ -167,20 +170,20 @@ function SectionBody({ section, categories }: ResolvedSection) {
   }
 }
 
-export function MenuView({ menu }: { menu: Menu }) {
-  const sections = resolve(menu);
+export function MenuView({ menu, locale }: { menu: Menu; locale: Locale }) {
+  const sections = resolve(menu, locale);
 
   if (sections.length === 0) {
     return (
       <p className="mx-auto max-w-6xl px-4 py-16">
-        <TodoNote>el menú y los precios se cargarán desde Toast POS.</TodoNote>
+        <TodoNote>{menuContent[locale].menuCopy.sourceTodo}</TodoNote>
       </p>
     );
   }
 
   return (
     <>
-      <MenuNav items={sections.map(({ section }) => ({ id: section.id, label: section.label, icon: section.icon }))} />
+      <MenuNav items={sections.map(({ section }) => ({ id: section.id, label: section.label, icon: section.icon }))} locale={locale} />
       {sections.map(({ section, categories }, index) => {
         const tone = section.tone ?? "white";
         return (
@@ -193,7 +196,7 @@ export function MenuView({ menu }: { menu: Menu }) {
             {tone === "crimson" && <Image src={texturaCrimson} alt="" fill sizes="100vw" className="-z-10 object-cover" />}
             <div className="mx-auto max-w-6xl">
               <SectionHeader section={section} index={index} tone={tone} />
-              <SectionBody section={section} categories={categories} />
+              <SectionBody section={section} categories={categories} locale={locale} />
             </div>
           </section>
         );

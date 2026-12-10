@@ -1,48 +1,13 @@
 /**
- * Copy y fotos de "Ubicaciones". El texto sigue docs/brand/03-voz-y-mensajes.md.
- * Los datos de cada sucursal (dirección, teléfono, horario, coordenadas) llegan por props desde el perfil.
+ * Textos y fotos de "Ubicaciones". Los textos viven en `locations-content.es.ts` y
+ * `locations-content.en.ts` (mismas claves); aquí, las fotos de cada sucursal.
  */
-import fraseFromOurCocina from "@brand/frases/frase-from-our-cocina-full-color.svg";
-import iconoChile from "@brand/iconos/icono-chile.svg";
-import iconoSol from "@brand/iconos/icono-sol.svg";
-import iconoSombrero from "@brand/iconos/icono-sombrero.svg";
-import iconoTaco from "@brand/iconos/icono-taco.svg";
-import iconoTaza from "@brand/iconos/icono-taza.svg";
-import type { Lettering } from "@/presentation/components/home/home-content";
+import type { Locale } from "@/core/domain/shared/locale";
 import { photos, type Photo } from "@/presentation/media/photos";
+import * as en from "./locations-content.en";
+import * as es from "./locations-content.es";
 
-export const locationsHero = {
-  eyebrow: "Ubicaciones",
-  title: ["Tu casa,", "más cerca."],
-  /** Se completa con los nombres de las sucursales: "… en Spring y Copperfield." */
-  lead: (names: string) =>
-    `El mismo comal y la misma receta de familia en ${names}. Busca la tuya en el mapa, revisa el horario y llega con hambre.`,
-  photo: photos.aerial,
-  cardsLabel: "Ir a la sucursal",
-  icons: [iconoSombrero, iconoTaza, iconoTaco],
-  floaters: [
-    { src: iconoTaco, position: "-left-5 -top-5", depth: 20 },
-    { src: iconoChile, position: "-bottom-6 -right-4", depth: -22 },
-  ],
-};
-
-export const locationsFinder = {
-  eyebrow: "Elige tu sucursal",
-  title: "Encuéntranos en el mapa",
-  lead: "Toca una sucursal para verla en el mapa. Todas abren temprano para el desayuno.",
-  mapLabel: "Mapa de las sucursales de Sunrise Taquitos",
-  showAll: "Ver todas",
-  showOnMap: "Ver en el mapa",
-  directions: "Cómo llegar",
-  call: "Llamar",
-  addressLabel: "Dirección",
-  phoneLabel: "Teléfono",
-  hoursLabel: "Horario",
-  loading: "Cargando el mapa…",
-  pinIcon: iconoSol,
-  /** Aviso para quien usa táctil: en móvil el mapa no se arrastra con un dedo, para no atrapar el scroll. */
-  touchHint: "Usa dos dedos o los botones + y − para moverte en el mapa.",
-};
+export const locationsContent = { en, es } satisfies Record<Locale, typeof es>;
 
 export interface BranchPhotos {
   readonly cover: Photo;
@@ -52,42 +17,26 @@ export interface BranchPhotos {
 }
 
 /**
- * Fotos por sucursal. La sesión de fotos es del local de Copperfield: en las tomas se ven
- * el número 8552, la suite 400 y MOD Pizza al lado (ver docs/brand/05-pendientes.md).
+ * Fotos por sucursal (con el `alt` en el idioma pedido). La sesión de fotos es del local de
+ * Copperfield: en las tomas se ven el número 8552, la suite 400 y MOD Pizza al lado
+ * (ver docs/brand/05-pendientes.md). Mientras no haya fotos del local, la sucursal se
+ * presenta con lo que sale de la cocina.
  */
-const BRANCH_PHOTOS: Record<string, BranchPhotos> = {
-  copperfield: {
-    cover: photos.storefront,
-    gallery: [photos.storefront, photos.aerial, photos.sunrise, photos.interior, photos.counter, photos.dining],
-    ofThisBranch: true,
-  },
-};
+/** Orden de las portadas de cocina: el índice de la sucursal elige con qué platillo abre. */
+const KITCHEN_COVER = ["spring", "westheimer"];
 
-/** Mientras no haya fotos del local, la sucursal se presenta con lo que sale de la cocina. */
-const KITCHEN_PHOTOS: BranchPhotos = {
-  cover: photos.breakfast,
-  gallery: [photos.breakfast, photos.tacos, photos.tortillas, photos.barbacoaTaco, photos.dough, photos.rancheroPlate],
-  ofThisBranch: false,
-};
-
-export const branchPhotos = (id: string): BranchPhotos => BRANCH_PHOTOS[id] ?? KITCHEN_PHOTOS;
-
-export const locationsGallery = {
-  eyebrow: "Conoce el lugar",
-  title: "Pásale, estás en tu casa",
-  tabsLabel: "Fotos por sucursal",
-  pendingPhotos: (name: string) => `fotos del local de ${name} (fachada e interior)`,
-  kitchenNote: "Mientras llegan las fotos del local, te dejamos lo que sale de nuestra cocina.",
-  open: (alt: string) => `Ampliar foto: ${alt}`,
-  close: "Cerrar",
-  previous: "Foto anterior",
-  next: "Foto siguiente",
-};
-
-export const locationsClosing = {
-  lettering: { src: fraseFromOurCocina, alt: "From our cocina" } satisfies Lettering,
-  title: "¿Vienes en grupo o lo llevas a tu evento?",
-  lead: "Escríbenos para pedidos grandes y catering, o échale un ojo al menú antes de llegar.",
-  primary: { href: "/menu", label: "Ver el menú" },
-  secondary: { href: "/contacto#catering", label: "Pedir catering" },
-};
+export function branchPhotos(id: string, locale: Locale): BranchPhotos {
+  const p = photos[locale];
+  if (id === "copperfield") {
+    return {
+      cover: p.storefront,
+      gallery: [p.storefront, p.aerial, p.sunrise, p.interior, p.counter, p.dining],
+      ofThisBranch: true,
+    };
+  }
+  // Mientras no haya fotos del local, cada sucursal abre con un platillo distinto para no repetir portada.
+  const kitchen = [p.breakfast, p.tacos, p.tortillas, p.barbacoaTaco, p.dough, p.rancheroPlate];
+  const start = Math.max(KITCHEN_COVER.indexOf(id), 0);
+  const gallery = [...kitchen.slice(start), ...kitchen.slice(0, start)];
+  return { cover: gallery[0], gallery, ofThisBranch: false };
+}

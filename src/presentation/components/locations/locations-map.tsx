@@ -4,7 +4,8 @@ import "leaflet/dist/leaflet.css";
 import type { LatLngBoundsExpression, Map as LeafletMap, Marker } from "leaflet";
 import { useEffect, useRef, useState } from "react";
 import type { Location } from "@/core/domain/restaurant/location";
-import { locationsFinder as copy } from "@/presentation/components/locations/locations-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { locationsContent } from "@/presentation/components/locations/locations-content";
 import styles from "@/presentation/components/locations/locations.module.css";
 
 const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -26,12 +27,16 @@ export function LocationsMap({
   selectedId,
   highlightedId,
   onSelect,
+  locale,
 }: {
   locations: readonly Location[];
   selectedId: string | null;
   highlightedId: string | null;
   onSelect: (id: string) => void;
+  locale: Locale;
 }) {
+  const copy = locationsContent[locale].locationsFinder;
+  const pinSrc = copy.pinIcon.src;
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<LeafletMap | null>(null);
   const markers = useRef(new Map<string, Marker>());
@@ -72,7 +77,7 @@ export function LocationsMap({
           icon: L.divIcon({
             className: styles.marker,
             iconSize: [0, 0],
-            html: `<span class="${styles.pin}" style="--i:${index}"><span class="${styles.pinHead}"><span class="${styles.pulse}"></span><img src="${copy.pinIcon.src}" alt=""></span><span class="${styles.pinLabel}">${name}</span></span>`,
+            html: `<span class="${styles.pin}" style="--i:${index}"><span class="${styles.pinHead}"><span class="${styles.pulse}"></span><img src="${pinSrc}" alt=""></span><span class="${styles.pinLabel}">${name}</span></span>`,
           }),
         });
         marker.on("click", () => select.current(location.id));
@@ -93,7 +98,7 @@ export function LocationsMap({
       map.current = null;
       setReady(false);
     };
-  }, [locations]);
+  }, [locations, pinSrc]);
 
   // Marca el pin elegido y el que tiene el cursor encima de su tarjeta.
   useEffect(() => {

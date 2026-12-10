@@ -2,7 +2,8 @@ import Image, { type StaticImageData } from "next/image";
 import type { CSSProperties } from "react";
 import type { MenuItem } from "@/core/domain/menu/menu";
 import homeStyles from "@/presentation/components/home/home.module.css";
-import { itemPhotos, menuCopy, type MenuPhoto } from "@/presentation/components/menu/menu-content";
+import type { Locale } from "@/core/domain/shared/locale";
+import { itemPhotos, menuContent, type MenuPhoto } from "@/presentation/components/menu/menu-content";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { Tilt } from "@/presentation/components/motion/pointer-fx";
 import { formatMoney } from "@/presentation/format/money";
@@ -10,10 +11,10 @@ import { formatMoney } from "@/presentation/format/money";
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** Etiqueta para lo que solo se sirve los fines de semana (charcoal: aqua no alcanza contraste). */
-function WeekendBadge() {
+function WeekendBadge({ locale }: { locale: Locale }) {
   return (
     <span className="rounded-full bg-charcoal px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.12em] text-white">
-      {menuCopy.weekends}
+      {menuContent[locale].menuCopy.weekends}
     </span>
   );
 }
@@ -44,7 +45,19 @@ const PHOTO_BOX: Record<CardShape, string> = {
   normal: "aspect-[4/3]",
 };
 
-function DishCard({ item, photo, shape, index }: { item: MenuItem; photo: MenuPhoto; shape: CardShape; index: number }) {
+function DishCard({
+  item,
+  photo,
+  shape,
+  index,
+  locale,
+}: {
+  item: MenuItem;
+  photo: MenuPhoto;
+  shape: CardShape;
+  index: number;
+  locale: Locale;
+}) {
   const big = shape !== "normal";
   return (
     <Tilt
@@ -53,7 +66,7 @@ function DishCard({ item, photo, shape, index }: { item: MenuItem; photo: MenuPh
         shape === "wide" ? "lg:flex-row" : ""
       }`}
     >
-      <div className={`relative shrink-0 overflow-hidden ${PHOTO_BOX[shape]}`}>
+      <div className={`relative shrink-0 overflow-hidden bg-crimson/[0.05] ${PHOTO_BOX[shape]}`}>
         <Image
           src={photo.src}
           alt={photo.alt}
@@ -65,14 +78,14 @@ function DishCard({ item, photo, shape, index }: { item: MenuItem; photo: MenuPh
         <PriceTag item={item} className={`absolute right-4 top-4 ${big ? "text-xl" : "text-lg"}`} />
         {index === 0 && (
           <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-crimson shadow-lg">
-            {menuCopy.favorite}
+            {menuContent[locale].menuCopy.favorite}
           </span>
         )}
       </div>
       <div className={`flex flex-col gap-2 p-5 sm:p-6 ${shape === "wide" ? "lg:justify-center lg:p-10" : ""}`}>
         <h3 className={`flex flex-wrap items-center gap-2 font-bold ${big ? "text-2xl sm:text-3xl" : "text-xl"}`}>
           {item.name}
-          {item.weekendsOnly && <WeekendBadge />}
+          {item.weekendsOnly && <WeekendBadge locale={locale} />}
         </h3>
         {item.description && <p className={`leading-relaxed text-charcoal/85 ${big ? "sm:text-lg" : ""}`}>{item.description}</p>}
         {item.notes && <p className="text-sm font-bold text-crimson">{item.notes}</p>}
@@ -85,9 +98,10 @@ function DishCard({ item, photo, shape, index }: { item: MenuItem; photo: MenuPh
  * Especiales: los platillos con foto como tarjetas grandes (el primero destacado) y el resto
  * en una carta "Más de la cocina" con ícono, descripción y precio con línea punteada.
  */
-export function DishShowcase({ items, icon }: { items: readonly MenuItem[]; icon?: StaticImageData }) {
-  const withPhoto = items.flatMap((item) => (itemPhotos[item.id] ? [{ item, photo: itemPhotos[item.id] }] : []));
-  const without = items.filter((item) => !itemPhotos[item.id]);
+export function DishShowcase({ items, icon, locale }: { items: readonly MenuItem[]; icon?: StaticImageData; locale: Locale }) {
+  const photos = itemPhotos(locale);
+  const withPhoto = items.flatMap((item) => (photos[item.id] ? [{ item, photo: photos[item.id] }] : []));
+  const without = items.filter((item) => !photos[item.id]);
   const { lead, span, shape } = leadSpans(withPhoto.length);
 
   return (
@@ -98,7 +112,7 @@ export function DishShowcase({ items, icon }: { items: readonly MenuItem[]; icon
             const big = index < lead;
             return (
               <li key={item.id} className={`${motion.stagger} ${big ? span : "lg:col-span-2"}`} style={order(index)}>
-                <DishCard item={item} photo={photo} shape={big ? shape : "normal"} index={index} />
+                <DishCard item={item} photo={photo} shape={big ? shape : "normal"} index={index} locale={locale} />
               </li>
             );
           })}
@@ -109,7 +123,7 @@ export function DishShowcase({ items, icon }: { items: readonly MenuItem[]; icon
         <div className="rounded-[2rem] bg-white p-6 shadow-[0_1.5rem_3rem_-2rem] shadow-charcoal/40 ring-1 ring-charcoal/10 sm:p-10">
           <h3 className="mb-6 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.25em] text-crimson">
             <span aria-hidden className="h-0.5 w-8 rounded-full bg-crimson" />
-            {menuCopy.more}
+            {menuContent[locale].menuCopy.more}
           </h3>
           <ul className="grid gap-x-12 gap-y-6 md:grid-cols-2">
             {without.map((item) => (
@@ -138,7 +152,7 @@ export function DishShowcase({ items, icon }: { items: readonly MenuItem[]; icon
 }
 
 /** Lista compacta: nombre, línea punteada y precio. */
-export function PriceList({ items, dark = false }: { items: readonly MenuItem[]; dark?: boolean }) {
+export function PriceList({ items, locale, dark = false }: { items: readonly MenuItem[]; locale: Locale; dark?: boolean }) {
   return (
     <ul className="grid">
       {items.map((item) => (
@@ -147,7 +161,7 @@ export function PriceList({ items, dark = false }: { items: readonly MenuItem[];
             <p className="flex flex-wrap items-center gap-2 font-bold sm:text-lg">
               {item.name}
               {/* En la tarjeta oscura (Weekends only) el título ya lo dice. */}
-              {item.weekendsOnly && !dark && <WeekendBadge />}
+              {item.weekendsOnly && !dark && <WeekendBadge locale={locale} />}
             </p>
             {item.description && <p className="text-sm">{item.description}</p>}
           </div>
@@ -166,11 +180,13 @@ export function PriceList({ items, dark = false }: { items: readonly MenuItem[];
 export function PriceCard({
   title,
   items,
+  locale,
   icon,
   highlight = false,
 }: {
   title: string;
   items: readonly MenuItem[];
+  locale: Locale;
   icon?: StaticImageData;
   highlight?: boolean;
 }) {
@@ -188,7 +204,7 @@ export function PriceCard({
         )}
         {title}
       </h3>
-      <PriceList items={items} dark={highlight} />
+      <PriceList items={items} locale={locale} dark={highlight} />
     </div>
   );
 }

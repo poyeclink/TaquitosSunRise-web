@@ -95,7 +95,7 @@ export function SmoothScroll() {
       if (!running) current = target = window.scrollY;
     };
 
-    // Enlaces internos (#camino): mismo deslizamiento, respetando el header fijo.
+    // Enlaces internos (#story): mismo deslizamiento, respetando el header fijo.
     const onClick = (event: MouseEvent) => {
       const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
       const id = link?.getAttribute("href")?.slice(1);
