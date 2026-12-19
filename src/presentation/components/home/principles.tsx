@@ -9,7 +9,7 @@ import styles from "@/presentation/components/home/home.module.css";
 const pad = (value: number) => String(value).padStart(2, "0");
 
 /**
- * "Seis principios, una misma mesa": la lista elige el principio y la mesa gira
+ * "Siete principios, una misma mesa": la lista elige el principio y la mesa gira
  * para traer su lugar al frente. La mesa es decorativa; la lista es el control accesible.
  */
 export function Principles({ locale }: { locale: Locale }) {

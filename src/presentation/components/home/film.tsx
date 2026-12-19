@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { FilmVideo } from "@/presentation/components/home/film-video";
+import { FilmCarousel } from "@/presentation/components/home/film-carousel";
 import { homeContent } from "@/presentation/components/home/home-content";
 import styles from "@/presentation/components/home/home.module.css";
 import { getLocale } from "@/presentation/i18n/locale";
 
-/** Video de la marca dentro de un marco crimson, con el sol como sello. */
+/** Video de la marca (con fotos en carrusel) dentro de un marco crimson, con el sol como sello. */
 export async function Film() {
   const { film } = homeContent[await getLocale()];
 
@@ -20,7 +20,7 @@ export async function Film() {
         <div className={`${styles.reveal} relative mt-12 sm:mt-16`}>
           {/* Marco: borde crimson, aro blanco y sombra con el tono de la marca. */}
           <div className="relative rounded-[1.75rem] bg-crimson p-2 shadow-[0_2rem_4rem_-2rem] shadow-crimson/50 ring-8 ring-white sm:rounded-[2.5rem] sm:p-3.5">
-            <FilmVideo src={film.src} label={film.label} />
+            <FilmCarousel video={{ src: film.src, label: film.label }} photos={film.photos} labels={film.carousel} />
           </div>
           <span
             aria-hidden

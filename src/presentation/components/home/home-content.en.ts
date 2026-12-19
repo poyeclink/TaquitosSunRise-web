@@ -19,6 +19,7 @@ import fraseTuCasaAlwaysColor from "@brand/frases/frase-tu-casa-always-full-colo
 import fraseTuCasaAlways from "@brand/frases/frase-tu-casa-always-rojo.svg";
 
 import iconoAguacate from "@brand/iconos/icono-aguacate.svg";
+import iconoCactus from "@brand/iconos/icono-cactus.svg";
 import iconoCaja from "@brand/iconos/icono-caja.svg";
 import iconoChile from "@brand/iconos/icono-chile.svg";
 import iconoCuchara from "@brand/iconos/icono-cuchara.svg";
@@ -323,15 +324,16 @@ export const story = {
 
 export const principles = {
   eyebrow: "How we do it",
-  title: "Six principles, one table",
+  title: "Seven principles, one growing table",
   texture: texturaCrimson,
   items: [
-    { title: "Made with intent", text: "Every detail feels close, warm, and authentic.", icon: iconoMoler },
-    { title: "Familia first", text: "Spaces made to share and feel at home.", icon: iconoPlato },
-    { title: "Homemade, every day", text: "Speed never loses the homemade and human flavor.", icon: iconoFuego },
-    { title: "Real closeness", text: "Honesty and kindness, always.", icon: iconoTaza },
-    { title: "Part of the day", text: "More than food: we accompany routines.", icon: iconoSol },
-    { title: "Always welcome", text: "Each person is welcomed as part of the familia.", icon: iconoSombrero },
+    { title: "Fe guides us", text: "Every new beginning is built with gratitude, purpose, and trust in God.", icon: iconoSol },
+    { title: "Familia first", text: "Our guests, employees, and partner families are all part of the table we’re building together.", icon: iconoPlato },
+    { title: "Homemade, every day", text: "Real hands crack every egg, prepare every tortilla, and bring every Sunrise recipe to life.", icon: iconoFuego },
+    { title: "Serve with cariño", text: "We care about the person behind every order—their routine, their family, and how we make them feel.", icon: iconoCuchara },
+    { title: "Part of your day", text: "From the first breakfast taco to lunch, dinner, and family celebrations, Sunrise is here for the everyday moments.", icon: iconoTaza },
+    { title: "Make room for one more", text: "Inspired by the red crate, we adapt and create space so every family feels welcomed, understood, and at ease.", icon: iconoCaja },
+    { title: "Grow together", text: "We create opportunities, strengthen our community, and carry the Sunrise story into the next generation.", icon: iconoCactus },
   ],
 };
 
@@ -372,5 +374,12 @@ export const film = {
   src: "https://static.spotapps.co/website_videos/Sunrise_Taquitos_Film_Vimeo720p30.mp4",
   label: "Sunrise Taquitos video",
   badge: iconoSol,
+  photos: [photos.en.counterFamily, photos.en.friends, photos.en.regulars, photos.en.familyEggs, photos.en.kidTaco, photos.en.aerial],
+  carousel: {
+    carousel: "Sunrise video and photos",
+    previous: "Previous",
+    next: "Next",
+    goTo: "Go to slide {position} of {total}",
+  },
   lettering: { src: fraseGoodTaquitos, alt: "Good taquitos, good days" } satisfies Lettering,
 };

@@ -19,6 +19,7 @@ import fraseTuCasaAlwaysColor from "@brand/frases/frase-tu-casa-always-full-colo
 import fraseTuCasaAlways from "@brand/frases/frase-tu-casa-always-rojo.svg";
 
 import iconoAguacate from "@brand/iconos/icono-aguacate.svg";
+import iconoCactus from "@brand/iconos/icono-cactus.svg";
 import iconoCaja from "@brand/iconos/icono-caja.svg";
 import iconoChile from "@brand/iconos/icono-chile.svg";
 import iconoCuchara from "@brand/iconos/icono-cuchara.svg";
@@ -323,15 +324,16 @@ export const story = {
 
 export const principles = {
   eyebrow: "Cómo lo hacemos",
-  title: "Seis principios, una misma mesa",
+  title: "Siete principios, una mesa que crece",
   texture: texturaCrimson,
   items: [
-    { title: "Hecho con intención", text: "Cada detalle se siente cercano, cálido y auténtico.", icon: iconoMoler },
-    { title: "La familia primero", text: "Espacios pensados para compartir y sentirse en casa.", icon: iconoPlato },
-    { title: "Homemade everyday", text: "La rapidez nunca pierde el sabor casero y humano.", icon: iconoFuego },
-    { title: "Cercanía real", text: "Honestidad y buen trato, siempre.", icon: iconoTaza },
-    { title: "Parte del día", text: "Más que comida: acompañamos rutinas.", icon: iconoSol },
-    { title: "Siempre bienvenido", text: "Cada persona es recibida como parte de la familia.", icon: iconoSombrero },
+    { title: "La fe nos guía", text: "Cada nuevo comienzo se construye con gratitud, propósito y confianza en Dios.", icon: iconoSol },
+    { title: "La familia primero", text: "Nuestros invitados, empleados y familias socias son parte de la mesa que construimos juntos.", icon: iconoPlato },
+    { title: "Hecho en casa, todos los días", text: "Manos de verdad parten cada huevo, preparan cada tortilla y dan vida a cada receta de Sunrise.", icon: iconoFuego },
+    { title: "Servir con cariño", text: "Nos importa la persona detrás de cada pedido: su rutina, su familia y cómo la hacemos sentir.", icon: iconoCuchara },
+    { title: "Parte de tu día", text: "Desde el primer taco de desayuno hasta el almuerzo, la cena y las celebraciones en familia, Sunrise está para los momentos de todos los días.", icon: iconoTaza },
+    { title: "Hacer lugar para uno más", text: "Inspirados en la caja roja, nos adaptamos y creamos espacio para que cada familia se sienta bienvenida, comprendida y a gusto.", icon: iconoCaja },
+    { title: "Crecer juntos", text: "Creamos oportunidades, fortalecemos nuestra comunidad y llevamos la historia de Sunrise a la próxima generación.", icon: iconoCactus },
   ],
 };
 
@@ -372,5 +374,12 @@ export const film = {
   src: "https://static.spotapps.co/website_videos/Sunrise_Taquitos_Film_Vimeo720p30.mp4",
   label: "Video de Sunrise Taquitos",
   badge: iconoSol,
+  photos: [photos.es.counterFamily, photos.es.friends, photos.es.regulars, photos.es.familyEggs, photos.es.kidTaco, photos.es.aerial],
+  carousel: {
+    carousel: "Video y fotos de Sunrise",
+    previous: "Anterior",
+    next: "Siguiente",
+    goTo: "Ir a la diapositiva {position} de {total}",
+  },
   lettering: { src: fraseGoodTaquitos, alt: "Good taquitos, good days" } satisfies Lettering,
 };
