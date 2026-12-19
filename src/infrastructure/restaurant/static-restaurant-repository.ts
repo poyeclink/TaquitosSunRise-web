@@ -93,7 +93,7 @@ const PROFILES: Record<Locale, RestaurantProfile> = {
       "Bring Tex-Mex food made with cariño that keeps pace with people's day, creating warm, accessible, and family experiences where each visit feels close, authentic, and made at home.",
     vision:
       "Become a leading brand in family and homemade food, recognized for turning small daily rituals into memorable moments through a close, optimistic experience built by the community.",
-    pillars: ["Faith", "Serve", "Familia"],
+    pillars: ["Faith", "Service", "Familia"],
   },
 };
 

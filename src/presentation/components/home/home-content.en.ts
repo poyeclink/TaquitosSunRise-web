@@ -280,19 +280,19 @@ export const ritual = {
 export const pillars: Record<string, { lettering: Lettering; text: string; icon: StaticImageData; photo: Photo }> = {
   Faith: {
     lettering: { src: fraseHechoConFe, alt: "Hecho con fe" },
-    text: "We were born from faith. It's what lifts us each sunrise and reminds us that a better day can always come.",
+    text: "Our faith is at the heart of our family and the way we begin each day—with gratitude, hope, and trust in God.",
     icon: iconoSol,
     photo: photos.en.sunrise,
   },
-  Serve: {
+  Service: {
     lettering: { src: fraseMadeWithCarino, alt: "Made with cariño" },
-    text: "Serving goes beyond delivering food: it's accompanying routines, with hands that work with cariño and human care.",
+    text: "We believe care shows in the little things: the hands that make your food, the welcome you receive, and the way we look after one another.",
     icon: iconoPlato,
     photo: photos.en.dough,
   },
   Familia: {
     lettering: { src: fraseTasteLikeFamilia, alt: "Sunrise taste like familia" },
-    text: "Spaces to share and feel at home, where each person is welcomed as part of the familia.",
+    text: "Sunrise started with family, and we want everyone who walks in to feel there’s a place for them at our table.",
     icon: iconoSombrero,
     photo: photos.en.familyDinner,
   },
@@ -300,16 +300,18 @@ export const pillars: Record<string, { lettering: Lettering; text: string; icon:
 
 export const story = {
   eyebrow: "Our story",
-  title: "Our recipe for good days",
+  title: "Our Recipe for Good Days",
   photos: { main: photos.en.familyTable, detail: photos.en.tortillas },
   years: "+35",
   yearsLabel: "years of history",
   manifesto: [
-    "There's something special about new sunrises: starting over, moving forward, and trusting that a better day can always come.",
-    "Sunrise Taquitos, with more than 35 years, was born from fe, familia, and love for serving others.",
-    "That's our recipe for good days: food made at home, hands that work with cariño, and moments shared around the table.",
-    "Because here, each person matters: who arrives, who works, and who comes back.",
-    "We believe serving goes beyond delivering food. It's accompanying routines, bringing families together, and building community, one sunrise at a time.",
+    "Some stories begin with a grand plan. Ours begins with a red milk crate and the belief that every sunrise can change the direction of a life. One taught us to make room; the other taught us to begin again.",
+    "Since 1988, Sunrise Taquitos has been rooted in faith, familia, and the homemade flavors of El Valle. Like the red crate at a family gathering—used as a seat when the chairs ran out, a table when one was needed, or a tiendita in a child’s imagination—Sunrise has always been about adapting, serving, and making room for one more.",
+    "Our family found Sunrise after our children’s autism diagnoses rerouted our lives. Here, we discovered more than a restaurant: a place where our children could grow, our employees became family, and others could feel welcomed exactly as they are.",
+    "As Sunrise grew, we invited other families who shared our faith and values to join the journey. Together, we continue a story built by many hands and carried from one generation to the next.",
+    "That is our recipe for good days: homemade food, people who serve with cariño, and moments that bring us back around the table.",
+    "Because at Sunrise, every person matters—the one who arrives, the one who serves, and the one who keeps coming back.",
+    "One table. Many stories. A new sunrise every day.",
   ],
   signature: { src: fraseTuCasaAlways, alt: "Tu casa always" } satisfies Lettering,
   /** Endpoints of the manifesto timeline ("Est. 1988"). */
@@ -351,7 +353,7 @@ export const homeUi = {
   close: "Close",
   marquee: "Our personality",
   ritualTabs: "Moments of the day",
-  pillarsEyebrow: "Our pillars",
+  pillarsEyebrow: "The Heart of Sunrise",
   purposeTitle: "What moves us",
   mission: "Mission",
   vision: "Vision",
