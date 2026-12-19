@@ -3,6 +3,7 @@ import {
   groupHours,
   WEEKDAYS,
   type HoursGroup,
+  type LocationStatus,
   type LocalMoment,
   type OpenStatus,
   type PostalAddress,
@@ -138,5 +139,15 @@ export function statusLabel(status: OpenStatus, locale: Locale): { readonly stat
   const when = daysAhead === 0 ? words.today : daysAhead === 1 ? words.tomorrow : words.onDay(words.long[day]);
   return { state: words.closed, detail: words.opens(when, formatTime(time)) };
 }
+
+const SOON: Record<Locale, { badge: Record<LocationStatus, string>; soon: string }> = {
+  es: { badge: { relocating: "Nos mudamos · Abre pronto", "opening-soon": "Nueva sucursal · Abre pronto" }, soon: "Abre pronto" },
+  en: { badge: { relocating: "Relocating · Opening soon", "opening-soon": "New location · Opening soon" }, soon: "Opening soon" },
+};
+
+/** Insignia de una sucursal que aún no abre: "Relocating · Opening soon". */
+export const soonBadge = (status: LocationStatus, locale: Locale) => SOON[locale].badge[status];
+/** Texto corto para el lugar del horario o el teléfono que aún no existen. */
+export const soonText = (locale: Locale) => SOON[locale].soon;
 
 export { formatAddress };

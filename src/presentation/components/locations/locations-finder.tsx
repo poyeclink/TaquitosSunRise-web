@@ -10,7 +10,7 @@ import { branchPhotos, locationsContent } from "@/presentation/components/locati
 import { LocationsMap } from "@/presentation/components/locations/locations-map";
 import { OpenStatus } from "@/presentation/components/locations/open-status";
 import motion from "@/presentation/components/motion/motion.module.css";
-import { mapsHref, telHref } from "@/presentation/format/location";
+import { mapsHref, soonBadge, telHref } from "@/presentation/format/location";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -146,7 +146,12 @@ export function LocationsFinder({ locations, locale }: { locations: readonly Loc
                       className={`${homeStyles.zoom} object-cover`}
                     />
                     <div aria-hidden className="absolute inset-0 bg-linear-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
-                    {location.hours && <OpenStatus hours={location.hours} locale={locale} className="absolute left-4 top-4" />}
+                    {location.status && (
+                      <p className="absolute left-4 top-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-bold text-charcoal shadow-lg shadow-charcoal/20">
+                        {soonBadge(location.status, locale)}
+                      </p>
+                    )}
+                    {!location.status && location.hours && <OpenStatus hours={location.hours} locale={locale} className="absolute left-4 top-4" />}
                     <div className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-3 text-white">
                       <h3 id={`${location.id}-title`} className="text-3xl font-bold leading-none sm:text-4xl">
                         <span className="sr-only">Sunrise Taquitos </span>
@@ -175,7 +180,7 @@ export function LocationsFinder({ locations, locale }: { locations: readonly Loc
                     </div>
                     <div className="border-t border-charcoal/10 pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
                       <p className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal/80">{copy.hoursLabel}</p>
-                      <HoursList hours={location.hours} locale={locale} name={location.name} className="mt-2 text-sm" />
+                      <HoursList hours={location.hours} locale={locale} name={location.name} status={location.status} className="mt-2 text-sm" />
                     </div>
                   </div>
 

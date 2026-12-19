@@ -31,7 +31,7 @@ const LOCATIONS: readonly Location[] = [
   {
     id: "copperfield",
     name: "Copperfield",
-    address: { street: "8552 Highway 6 N, Ste 400", city: "Houston", state: "TX", zip: "77095" },
+    address: { street: "8604 Hwy 6 N", city: "Houston", state: "TX", zip: "77095" },
     phone: "(281) 656-8679",
     hours: {
       mon: open("06:00", "14:00"),
@@ -42,8 +42,10 @@ const LOCATIONS: readonly Location[] = [
       sat: open("06:30", "15:00"),
       sun: open("07:00", "14:00"),
     },
-    // Edificio 8552 Highway 6 N (OpenStreetMap), junto a MOD Pizza como en las fotos del local.
+    // Se muda a 8604 Hwy 6 N (dirección del cliente, dic. 2026). TODO: las coordenadas siguen siendo del edificio
+    // anterior (8552, junto a MOD Pizza); ajustar el pin a la nueva dirección.
     coordinates: { lat: 29.90336, lng: -95.63268 },
+    status: "relocating",
   },
   {
     id: "westheimer",
@@ -54,6 +56,7 @@ const LOCATIONS: readonly Location[] = [
     hours: null,
     // OpenStreetMap ubica el número 9327 de Westheimer Road.
     coordinates: { lat: 29.73715, lng: -95.52857 },
+    status: "opening-soon",
   },
 ];
 

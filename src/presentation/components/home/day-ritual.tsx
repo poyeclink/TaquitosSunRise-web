@@ -30,7 +30,7 @@ export function DayRitual({ locale }: { locale: Locale }) {
       <div
         className={`${styles.reveal} mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] transition-colors duration-700 md:grid-cols-[1.05fr_1fr] ${SKY[active]}`}
       >
-        {/* Foto del momento: las tres se superponen y se funden al cambiar de pestaña. */}
+        {/* Foto del momento: se superponen y se funden al cambiar de pestaña. */}
         <div className="relative aspect-[4/3] overflow-hidden bg-charcoal md:aspect-auto md:min-h-[38rem]">
           {ritual.moments.map((item, index) => (
             <Image
@@ -41,6 +41,7 @@ export function DayRitual({ locale }: { locale: Locale }) {
               fill
               sizes="(min-width: 1152px) 39rem, (min-width: 768px) 54vw, 100vw"
               quality={90}
+              style={{ objectPosition: item.photo.position }}
               className={`object-cover transition-[opacity,scale] duration-700 ease-out ${
                 index === active ? "scale-100 opacity-100" : "scale-105 opacity-0"
               }`}

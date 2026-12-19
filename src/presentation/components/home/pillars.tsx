@@ -51,6 +51,7 @@ export function Pillars({ names, locale }: { names: readonly string[]; locale: L
                 fill
                 sizes="(min-width: 1152px) 46rem, (min-width: 768px) 62vw, 100vw"
                 quality={90}
+                style={{ objectPosition: pillar.photo.position }}
                 className={`-z-20 object-cover transition-[scale,filter] duration-1000 ease-out motion-reduce:transition-none ${
                   open ? "" : "scale-110 grayscale"
                 }`}

@@ -28,6 +28,9 @@ export interface GeoPoint {
   readonly lng: number;
 }
 
+/** Sucursal que aún no abre: se muda a una nueva dirección o es nueva. Sin estado = abierta. */
+export type LocationStatus = "relocating" | "opening-soon";
+
 export interface Location {
   readonly id: string;
   /** Nombre corto con el que el cliente identifica la sucursal, p. ej. "Spring". */
@@ -38,6 +41,8 @@ export interface Location {
   /** `null` = el cliente aún no entrega el horario (la UI muestra un TODO, nunca un horario inventado). */
   readonly hours: WeeklyHours | null;
   readonly coordinates: GeoPoint;
+  /** Si está presente, la UI muestra "Abre pronto" en vez del horario y el estado abierto/cerrado. */
+  readonly status?: LocationStatus;
 }
 
 /** Días consecutivos que comparten el mismo horario. */

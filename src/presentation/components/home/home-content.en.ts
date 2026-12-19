@@ -241,7 +241,7 @@ export const ritual = {
       icon: iconoDesayuno,
       /** Sun position on the arc, in degrees (0 = noon). */
       angle: -66,
-      photo: photos.en.breakfast,
+      photo: photos.en.ritualBreakfast,
       lettering: { src: fraseBreakfastTaco, alt: "Home of the breakfast taco" },
       text: "A warm, homemade start to your day, fresh and easy to grab on the go.",
     },
@@ -251,7 +251,7 @@ export const ritual = {
       kicker: "Lunch",
       icon: iconoPlato,
       angle: -22,
-      photo: photos.en.lunchTable,
+      photo: photos.en.ritualLunch,
       lettering: { src: fraseHomeMade, alt: "Home made, good food" },
       text: "A midday break. Prices that feel right with the speed you need and never losing the homemade flavor.",
     },
@@ -261,7 +261,7 @@ export const ritual = {
       kicker: "Dinner",
       icon: iconoTenedor,
       angle: 22,
-      photo: photos.en.friends,
+      photo: photos.en.ritualDinner,
       lettering: { src: fraseTuCasaAlwaysColor, alt: "Tu casa always" },
       text: "Bring everyone to the table for a comforting meal, made to share.",
     },
@@ -283,7 +283,7 @@ export const pillars: Record<string, { lettering: Lettering; text: string; icon:
     lettering: { src: fraseHechoConFe, alt: "Hecho con fe" },
     text: "Our faith is at the heart of our family and the way we begin each day—with gratitude, hope, and trust in God.",
     icon: iconoSol,
-    photo: photos.en.sunrise,
+    photo: photos.en.faithFatherSon,
   },
   Service: {
     lettering: { src: fraseMadeWithCarino, alt: "Made with cariño" },
@@ -302,7 +302,7 @@ export const pillars: Record<string, { lettering: Lettering; text: string; icon:
 export const story = {
   eyebrow: "Our story",
   title: "Our Recipe for Good Days",
-  photos: { main: photos.en.familyTable, detail: photos.en.tortillas },
+  photos: { main: photos.en.storyCook, detail: photos.en.tortillas },
   years: "+35",
   yearsLabel: "years of history",
   manifesto: [
@@ -339,7 +339,7 @@ export const principles = {
 
 export const closing = {
   title: { src: fraseHaveAGreatDia, alt: "Have a great día" } satisfies Lettering,
-  text: "Breakfast, lunch, or a gathering with familia: there's always room for you here.",
+  text: "Whether you’re stopping in for breakfast, taking a lunch break, or gathering for dinner, we’ll save you a seat.",
   icons: [iconoTaco, iconoAguacate, iconoChile, iconoHuevo],
   photo: photos.en.sharedTable,
 };

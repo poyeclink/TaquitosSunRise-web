@@ -241,7 +241,7 @@ export const ritual = {
       icon: iconoDesayuno,
       /** Posición del sol sobre el arco, en grados (0 = mediodía). */
       angle: -66,
-      photo: photos.es.breakfast,
+      photo: photos.es.ritualBreakfast,
       lettering: { src: fraseBreakfastTaco, alt: "Home of the breakfast taco" },
       text: "Un comienzo de día cálido y casero, fresco y fácil de llevar para el camino.",
     },
@@ -251,7 +251,7 @@ export const ritual = {
       kicker: "Almuerzo",
       icon: iconoPlato,
       angle: -22,
-      photo: photos.es.lunchTable,
+      photo: photos.es.ritualLunch,
       lettering: { src: fraseHomeMade, alt: "Home made, good food" },
       text: "Una pausa al mediodía. Precios justos con la rapidez que necesitas y sin perder nunca el sabor casero.",
     },
@@ -261,7 +261,7 @@ export const ritual = {
       kicker: "Cena",
       icon: iconoTenedor,
       angle: 22,
-      photo: photos.es.friends,
+      photo: photos.es.ritualDinner,
       lettering: { src: fraseTuCasaAlwaysColor, alt: "Tu casa always" },
       text: "Reúne a todos en la mesa para una comida reconfortante, hecha para compartir.",
     },
@@ -283,7 +283,7 @@ export const pillars: Record<string, { lettering: Lettering; text: string; icon:
     lettering: { src: fraseHechoConFe, alt: "Hecho con fe" },
     text: "Nuestra fe está en el corazón de nuestra familia y de la forma en que empezamos cada día: con gratitud, esperanza y confianza en Dios.",
     icon: iconoSol,
-    photo: photos.es.sunrise,
+    photo: photos.es.faithFatherSon,
   },
   Servir: {
     lettering: { src: fraseMadeWithCarino, alt: "Made with cariño" },
@@ -302,7 +302,7 @@ export const pillars: Record<string, { lettering: Lettering; text: string; icon:
 export const story = {
   eyebrow: "Nuestra historia",
   title: "Nuestra receta para los buenos días",
-  photos: { main: photos.es.familyTable, detail: photos.es.tortillas },
+  photos: { main: photos.es.storyCook, detail: photos.es.tortillas },
   years: "+35",
   yearsLabel: "años de trayectoria",
   manifesto: [
@@ -339,7 +339,7 @@ export const principles = {
 
 export const closing = {
   title: { src: fraseHaveAGreatDia, alt: "Have a great día" } satisfies Lettering,
-  text: "Desayuno, almuerzo o una reunión en familia: aquí siempre hay lugar para ti.",
+  text: "Ya sea que pases por un desayuno, te tomes una pausa para almorzar o te reúnas a cenar, te guardamos un lugar.",
   icons: [iconoTaco, iconoAguacate, iconoChile, iconoHuevo],
   photo: photos.es.sharedTable,
 };

@@ -1,7 +1,7 @@
-import { sharedHours, type Location, type WeeklyHours } from "@/core/domain/restaurant/location";
+import { sharedHours, type Location, type LocationStatus, type WeeklyHours } from "@/core/domain/restaurant/location";
 import type { Locale } from "@/core/domain/shared/locale";
 import { TodoNote } from "@/presentation/components/todo-note";
-import { formatAddress, hoursRows, mapsHref, telHref } from "@/presentation/format/location";
+import { formatAddress, hoursRows, mapsHref, soonBadge, soonText, telHref } from "@/presentation/format/location";
 
 /** Etiquetas accesibles de los datos de una sucursal. */
 const LABELS: Record<
@@ -33,14 +33,18 @@ export function HoursList({
   hours,
   locale,
   name,
+  status,
   className = "",
 }: {
   hours: WeeklyHours | null;
   locale: Locale;
   /** Sucursal, para el TODO cuando falta el horario. */
   name?: string;
+  /** Sucursal que aún no abre: en vez del horario, "Abre pronto". */
+  status?: LocationStatus;
   className?: string;
 }) {
+  if (status) return <p className={`font-bold ${className}`}>{soonText(locale)}</p>;
   if (!hours) {
     return (
       <p className={className}>
@@ -65,6 +69,7 @@ export function HoursList({
 
 /** Teléfono que llama al tocarlo. Sin teléfono, un TODO (nunca un número inventado). */
 export function PhoneLink({ location, locale, className = "" }: { location: Location; locale: Locale; className?: string }) {
+  if (!location.phone && location.status) return <span className={`text-base ${className}`}>{soonText(locale)}</span>;
   if (!location.phone) {
     return (
       <span className={`text-sm font-normal ${className}`}>
@@ -126,13 +131,18 @@ export function LocationsDirectory({
             <span aria-hidden className="size-1.5 rounded-full bg-aqua" />
             {location.name}
           </Heading>
+          {location.status && (
+            <p className="mt-2 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold text-charcoal">
+              {soonBadge(location.status, locale)}
+            </p>
+          )}
           <p className={`mt-2 font-bold ${compact ? "text-lg" : "text-xl"}`}>
             <PhoneLink location={location} locale={locale} />
           </p>
           <p className="mt-1 leading-snug opacity-90">
             <AddressLink location={location} locale={locale} />
           </p>
-          {!shared && !compact && <HoursList hours={location.hours} locale={locale} name={location.name} className="mt-4 border-t border-white/15 pt-4 text-sm" />}
+          {!shared && !compact && <HoursList hours={location.hours} locale={locale} name={location.name} status={location.status} className="mt-4 border-t border-white/15 pt-4 text-sm" />}
         </article>
       ))}
       {shared && (
