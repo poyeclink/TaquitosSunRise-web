@@ -15,6 +15,7 @@ import fraseBreakfastTaco from "@brand/frases/frase-home-of-the-breakfast-taco-f
 import fraseMadeWithCarino from "@brand/frases/frase-made-with-carino-full-color.svg";
 import fraseTasteLikeFamilia from "@brand/frases/frase-sunrise-taste-like-familia-full-color.svg";
 import fraseTheHomemadeWay from "@brand/frases/frase-the-homemade-way-full-color.svg";
+import fraseTuCasaAlwaysColor from "@brand/frases/frase-tu-casa-always-full-color.svg";
 import fraseTuCasaAlways from "@brand/frases/frase-tu-casa-always-rojo.svg";
 
 import iconoAguacate from "@brand/iconos/icono-aguacate.svg";
@@ -29,6 +30,7 @@ import iconoMoler from "@brand/iconos/icono-moler.svg";
 import iconoPlato from "@brand/iconos/icono-plato.svg";
 import iconoSol from "@brand/iconos/icono-sol.svg";
 import iconoSombrero from "@brand/iconos/icono-sombrero.svg";
+import iconoTenedor from "@brand/iconos/icono-tenedor.svg";
 import iconoTaco from "@brand/iconos/icono-taco.svg";
 import iconoTaza from "@brand/iconos/icono-taza.svg";
 
@@ -189,28 +191,28 @@ export const sequence = {
       accent: "huevo.",
       nav: "Crack",
       icon: iconoHuevo,
-      text: "Así empieza el día en nuestra cocina: con las manos, como en casa.",
+      text: "Huevos frescos, partidos por las manos de nuestra familia Sunrise, un huevo a la vez.",
     },
     {
       title: "Directo al sartén.",
       accent: "sartén.",
       nav: "Sartén",
       icon: iconoFuego,
-      text: "Sin atajos. La rapidez nunca pierde el sabor casero.",
+      text: "Sin atajos. Solo ingredientes reales y sabor casero, recién salido del sartén.",
     },
     {
       title: "Made with cariño.",
       accent: "cariño.",
       nav: "Cariño",
       icon: iconoCuchara,
-      text: "Sin prisa y con buena mano, como se cocina en casa.",
+      text: "Cada plato lleva el cuidado y el orgullo de la gente que hace que Sunrise se sienta como en casa.",
     },
     {
       title: "Y sale el sol.",
       accent: "sol.",
       nav: "Sol",
       icon: iconoSol,
-      text: "Un nuevo amanecer, un buen taquito.",
+      text: "Desayuno, almuerzo o cena, siempre hay lugar en nuestra mesa.",
       lettering: { src: fraseGoodTaquitos, alt: "Good taquitos, good days" },
     },
   ] satisfies readonly SequenceChapter[],
@@ -226,9 +228,9 @@ export const personality = [
 ];
 
 export const ritual = {
-  eyebrow: "El ritual del día",
-  title: "Hecho en familia, de sol a sol",
-  lead: "No es solo el inicio del día › es el ritmo completo.",
+  eyebrow: "El ritmo de cada día",
+  title: "Made en familia, de sol a sol.",
+  lead: "Buena comida. Caras conocidas. Un lugar que se siente como en casa.",
   sunIcon: iconoSol,
   moments: [
     {
@@ -237,27 +239,37 @@ export const ritual = {
       kicker: "Desayuno",
       icon: iconoDesayuno,
       /** Posición del sol sobre el arco, en grados (0 = mediodía). */
-      angle: -58,
+      angle: -66,
       photo: photos.es.breakfast,
       lettering: { src: fraseBreakfastTaco, alt: "Home of the breakfast taco" },
-      text: "Para quienes empiezan su día muy temprano: desayunos Tex-Mex rápidos, auténticos y hechos en casa, con el buen trato de siempre.",
+      text: "Un comienzo de día cálido y casero, fresco y fácil de llevar para el camino.",
     },
     {
       id: "mediodia",
       label: "Mediodía",
       kicker: "Almuerzo",
       icon: iconoPlato,
-      angle: 0,
+      angle: -22,
       photo: photos.es.lunchTable,
       lettering: { src: fraseHomeMade, alt: "Home made, good food" },
-      text: "Una pausa en la jornada. Almuerzos accesibles con la rapidez que necesitas, sin perder nunca el sabor casero.",
+      text: "Una pausa al mediodía. Precios justos con la rapidez que necesitas y sin perder nunca el sabor casero.",
+    },
+    {
+      id: "atardecer",
+      label: "Atardecer",
+      kicker: "Cena",
+      icon: iconoTenedor,
+      angle: 22,
+      photo: photos.es.friends,
+      lettering: { src: fraseTuCasaAlwaysColor, alt: "Tu casa always" },
+      text: "Reúne a todos en la mesa para una comida reconfortante, hecha para compartir.",
     },
     {
       id: "en-familia",
       label: "En familia",
       kicker: "Catering",
       icon: iconoCaja,
-      angle: 58,
+      angle: 66,
       photo: photos.es.cateringTray,
       lettering: { src: fraseFromOurCocina, alt: "From our cocina to your familia" },
       text: "Reuniones, equipos de trabajo y eventos: con nuestro servicio de catering, el sabor de casa llega a tu mesa para compartir.",

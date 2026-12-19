@@ -15,6 +15,7 @@ import fraseBreakfastTaco from "@brand/frases/frase-home-of-the-breakfast-taco-f
 import fraseMadeWithCarino from "@brand/frases/frase-made-with-carino-full-color.svg";
 import fraseTasteLikeFamilia from "@brand/frases/frase-sunrise-taste-like-familia-full-color.svg";
 import fraseTheHomemadeWay from "@brand/frases/frase-the-homemade-way-full-color.svg";
+import fraseTuCasaAlwaysColor from "@brand/frases/frase-tu-casa-always-full-color.svg";
 import fraseTuCasaAlways from "@brand/frases/frase-tu-casa-always-rojo.svg";
 
 import iconoAguacate from "@brand/iconos/icono-aguacate.svg";
@@ -29,6 +30,7 @@ import iconoMoler from "@brand/iconos/icono-moler.svg";
 import iconoPlato from "@brand/iconos/icono-plato.svg";
 import iconoSol from "@brand/iconos/icono-sol.svg";
 import iconoSombrero from "@brand/iconos/icono-sombrero.svg";
+import iconoTenedor from "@brand/iconos/icono-tenedor.svg";
 import iconoTaco from "@brand/iconos/icono-taco.svg";
 import iconoTaza from "@brand/iconos/icono-taza.svg";
 
@@ -189,28 +191,28 @@ export const sequence = {
       accent: "huevo.",
       nav: "Crack",
       icon: iconoHuevo,
-      text: "That's how the day starts in our cocina: by hand, like at home.",
+      text: "Fresh eggs, cracked by the hands of our Sunrise family, one huevo at a time.",
     },
     {
       title: "Straight to the pan.",
       accent: "pan.",
       nav: "Pan",
       icon: iconoFuego,
-      text: "No shortcuts. Speed never loses the homemade flavor.",
+      text: "No shortcuts. Just real ingredients and homemade flavor, hot off the pan.",
     },
     {
       title: "Made with cariño.",
       accent: "cariño.",
       nav: "Cariño",
       icon: iconoCuchara,
-      text: "No rush and good hands, the way it's cooked at home.",
+      text: "Every plate carries the care and pride of the people who make Sunrise feel like home.",
     },
     {
       title: "And the sun rises.",
       accent: "sun.",
       nav: "Sun",
       icon: iconoSol,
-      text: "A new sunrise, a good taco.",
+      text: "Breakfast, lunch, or dinner, there's always room at our table.",
       lettering: { src: fraseGoodTaquitos, alt: "Good taquitos, good days" },
     },
   ] satisfies readonly SequenceChapter[],
@@ -226,9 +228,9 @@ export const personality = [
 ];
 
 export const ritual = {
-  eyebrow: "The ritual of the day",
-  title: "Made en familia, sunup to sundown",
-  lead: "It's not just the start of the day › it's the whole rhythm.",
+  eyebrow: "The rhythm of every day",
+  title: "Made en familia, from sunup to sundown.",
+  lead: "Good food. Familiar faces. A place that feels like home.",
   sunIcon: iconoSol,
   moments: [
     {
@@ -237,27 +239,37 @@ export const ritual = {
       kicker: "Breakfast",
       icon: iconoDesayuno,
       /** Sun position on the arc, in degrees (0 = noon). */
-      angle: -58,
+      angle: -66,
       photo: photos.en.breakfast,
       lettering: { src: fraseBreakfastTaco, alt: "Home of the breakfast taco" },
-      text: "For those who start their day early: quick, authentic Tex-Mex breakfast made at home, served with a warm welcome.",
+      text: "A warm, homemade start to your day, fresh and easy to grab on the go.",
     },
     {
       id: "mediodia",
       label: "Noon",
       kicker: "Lunch",
       icon: iconoPlato,
-      angle: 0,
+      angle: -22,
       photo: photos.en.lunchTable,
       lettering: { src: fraseHomeMade, alt: "Home made, good food" },
-      text: "A break in the day. Affordable lunch with the speed you need, never losing the homemade flavor.",
+      text: "A midday break. Prices that feel right with the speed you need and never losing the homemade flavor.",
+    },
+    {
+      id: "atardecer",
+      label: "Sunset",
+      kicker: "Dinner",
+      icon: iconoTenedor,
+      angle: 22,
+      photo: photos.en.friends,
+      lettering: { src: fraseTuCasaAlwaysColor, alt: "Tu casa always" },
+      text: "Bring everyone to the table for a comforting meal, made to share.",
     },
     {
       id: "en-familia",
       label: "As familia",
       kicker: "Catering",
       icon: iconoCaja,
-      angle: 58,
+      angle: 66,
       photo: photos.en.cateringTray,
       lettering: { src: fraseFromOurCocina, alt: "From our cocina to your familia" },
       text: "Meetings, team gatherings, and events: with our catering service, the flavor of home comes to your table to share.",
