@@ -15,7 +15,7 @@ export async function Film() {
         <h2 id="film-title" className="text-balance text-4xl sm:text-5xl lg:text-6xl">
           {film.title}
         </h2>
-        <p className="mx-auto mt-4 max-w-md text-lg sm:text-xl">{film.text}</p>
+        <p className="mx-auto mt-4 max-w-xl text-lg sm:text-xl">{film.text}</p>
 
         <div className={`${styles.reveal} relative mt-12 sm:mt-16`}>
           {/* Marco: borde crimson, aro blanco y sombra con el tono de la marca. */}

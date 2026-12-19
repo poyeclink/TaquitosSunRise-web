@@ -317,7 +317,8 @@ export const story = {
   /** Endpoints of the manifesto timeline ("Est. 1988"). */
   timeline: { start: "1988", end: "Today" },
   sunIcon: iconoSol,
-  why: "Because food made at home has the power to unite families and turn small daily rituals into memorable moments.",
+  whyHeadline: "To make room for one more.",
+  why: "We believe a restaurant can do more than serve food. It can make people feel seen, welcomed, and part of a family. The red crate reminds us to adapt, share what we have, and always create space for someone else at the table.",
 };
 
 export const principles = {
@@ -355,9 +356,9 @@ export const homeUi = {
   ritualTabs: "Moments of the day",
   pillarsEyebrow: "The Heart of Sunrise",
   purposeTitle: "What moves us",
-  mission: "Mission",
-  vision: "Vision",
-  why: "Our why",
+  mission: "Our Mission",
+  vision: "Our Vision",
+  why: "Our Why",
   sequenceNext: (nav: string) => `Next phase: ${nav}`,
   sequenceKeepScrolling: "Keep scrolling",
   sequenceChapters: "Chapters",
@@ -365,9 +366,9 @@ export const homeUi = {
 };
 
 export const film = {
-  eyebrow: "Our film",
-  title: "Watch the sunrise.",
-  text: "That's what a good day looks like at Sunrise Taquitos.",
+  eyebrow: "The Sunrise Way",
+  title: "Come spend a day at Sunrise.",
+  text: "A little look at the people, food, and familiar moments that make it feel like home.",
   src: "https://static.spotapps.co/website_videos/Sunrise_Taquitos_Film_Vimeo720p30.mp4",
   label: "Sunrise Taquitos video",
   badge: iconoSol,

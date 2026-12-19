@@ -317,7 +317,8 @@ export const story = {
   /** Extremos de la línea de tiempo del manifiesto ("Est. 1988"). */
   timeline: { start: "1988", end: "Hoy" },
   sunIcon: iconoSol,
-  why: "Porque la comida hecha en casa tiene el poder de unir a las familias y de convertir los pequeños rituales diarios en momentos memorables.",
+  whyHeadline: "Hacer lugar para uno más.",
+  why: "Creemos que un restaurante puede hacer más que servir comida. Puede hacer que las personas se sientan vistas, bienvenidas y parte de una familia. La caja roja nos recuerda adaptarnos, compartir lo que tenemos y siempre hacer espacio para alguien más en la mesa.",
 };
 
 export const principles = {
@@ -355,8 +356,8 @@ export const homeUi = {
   ritualTabs: "Momentos del día",
   pillarsEyebrow: "El corazón de Sunrise",
   purposeTitle: "Lo que nos mueve",
-  mission: "Misión",
-  vision: "Visión",
+  mission: "Nuestra misión",
+  vision: "Nuestra visión",
   why: "Nuestro porqué",
   sequenceNext: (nav: string) => `Siguiente fase: ${nav}`,
   sequenceKeepScrolling: "Seguir bajando",
@@ -365,9 +366,9 @@ export const homeUi = {
 };
 
 export const film = {
-  eyebrow: "Our film",
-  title: "Watch the sunrise.",
-  text: "Así se ve un buen día en Sunrise Taquitos.",
+  eyebrow: "The Sunrise Way",
+  title: "Pasa un día en Sunrise.",
+  text: "Un vistazo a la gente, la comida y los momentos familiares que hacen que se sienta como en casa.",
   src: "https://static.spotapps.co/website_videos/Sunrise_Taquitos_Film_Vimeo720p30.mp4",
   label: "Video de Sunrise Taquitos",
   badge: iconoSol,
