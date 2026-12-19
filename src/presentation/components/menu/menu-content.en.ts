@@ -73,6 +73,18 @@ export const menuClosing = {
   icons: [iconoHuevo, iconoTaco, iconoCafe],
 };
 
+export const menuComingSoon = {
+  eyebrow: "Menu",
+  title: "Our menu is coming soon",
+  lead: "We’re still putting the finishing touches on it. In the meantime, find your location or write us: we’d love to hear from you.",
+  primary: { href: "/locations", label: "Find your location" },
+  secondary: { href: "/contact", label: "Write us" },
+  icons: [iconoHuevo, iconoTaco, iconoCafe],
+  texture: texturaCrimson,
+  /** Título de la pestaña del navegador. */
+  meta: { title: "Menu coming soon", description: "The Sunrise Taquitos menu is coming soon. Find your location or write us in the meantime." },
+};
+
 export const menuCopy = {
   nav: "Menu sections",
   sourceTodo: "the menu and prices will load from Toast POS.",

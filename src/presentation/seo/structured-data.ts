@@ -4,7 +4,7 @@ import type { RestaurantProfile } from "@/core/domain/restaurant/restaurant";
 import type { Locale } from "@/core/domain/shared/locale";
 import type { Money } from "@/core/domain/shared/money";
 import { telHref } from "@/presentation/format/location";
-import { absoluteUrl, SHARE_IMAGE, SITE_URL } from "@/presentation/seo/site";
+import { absoluteUrl, MENU_COMING_SOON, SHARE_IMAGE, SITE_URL } from "@/presentation/seo/site";
 
 /**
  * Datos estructurados (schema.org, JSON-LD) para buscadores y asistentes de IA.
@@ -66,7 +66,7 @@ export function restaurantGraph(profile: RestaurantProfile, locale: Locale, desc
       url: `${absoluteUrl(locale, "/locations")}#${location.id}`,
       image: SHARE_IMAGE.url,
       servesCuisine: ["Tex-Mex", "Breakfast"],
-      hasMenu: absoluteUrl(locale, "/menu"),
+      ...(MENU_COMING_SOON ? {} : { hasMenu: absoluteUrl(locale, "/menu") }),
       address: {
         "@type": "PostalAddress",
         streetAddress: location.address.street,
