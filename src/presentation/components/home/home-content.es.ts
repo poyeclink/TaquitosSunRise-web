@@ -272,7 +272,7 @@ export const ritual = {
       angle: 66,
       photo: photos.es.cateringTray,
       lettering: { src: fraseFromOurCocina, alt: "From our cocina to your familia" },
-      text: "Reuniones, equipos de trabajo y eventos: con nuestro servicio de catering, el sabor de casa llega a tu mesa para compartir.",
+      text: "Acerca la caja roja. Nosotros llevamos el Tex-Mex casero que junta a todos alrededor de la mesa.",
     },
   ],
 };

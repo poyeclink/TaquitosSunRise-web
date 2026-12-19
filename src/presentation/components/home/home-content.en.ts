@@ -272,7 +272,7 @@ export const ritual = {
       angle: 66,
       photo: photos.en.cateringTray,
       lettering: { src: fraseFromOurCocina, alt: "From our cocina to your familia" },
-      text: "Meetings, team gatherings, and events: with our catering service, the flavor of home comes to your table to share.",
+      text: "Pull up the red crate. We’ll bring the homemade Tex-Mex that gets everyone around the table.",
     },
   ],
 };
