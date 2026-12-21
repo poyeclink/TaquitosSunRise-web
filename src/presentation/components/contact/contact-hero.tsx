@@ -160,7 +160,7 @@ export async function ContactHero({ locations }: { locations: readonly Location[
                     <Image src={branchCards.hoursIcon} alt="" className="h-auto w-4" />
                     {branchCards.hoursLabel}
                   </p>
-                  <HoursList hours={location.hours} locale={locale} name={location.name} className="mt-2 text-sm" />
+                  <HoursList hours={location.hours} locale={locale} name={location.name} status={location.status} className="mt-2 text-sm" />
                 </div>
               </div>
             </Tilt>

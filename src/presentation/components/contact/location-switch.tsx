@@ -58,7 +58,7 @@ export function LocationSwitch({ locations, locale }: { locations: readonly Loca
               </div>
               <div className="border-t border-charcoal/10 pt-4">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-charcoal/80">{copy.hoursLabel}</p>
-                <HoursList hours={location.hours} locale={locale} name={location.name} className="mt-2" />
+                <HoursList hours={location.hours} locale={locale} name={location.name} status={location.status} className="mt-2" />
               </div>
               <a
                 href={mapsHref(location.address)}

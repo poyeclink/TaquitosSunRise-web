@@ -4,8 +4,16 @@ import { localizeHref } from "@/presentation/i18n/href";
 /** Dominio público del sitio: base de canonical, hreflang, sitemap y datos estructurados. */
 export const SITE_URL = "https://thesunrisetaquitos.com";
 
+/**
+ * El menú se está terminando: mientras sea `true`, `/menu` muestra "Coming soon", no se indexa
+ * y no se anuncia en los datos estructurados. Apágalo para publicar el menú.
+ */
+export const MENU_COMING_SOON = true;
+
 /** Páginas públicas que se indexan (sin prefijo de idioma). El Coming Soon y el 404 quedan fuera. */
-export const INDEXED_PAGES = ["/", "/menu", "/locations", "/about", "/contact"] as const;
+export const INDEXED_PAGES = (["/", "/menu", "/locations", "/about", "/contact"] as const).filter(
+  (path) => !(MENU_COMING_SOON && path === "/menu"),
+);
 
 /** URL absoluta de una página en un idioma: `absoluteUrl("es", "/menu")` → `https://…/es/menu`. */
 export function absoluteUrl(locale: Locale, path: string): string {

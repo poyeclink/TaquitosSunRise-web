@@ -15,9 +15,11 @@ import fraseBreakfastTaco from "@brand/frases/frase-home-of-the-breakfast-taco-f
 import fraseMadeWithCarino from "@brand/frases/frase-made-with-carino-full-color.svg";
 import fraseTasteLikeFamilia from "@brand/frases/frase-sunrise-taste-like-familia-full-color.svg";
 import fraseTheHomemadeWay from "@brand/frases/frase-the-homemade-way-full-color.svg";
+import fraseTuCasaAlwaysColor from "@brand/frases/frase-tu-casa-always-full-color.svg";
 import fraseTuCasaAlways from "@brand/frases/frase-tu-casa-always-rojo.svg";
 
 import iconoAguacate from "@brand/iconos/icono-aguacate.svg";
+import iconoCactus from "@brand/iconos/icono-cactus.svg";
 import iconoCaja from "@brand/iconos/icono-caja.svg";
 import iconoChile from "@brand/iconos/icono-chile.svg";
 import iconoCuchara from "@brand/iconos/icono-cuchara.svg";
@@ -29,6 +31,7 @@ import iconoMoler from "@brand/iconos/icono-moler.svg";
 import iconoPlato from "@brand/iconos/icono-plato.svg";
 import iconoSol from "@brand/iconos/icono-sol.svg";
 import iconoSombrero from "@brand/iconos/icono-sombrero.svg";
+import iconoTenedor from "@brand/iconos/icono-tenedor.svg";
 import iconoTaco from "@brand/iconos/icono-taco.svg";
 import iconoTaza from "@brand/iconos/icono-taza.svg";
 
@@ -189,28 +192,28 @@ export const sequence = {
       accent: "huevo.",
       nav: "Crack",
       icon: iconoHuevo,
-      text: "That's how the day starts in our cocina: by hand, like at home.",
+      text: "Fresh eggs, cracked by the hands of our Sunrise family, one huevo at a time.",
     },
     {
       title: "Straight to the pan.",
       accent: "pan.",
       nav: "Pan",
       icon: iconoFuego,
-      text: "No shortcuts. Speed never loses the homemade flavor.",
+      text: "No shortcuts. Just real ingredients and homemade flavor, hot off the pan.",
     },
     {
       title: "Made with cariño.",
       accent: "cariño.",
       nav: "Cariño",
       icon: iconoCuchara,
-      text: "No rush and good hands, the way it's cooked at home.",
+      text: "Every plate carries the care and pride of the people who make Sunrise feel like home.",
     },
     {
       title: "And the sun rises.",
       accent: "sun.",
       nav: "Sun",
       icon: iconoSol,
-      text: "A new sunrise, a good taco.",
+      text: "Breakfast, lunch, or dinner, there's always room at our table.",
       lettering: { src: fraseGoodTaquitos, alt: "Good taquitos, good days" },
     },
   ] satisfies readonly SequenceChapter[],
@@ -226,9 +229,9 @@ export const personality = [
 ];
 
 export const ritual = {
-  eyebrow: "The ritual of the day",
-  title: "Made en familia, sunup to sundown",
-  lead: "It's not just the start of the day › it's the whole rhythm.",
+  eyebrow: "The rhythm of every day",
+  title: "Made en familia, from sunup to sundown.",
+  lead: "Good food. Familiar faces. A place that feels like home.",
   sunIcon: iconoSol,
   moments: [
     {
@@ -237,30 +240,40 @@ export const ritual = {
       kicker: "Breakfast",
       icon: iconoDesayuno,
       /** Sun position on the arc, in degrees (0 = noon). */
-      angle: -58,
-      photo: photos.en.breakfast,
+      angle: -66,
+      photo: photos.en.ritualBreakfast,
       lettering: { src: fraseBreakfastTaco, alt: "Home of the breakfast taco" },
-      text: "For those who start their day early: quick, authentic Tex-Mex breakfast made at home, served with a warm welcome.",
+      text: "A warm, homemade start to your day, fresh and easy to grab on the go.",
     },
     {
       id: "mediodia",
       label: "Noon",
       kicker: "Lunch",
       icon: iconoPlato,
-      angle: 0,
-      photo: photos.en.lunchTable,
+      angle: -22,
+      photo: photos.en.ritualLunch,
       lettering: { src: fraseHomeMade, alt: "Home made, good food" },
-      text: "A break in the day. Affordable lunch with the speed you need, never losing the homemade flavor.",
+      text: "A midday break. Prices that feel right with the speed you need and never losing the homemade flavor.",
+    },
+    {
+      id: "atardecer",
+      label: "Sunset",
+      kicker: "Dinner",
+      icon: iconoTenedor,
+      angle: 22,
+      photo: photos.en.ritualDinner,
+      lettering: { src: fraseTuCasaAlwaysColor, alt: "Tu casa always" },
+      text: "Bring everyone to the table for a comforting meal, made to share.",
     },
     {
       id: "en-familia",
       label: "As familia",
       kicker: "Catering",
       icon: iconoCaja,
-      angle: 58,
+      angle: 66,
       photo: photos.en.cateringTray,
       lettering: { src: fraseFromOurCocina, alt: "From our cocina to your familia" },
-      text: "Meetings, team gatherings, and events: with our catering service, the flavor of home comes to your table to share.",
+      text: "Pull up the red crate. We’ll bring the homemade Tex-Mex that gets everyone around the table.",
     },
   ],
 };
@@ -268,19 +281,19 @@ export const ritual = {
 export const pillars: Record<string, { lettering: Lettering; text: string; icon: StaticImageData; photo: Photo }> = {
   Faith: {
     lettering: { src: fraseHechoConFe, alt: "Hecho con fe" },
-    text: "We were born from faith. It's what lifts us each sunrise and reminds us that a better day can always come.",
+    text: "Our faith is at the heart of our family and the way we begin each day—with gratitude, hope, and trust in God.",
     icon: iconoSol,
-    photo: photos.en.sunrise,
+    photo: photos.en.faithFatherSon,
   },
-  Serve: {
+  Service: {
     lettering: { src: fraseMadeWithCarino, alt: "Made with cariño" },
-    text: "Serving goes beyond delivering food: it's accompanying routines, with hands that work with cariño and human care.",
+    text: "We believe care shows in the little things: the hands that make your food, the welcome you receive, and the way we look after one another.",
     icon: iconoPlato,
     photo: photos.en.dough,
   },
   Familia: {
     lettering: { src: fraseTasteLikeFamilia, alt: "Sunrise taste like familia" },
-    text: "Spaces to share and feel at home, where each person is welcomed as part of the familia.",
+    text: "Sunrise started with family, and we want everyone who walks in to feel there’s a place for them at our table.",
     icon: iconoSombrero,
     photo: photos.en.familyDinner,
   },
@@ -288,41 +301,45 @@ export const pillars: Record<string, { lettering: Lettering; text: string; icon:
 
 export const story = {
   eyebrow: "Our story",
-  title: "Our recipe for good days",
-  photos: { main: photos.en.familyTable, detail: photos.en.tortillas },
+  title: "Our Recipe for Good Days",
+  photos: { main: photos.en.storyCook, detail: photos.en.tortillas },
   years: "+35",
   yearsLabel: "years of history",
   manifesto: [
-    "There's something special about new sunrises: starting over, moving forward, and trusting that a better day can always come.",
-    "Sunrise Taquitos, with more than 35 years, was born from fe, familia, and love for serving others.",
-    "That's our recipe for good days: food made at home, hands that work with cariño, and moments shared around the table.",
-    "Because here, each person matters: who arrives, who works, and who comes back.",
-    "We believe serving goes beyond delivering food. It's accompanying routines, bringing families together, and building community, one sunrise at a time.",
+    "Some stories begin with a grand plan. Ours begins with a red milk crate and the belief that every sunrise can change the direction of a life. One taught us to make room; the other taught us to begin again.",
+    "Since 1988, Sunrise Taquitos has been rooted in faith, familia, and the homemade flavors of El Valle. Like the red crate at a family gathering—used as a seat when the chairs ran out, a table when one was needed, or a tiendita in a child’s imagination—Sunrise has always been about adapting, serving, and making room for one more.",
+    "Our family found Sunrise after our children’s autism diagnoses rerouted our lives. Here, we discovered more than a restaurant: a place where our children could grow, our employees became family, and others could feel welcomed exactly as they are.",
+    "As Sunrise grew, we invited other families who shared our faith and values to join the journey. Together, we continue a story built by many hands and carried from one generation to the next.",
+    "That is our recipe for good days: homemade food, people who serve with cariño, and moments that bring us back around the table.",
+    "Because at Sunrise, every person matters—the one who arrives, the one who serves, and the one who keeps coming back.",
+    "One table. Many stories. A new sunrise every day.",
   ],
   signature: { src: fraseTuCasaAlways, alt: "Tu casa always" } satisfies Lettering,
   /** Endpoints of the manifesto timeline ("Est. 1988"). */
   timeline: { start: "1988", end: "Today" },
   sunIcon: iconoSol,
-  why: "Because food made at home has the power to unite families and turn small daily rituals into memorable moments.",
+  whyHeadline: "To make room for one more.",
+  why: "We believe a restaurant can do more than serve food. It can make people feel seen, welcomed, and part of a family. The red crate reminds us to adapt, share what we have, and always create space for someone else at the table.",
 };
 
 export const principles = {
   eyebrow: "How we do it",
-  title: "Six principles, one table",
+  title: "Seven principles, one growing table",
   texture: texturaCrimson,
   items: [
-    { title: "Made with intent", text: "Every detail feels close, warm, and authentic.", icon: iconoMoler },
-    { title: "Familia first", text: "Spaces made to share and feel at home.", icon: iconoPlato },
-    { title: "Homemade, every day", text: "Speed never loses the homemade and human flavor.", icon: iconoFuego },
-    { title: "Real closeness", text: "Honesty and kindness, always.", icon: iconoTaza },
-    { title: "Part of the day", text: "More than food: we accompany routines.", icon: iconoSol },
-    { title: "Always welcome", text: "Each person is welcomed as part of the familia.", icon: iconoSombrero },
+    { title: "Fe guides us", text: "Every new beginning is built with gratitude, purpose, and trust in God.", icon: iconoSol },
+    { title: "Familia first", text: "Our guests, employees, and partner families are all part of the table we’re building together.", icon: iconoPlato },
+    { title: "Homemade, every day", text: "Real hands crack every egg, prepare every tortilla, and bring every Sunrise recipe to life.", icon: iconoFuego },
+    { title: "Serve with cariño", text: "We care about the person behind every order—their routine, their family, and how we make them feel.", icon: iconoCuchara },
+    { title: "Part of your day", text: "From the first breakfast taco to lunch, dinner, and family celebrations, Sunrise is here for the everyday moments.", icon: iconoTaza },
+    { title: "Make room for one more", text: "Inspired by the red crate, we adapt and create space so every family feels welcomed, understood, and at ease.", icon: iconoCaja },
+    { title: "Grow together", text: "We create opportunities, strengthen our community, and carry the Sunrise story into the next generation.", icon: iconoCactus },
   ],
 };
 
 export const closing = {
   title: { src: fraseHaveAGreatDia, alt: "Have a great día" } satisfies Lettering,
-  text: "Breakfast, lunch, or a gathering with familia: there's always room for you here.",
+  text: "Whether you’re stopping in for breakfast, taking a lunch break, or gathering for dinner, we’ll save you a seat.",
   icons: [iconoTaco, iconoAguacate, iconoChile, iconoHuevo],
   photo: photos.en.sharedTable,
 };
@@ -339,11 +356,11 @@ export const homeUi = {
   close: "Close",
   marquee: "Our personality",
   ritualTabs: "Moments of the day",
-  pillarsEyebrow: "Our pillars",
+  pillarsEyebrow: "The Heart of Sunrise",
   purposeTitle: "What moves us",
-  mission: "Mission",
-  vision: "Vision",
-  why: "Our why",
+  mission: "Our Mission",
+  vision: "Our Vision",
+  why: "Our Why",
   sequenceNext: (nav: string) => `Next phase: ${nav}`,
   sequenceKeepScrolling: "Keep scrolling",
   sequenceChapters: "Chapters",
@@ -351,11 +368,18 @@ export const homeUi = {
 };
 
 export const film = {
-  eyebrow: "Our film",
-  title: "Watch the sunrise.",
-  text: "That's what a good day looks like at Sunrise Taquitos.",
+  eyebrow: "The Sunrise Way",
+  title: "Come spend a day at Sunrise.",
+  text: "A little look at the people, food, and familiar moments that make it feel like home.",
   src: "https://static.spotapps.co/website_videos/Sunrise_Taquitos_Film_Vimeo720p30.mp4",
   label: "Sunrise Taquitos video",
   badge: iconoSol,
+  photos: [photos.en.counterFamily, photos.en.friends, photos.en.regulars, photos.en.familyEggs, photos.en.kidTaco, photos.en.aerial],
+  carousel: {
+    carousel: "Sunrise video and photos",
+    previous: "Previous",
+    next: "Next",
+    goTo: "Go to slide {position} of {total}",
+  },
   lettering: { src: fraseGoodTaquitos, alt: "Good taquitos, good days" } satisfies Lettering,
 };

@@ -7,7 +7,7 @@ import { useTabs } from "@/presentation/components/home/use-tabs";
 import styles from "@/presentation/components/home/home.module.css";
 
 /** Fondo del "cielo" según el momento del día. Solo tonos de la paleta de marca. */
-const SKY = ["bg-crimson/[0.06]", "bg-aqua/[0.12]", "bg-charcoal/[0.06]"];
+const SKY = ["bg-crimson/[0.06]", "bg-aqua/[0.12]", "bg-crimson/[0.1]", "bg-charcoal/[0.06]"];
 
 /**
  * El ritual del día: el usuario elige un momento y el sol recorre el arco.
@@ -30,7 +30,7 @@ export function DayRitual({ locale }: { locale: Locale }) {
       <div
         className={`${styles.reveal} mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] transition-colors duration-700 md:grid-cols-[1.05fr_1fr] ${SKY[active]}`}
       >
-        {/* Foto del momento: las tres se superponen y se funden al cambiar de pestaña. */}
+        {/* Foto del momento: se superponen y se funden al cambiar de pestaña. */}
         <div className="relative aspect-[4/3] overflow-hidden bg-charcoal md:aspect-auto md:min-h-[38rem]">
           {ritual.moments.map((item, index) => (
             <Image
@@ -41,6 +41,7 @@ export function DayRitual({ locale }: { locale: Locale }) {
               fill
               sizes="(min-width: 1152px) 39rem, (min-width: 768px) 54vw, 100vw"
               quality={90}
+              style={{ objectPosition: item.photo.position }}
               className={`object-cover transition-[opacity,scale] duration-700 ease-out ${
                 index === active ? "scale-100 opacity-100" : "scale-105 opacity-0"
               }`}
@@ -70,7 +71,7 @@ export function DayRitual({ locale }: { locale: Locale }) {
             <div className="absolute inset-x-[-8%] bottom-0 h-0.5 rounded-full bg-charcoal/30" />
           </div>
 
-          <div role="tablist" aria-label={homeUi.ritualTabs} className="grid w-full max-w-md grid-cols-3 gap-2 sm:gap-3">
+          <div role="tablist" aria-label={homeUi.ritualTabs} className="grid w-full max-w-md grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
             {ritual.moments.map((item, index) => (
               <button
                 key={item.id}

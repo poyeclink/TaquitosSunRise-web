@@ -31,7 +31,7 @@ const LOCATIONS: readonly Location[] = [
   {
     id: "copperfield",
     name: "Copperfield",
-    address: { street: "8552 Highway 6 N, Ste 400", city: "Houston", state: "TX", zip: "77095" },
+    address: { street: "8604 Hwy 6 N", city: "Houston", state: "TX", zip: "77095" },
     phone: "(281) 656-8679",
     hours: {
       mon: open("06:00", "14:00"),
@@ -42,8 +42,10 @@ const LOCATIONS: readonly Location[] = [
       sat: open("06:30", "15:00"),
       sun: open("07:00", "14:00"),
     },
-    // Edificio 8552 Highway 6 N (OpenStreetMap), junto a MOD Pizza como en las fotos del local.
+    // Se muda a 8604 Hwy 6 N (dirección del cliente, dic. 2026). TODO: las coordenadas siguen siendo del edificio
+    // anterior (8552, junto a MOD Pizza); ajustar el pin a la nueva dirección.
     coordinates: { lat: 29.90336, lng: -95.63268 },
+    status: "relocating",
   },
   {
     id: "westheimer",
@@ -54,6 +56,7 @@ const LOCATIONS: readonly Location[] = [
     hours: null,
     // OpenStreetMap ubica el número 9327 de Westheimer Road.
     coordinates: { lat: 29.73715, lng: -95.52857 },
+    status: "opening-soon",
   },
 ];
 
@@ -82,18 +85,18 @@ const PROFILES: Record<Locale, RestaurantProfile> = {
   es: {
     ...SHARED,
     mission:
-      "Brindar comida Tex-Mex hecha con cariño que acompañe el ritmo del día de las personas, creando experiencias cálidas, accesibles y familiares donde cada visita se sienta cercana, auténtica y hecha en casa.",
+      "Servir Tex-Mex casero con cariño y crear un lugar donde los invitados se sientan en casa, los empleados se vuelvan familia y cada persona tenga lugar para pertenecer.",
     vision:
-      "Convertirse en una marca referente de comida familiar y hecha como en casa, reconocida por transformar pequeños rituales diarios en momentos memorables mediante una experiencia cercana, optimista y construida desde la comunidad.",
+      "Hacer crecer Sunrise junto a familias que comparten nuestra fe y nuestros valores, siendo una mesa de confianza en cada comunidad que servimos, donde la comida casera, el trabajo con sentido y la pertenencia genuina pasen de una generación a la siguiente.",
     pillars: ["Fe", "Servir", "Familia"],
   },
   en: {
     ...SHARED,
     mission:
-      "Bring Tex-Mex food made with cariño that keeps pace with people's day, creating warm, accessible, and family experiences where each visit feels close, authentic, and made at home.",
+      "To serve homemade Tex-Mex with cariño while creating a place where guests feel at home, employees become family, and every person has room to belong.",
     vision:
-      "Become a leading brand in family and homemade food, recognized for turning small daily rituals into memorable moments through a close, optimistic experience built by the community.",
-    pillars: ["Faith", "Serve", "Familia"],
+      "To grow Sunrise through families who share our faith and values, becoming a trusted table in every community we serve—where homemade food, meaningful work, and genuine belonging are carried from one generation to the next.",
+    pillars: ["Faith", "Service", "Familia"],
   },
 };
 

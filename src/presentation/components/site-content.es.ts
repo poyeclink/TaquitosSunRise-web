@@ -66,7 +66,7 @@ export const mobileMenu = {
 
 export const footer = {
   homeMadeAlt: "Home made, good food",
-  invite: "¿Se te antojó? Te esperamos con el comal encendido.",
+  invite: "¿Tienes una pregunta, una idea o solo quieres decir hola? Nos encantará saber de ti: nuestra familia siempre está feliz de platicar.",
   writeUs: "Escríbenos",
   logoAlt: (name: string) => `${name}, the homemade way`,
   about: (year: number) => `Comida Tex-Mex hecha con cariño, en familia, desde ${year}.`,

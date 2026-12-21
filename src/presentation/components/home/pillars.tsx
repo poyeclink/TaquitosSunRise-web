@@ -51,6 +51,7 @@ export function Pillars({ names, locale }: { names: readonly string[]; locale: L
                 fill
                 sizes="(min-width: 1152px) 46rem, (min-width: 768px) 62vw, 100vw"
                 quality={90}
+                style={{ objectPosition: pillar.photo.position }}
                 className={`-z-20 object-cover transition-[scale,filter] duration-1000 ease-out motion-reduce:transition-none ${
                   open ? "" : "scale-110 grayscale"
                 }`}
@@ -96,19 +97,19 @@ export function Pillars({ names, locale }: { names: readonly string[]; locale: L
                 id={`${baseId}-panel-${index}`}
                 role="region"
                 aria-labelledby={`${baseId}-tab-${index}`}
-                className={`pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-5 p-6 transition-[opacity,translate,visibility] duration-500 motion-reduce:transition-none sm:p-9 md:w-[min(34rem,46vw)] ${
+                className={`pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-5 p-6 transition-[opacity,translate,visibility] duration-500 motion-reduce:transition-none sm:p-9 md:w-full md:max-w-[44rem] ${
                   open ? "delay-200" : "invisible translate-y-4 opacity-0"
                 }`}
               >
                 <p aria-hidden className="text-6xl font-bold leading-none sm:text-7xl">
                   {pillar.name}
                 </p>
-                <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
+                <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6 md:max-lg:flex-col md:max-lg:items-start">
                   <span className="grid shrink-0 -rotate-3 place-items-center rounded-2xl bg-white px-4 py-3 shadow-xl shadow-charcoal/40">
                     <Image
                       src={pillar.lettering.src}
                       alt={pillar.lettering.alt}
-                      className="h-20 w-40 object-contain"
+                      className="h-14 w-28 object-contain"
                     />
                   </span>
                   <p className="text-lg leading-relaxed">{pillar.text}</p>

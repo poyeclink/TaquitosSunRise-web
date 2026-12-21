@@ -32,7 +32,7 @@ export async function Hero() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={localizeHref(locale, "/menu")}
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-lg font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-white"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-xl font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-white"
             >
               {homeUi.menuCta}
               <span aria-hidden className="transition-transform group-hover:translate-x-1">
@@ -41,7 +41,7 @@ export async function Hero() {
             </Link>
             <a
               href="#story"
-              className="inline-flex items-center rounded-full border-2 border-white/70 px-7 py-3.5 text-lg font-bold transition hover:bg-white/10 focus-visible:outline-white"
+              className="inline-flex items-center rounded-full border-2 border-white/70 px-7 py-3.5 text-xl font-bold transition hover:bg-white/10 focus-visible:outline-white"
             >
               {homeUi.learnMore}
             </a>

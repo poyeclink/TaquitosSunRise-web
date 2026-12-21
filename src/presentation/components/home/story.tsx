@@ -25,6 +25,7 @@ export async function Story({ mission, vision }: { mission: string; vision: stri
                   fill
                   sizes="(min-width: 1024px) 28rem, (min-width: 640px) 22rem, 80vw"
                   quality={90}
+                  style={{ objectPosition: story.photos.main.position }}
                   className={`${styles.zoom} object-cover`}
                 />
               </div>
@@ -97,9 +98,9 @@ export async function Story({ mission, vision }: { mission: string; vision: stri
           <PurposeTabs
             title={homeUi.purposeTitle}
             items={[
+              { label: homeUi.why, headline: story.whyHeadline, text: story.why },
               { label: homeUi.mission, text: mission },
               { label: homeUi.vision, text: vision },
-              { label: homeUi.why, text: story.why },
             ]}
           />
         </div>

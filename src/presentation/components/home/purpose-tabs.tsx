@@ -4,6 +4,7 @@ import { useTabs } from "@/presentation/components/home/use-tabs";
 
 export interface PurposeItem {
   readonly label: string;
+  readonly headline?: string;
   readonly text: string;
 }
 
@@ -64,6 +65,7 @@ export function PurposeTabs({ items, title }: { items: readonly PurposeItem[]; t
                   on ? "delay-100" : "invisible translate-y-3 opacity-0"
                 }`}
               >
+                {item.headline && <p className="mb-3 text-2xl font-bold text-aqua sm:text-4xl">{item.headline}</p>}
                 <p className="text-pretty text-xl font-medium leading-snug sm:text-3xl sm:leading-snug">{item.text}</p>
               </div>
             );

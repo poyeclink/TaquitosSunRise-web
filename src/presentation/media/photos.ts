@@ -39,10 +39,17 @@ import ninoBurrito from "@brand/fotos/nino-burrito.webp";
 import interiorMostradorFamilia from "@brand/fotos/interior-mostrador-familia.webp";
 import mostrador from "@brand/fotos/dsc09005.webp";
 import frenteLocal from "@brand/fotos/dsc08978.webp";
+import ritualBreakfast from "@brand/fotos/ritual-breakfast-crate-plate.webp";
+import ritualLunch from "@brand/fotos/ritual-lunch-quesadilla-plate.webp";
+import ritualDinner from "@brand/fotos/ritual-dinner-barbacoa-taco.webp";
+import storyCook from "@brand/fotos/story-cook-red-crate.webp";
+import faithFatherSon from "@brand/fotos/faith-father-son-red-crate.webp";
 
 export interface Photo {
   readonly src: StaticImageData;
   readonly alt: string;
+  /** `object-position` cuando la foto se recorta (`object-cover`): dónde está lo importante. */
+  readonly position?: string;
 }
 
 const src = {
@@ -77,9 +84,22 @@ const src = {
   counterFamily: interiorMostradorFamilia,
   counter: mostrador,
   storefront: frenteLocal,
+  ritualBreakfast,
+  ritualLunch,
+  ritualDinner,
+  storyCook,
+  faithFatherSon,
 } satisfies Record<string, StaticImageData>;
 
 type PhotoKey = keyof typeof src;
+
+/** Encuadre de las fotos que se recortan mucho en el home (por defecto, al centro). */
+const position: Partial<Record<PhotoKey, string>> = {
+  ritualBreakfast: "50% 40%",
+  ritualLunch: "50% 50%",
+  storyCook: "42% 50%",
+  faithFatherSon: "50% 35%",
+};
 
 const es: Record<PhotoKey, string> = {
   tacos: "Salsa verde cayendo sobre un taco de carne, huevo y queso envuelto en papel aluminio",
@@ -116,6 +136,11 @@ const es: Record<PhotoKey, string> = {
     "Dentro de Sunrise Taquitos: un mostrador con azulejos Talavera coloridos bajo un gran menú, con dos jóvenes sonrientes y un niño jugando entre las sillas.",
   counter: "Mostrador de Sunrise Taquitos con el equipo atendiendo bajo el menú iluminado",
   storefront: "Frente de Sunrise Taquitos con su letrero, la entrada y autos en el estacionamiento",
+  ritualBreakfast: "Una mano come con tenedor un plato de barbacoa, papas, huevo con salsa y frijoles, apoyado sobre una caja roja",
+  ritualLunch: "Plato de quesadillas de pollo con arroz, frijoles, aguacate y crema, con una canasta de tacos al fondo",
+  ritualDinner: "Taco de carne deshebrada con cebolla y cilantro sobre una tortilla de harina y papel a cuadros rojos",
+  storyCook: "Una cocinera sentada en una caja roja extiende masa con un rodillo en la cocina, junto a una pila de tortillas",
+  faithFatherSon: "Un hombre con sombrero y un niño desayunan burritos en una mesa de cocina; el niño se sienta en una caja roja",
 };
 
 const alt: Record<Locale, Record<PhotoKey, string>> = {
@@ -154,12 +179,17 @@ const alt: Record<Locale, Record<PhotoKey, string>> = {
       "Inside Sunrise Taquitos: a counter with colorful Talavera tiles beneath a large menu board, with two smiling young men and a child playing among the chairs.",
     counter: "Sunrise Taquitos counter with the team serving beneath the lit menu board",
     storefront: "Sunrise Taquitos storefront with its sign, the entrance, and cars in the parking lot",
+    ritualBreakfast: "A hand eats with a fork from a plate of barbacoa, potatoes, eggs with salsa, and beans resting on a red crate",
+    ritualLunch: "Plate of chicken quesadillas with rice, beans, avocado, and sour cream, with a basket of tacos behind it",
+    ritualDinner: "Shredded beef taco with onion and cilantro on a flour tortilla over red checkered paper",
+    storyCook: "A cook sitting on a red crate rolls out dough in the kitchen, beside a stack of tortillas",
+    faithFatherSon: "A man in a hat and a boy eat breakfast burritos at a kitchen table; the boy sits on a red crate",
   },
 };
 
 const build = (locale: Locale) =>
   Object.fromEntries(
-    (Object.keys(src) as PhotoKey[]).map((key) => [key, { src: src[key], alt: alt[locale][key] }]),
+    (Object.keys(src) as PhotoKey[]).map((key) => [key, { src: src[key], alt: alt[locale][key], position: position[key] }]),
   ) as Record<PhotoKey, Photo>;
 
 export const photos: Record<Locale, Record<PhotoKey, Photo>> = { en: build("en"), es: build("es") };
