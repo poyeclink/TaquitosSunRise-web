@@ -46,10 +46,10 @@ export interface Lettering {
 export const hero = {
   eyebrow: "Est. 1988 · Family Tex-Mex",
   title: { src: fraseGoodTaquitosBlanco, alt: "Good taquitos, good days" } satisfies Lettering,
-  lead: "Tex-Mex breakfast and lunch made at home, served with cariño, to keep up with your day.",
+  lead: "From breakfast to dinner, we serve homemade Tex-Mex with Grandma's recipes, a little cariño, and room for one more at the table. Sunrise is more than a time of day — it's the warm welcome and feel-good food we bring to every meal.",
   tagline: "The homemade way.",
   /** What the brand offers (docs/brand/01-concepto.md). */
-  services: ["Breakfast", "Lunch", "Catering"],
+  services: ["Breakfast", "Lunch", "Dinner", "Catering"],
   photo: photos.en.tacos,
   /** Sello sobre la foto: el personaje de la marca, sin alterar. */
   isotipo: isotipoRojo,

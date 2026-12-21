@@ -46,10 +46,10 @@ export interface Lettering {
 export const hero = {
   eyebrow: "Est. 1988 · Tex-Mex familiar",
   title: { src: fraseGoodTaquitosBlanco, alt: "Good taquitos, good days" } satisfies Lettering,
-  lead: "Desayunos y almuerzos Tex-Mex hechos en casa y servidos con cariño, para acompañar el ritmo de tu día.",
+  lead: "Del desayuno a la cena, servimos Tex-Mex casero con las recetas de la abuela, un poco de cariño y un lugarcito más en la mesa. Sunrise es más que una hora del día — es la bienvenida cálida y la comida que se siente bien que llevamos a cada comida.",
   tagline: "The homemade way.",
   /** Lo que ofrece la marca (docs/brand/01-concepto.md). */
-  services: ["Desayunos", "Almuerzos", "Catering"],
+  services: ["Desayuno", "Almuerzo", "Cena", "Catering"],
   photo: photos.es.tacos,
   /** Sello sobre la foto: el personaje de la marca, sin alterar. */
   isotipo: isotipoRojo,

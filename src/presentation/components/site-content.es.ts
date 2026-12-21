@@ -33,6 +33,7 @@ export const exploreLinks: readonly SiteLink[] = [
 export const serviceLinks: readonly SiteLink[] = [
   { href: "/menu", label: "Desayunos" },
   { href: "/menu", label: "Almuerzos" },
+  { href: "/menu", label: "Cenas" },
   { href: "/contact#catering", label: "Catering" },
 ];
 
@@ -45,7 +46,7 @@ export const languageSwitch = {
 
 export const header = {
   brand: "Est. 1988 · Tex-Mex familiar",
-  services: "Desayunos · Almuerzos · Catering",
+  services: "Desayunos · Almuerzos · Cenas · Catering",
   callUs: "Llámanos",
   callBranch: (name: string, phone: string) => `Llamar a Sunrise Taquitos ${name}: ${phone}`,
   writeUs: "Escríbenos",

@@ -14,7 +14,7 @@ export async function Hero() {
       <Image src={hero.texture} alt="" fill sizes="100vw" className="-z-10 object-cover" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-24 pt-12 sm:pt-16 md:grid-cols-[1.05fr_1fr] md:gap-10 md:pb-32 lg:min-h-[min(calc(100svh-6.5rem),56rem)] lg:gap-16">
-        <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
+        <div className="flex flex-col items-center gap-6 text-center">
           <p className="rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] sm:text-sm">
             {hero.eyebrow}
           </p>
@@ -26,10 +26,10 @@ export async function Hero() {
               preload
             />
           </h1>
-          <p className="max-w-md text-lg leading-relaxed text-white/90 sm:text-xl">
+          <p className="max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
             {hero.lead} <strong className="font-bold text-white">{hero.tagline}</strong>
           </p>
-          <div className="flex flex-wrap justify-center gap-3 md:justify-start">
+          <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={localizeHref(locale, "/menu")}
               className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-xl font-bold text-crimson shadow-lg shadow-charcoal/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-white"
@@ -46,7 +46,7 @@ export async function Hero() {
               {homeUi.learnMore}
             </a>
           </div>
-          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.18em] sm:gap-x-5 sm:text-sm sm:tracking-[0.2em] text-white/90 md:justify-start">
+          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.18em] sm:gap-x-5 sm:text-sm sm:tracking-[0.2em] text-white/90">
             {hero.services.map((service) => (
               <li key={service} className="flex items-center gap-2">
                 <span aria-hidden className="size-1.5 rounded-full bg-aqua" />
