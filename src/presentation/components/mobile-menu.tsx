@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import fraseTheHomemadeWay from "@brand/frases/frase-the-homemade-way-blanco.svg";
 import texturaCrimson from "@brand/texturas/textura-crimson.svg";
+import type { SocialLink } from "@/core/domain/restaurant/restaurant";
 import type { Locale } from "@/core/domain/shared/locale";
 import { LanguageSwitch } from "@/presentation/components/language-switch";
 import { siteContent } from "@/presentation/components/site-content";
+import { EmailLink, SocialLinks } from "@/presentation/components/social-links";
 import { isCurrent, localizeLinks } from "@/presentation/components/site-links";
 import { telHref } from "@/presentation/format/location";
 import { localizeHref } from "@/presentation/i18n/href";
@@ -61,12 +63,16 @@ export function MobileMenuPanel({
   onClose,
   pathname,
   phones,
+  socials,
+  email,
   locale,
 }: {
   open: boolean;
   onClose: () => void;
   pathname: string;
   phones: readonly PhoneLine[];
+  socials: readonly SocialLink[];
+  email: string;
   locale: Locale;
 }) {
   const panel = useRef<HTMLDivElement>(null);
@@ -180,6 +186,10 @@ export function MobileMenuPanel({
           ) : (
             <p className="mt-6 text-center text-sm font-bold uppercase tracking-[0.2em] text-white/85">{mobileMenu.brand}</p>
           )}
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <SocialLinks socials={socials} locale={locale} className="justify-center" />
+            <EmailLink email={email} locale={locale} />
+          </div>
         </div>
 
         <div className="mt-auto flex justify-center pt-10 transition-opacity duration-700 motion-reduce:transition-none" style={item(links.length + 1)}>

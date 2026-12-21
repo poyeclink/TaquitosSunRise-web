@@ -25,7 +25,7 @@ export default async function ContactPage() {
       <SmoothScroll />
       <ReadProgress />
       <ContactHero locations={profile.locations} />
-      <ContactSection action={submitContact} locations={profile.locations} socials={profile.socials} />
+      <ContactSection action={submitContact} locations={profile.locations} socials={profile.socials} email={profile.email} />
       <CateringBand locale={locale} />
       <ContactLocation locations={profile.locations} />
     </>

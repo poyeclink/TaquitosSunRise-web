@@ -16,6 +16,8 @@ export default async function SiteLayout({ children }: Readonly<{ children: Reac
       <SiteHeader
         // Solo las sucursales con teléfono: las que aún no lo tienen no aparecen en "Llámanos".
         phones={profile.locations.flatMap(({ name, phone }) => (phone ? [{ name, phone }] : []))}
+        socials={profile.socials}
+        email={profile.email}
         locale={locale}
       />
       <main className="flex-1">{children}</main>

@@ -35,7 +35,7 @@ export const contactUi = {
   address: "Address",
   hours: "Hours",
   phone: "Phone",
-  social: "Social media",
+  social: "Social media & email",
   /** Accessible label for the pin when it opens Google Maps. */
   pinLink: (pin: string) => `${pin}: open Sunrise Taquitos on Google Maps`,
   /** Label for the honeypot field for bots (invisible to people). */

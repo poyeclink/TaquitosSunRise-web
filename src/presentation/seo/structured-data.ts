@@ -53,6 +53,7 @@ export function restaurantGraph(profile: RestaurantProfile, locale: Locale, desc
     description,
     foundingDate: String(profile.foundedYear),
     slogan: profile.tagline,
+    email: profile.email,
     sameAs: profile.socials.map(({ url }) => url),
   };
 

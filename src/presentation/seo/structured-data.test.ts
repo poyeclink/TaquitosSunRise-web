@@ -35,6 +35,7 @@ const profile: RestaurantProfile = {
   vision: "",
   pillars: [],
   locations: [spring, pending],
+  email: "hola@sunrise.test",
   socials: [{ network: "facebook", handle: "@sunrise", url: "https://facebook.com/sunrise" }],
 };
 
@@ -63,6 +64,7 @@ describe("restaurantGraph", () => {
   it("describe la marca con sus redes y año de fundación", () => {
     expect(brand).toMatchObject({ "@type": "Organization", name: "Sunrise Taquitos", foundingDate: "1988" });
     expect(brand.sameAs).toEqual(["https://facebook.com/sunrise"]);
+    expect(brand.email).toBe("hola@sunrise.test");
   });
 
   it("agrupa los días con el mismo horario y omite los cerrados", () => {

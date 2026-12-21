@@ -35,7 +35,7 @@ export const contactUi = {
   address: "Dirección",
   hours: "Horario",
   phone: "Teléfono",
-  social: "Redes sociales",
+  social: "Redes y correo",
   /** Etiqueta accesible del pin cuando abre Google Maps. */
   pinLink: (pin: string) => `${pin}: abrir Sunrise Taquitos en Google Maps`,
   /** Etiqueta del campo trampa para bots (invisible para personas). */

@@ -27,7 +27,9 @@ export async function Hero() {
             />
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
-            {hero.lead} <strong className="font-bold text-white">{hero.tagline}</strong>
+            {hero.lead}
+            {/* La frase de la marca va en su propio renglón y nunca se parte. */}
+            <strong className="mt-1 block whitespace-nowrap font-bold text-white">{hero.tagline}</strong>
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link

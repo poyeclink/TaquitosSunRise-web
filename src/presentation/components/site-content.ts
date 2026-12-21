@@ -13,6 +13,7 @@ type SiteContentShape = {
   header: (typeof es)["header"];
   mobileMenu: (typeof es)["mobileMenu"];
   footer: (typeof es)["footer"];
+  social: (typeof es)["social"];
   backToTop: string;
   comingSoon: (typeof es)["comingSoon"];
 };
