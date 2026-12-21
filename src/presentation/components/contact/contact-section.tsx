@@ -7,7 +7,7 @@ import { LocationsDirectory } from "@/presentation/components/locations/location
 import homeStyles from "@/presentation/components/home/home.module.css";
 import motion from "@/presentation/components/motion/motion.module.css";
 import { RevealText } from "@/presentation/components/motion/reveal-text";
-import { SocialLinks } from "@/presentation/components/social-links";
+import { EmailLink, SocialLinks } from "@/presentation/components/social-links";
 import { getLocale } from "@/presentation/i18n/locale";
 
 /** Formulario y, al lado, una tarjeta fija con los datos para visitarnos. */
@@ -15,10 +15,12 @@ export async function ContactSection({
   action,
   locations,
   socials,
+  email,
 }: {
   action: ContactFormAction;
   locations: readonly Location[];
   socials: readonly SocialLink[];
+  email: string;
 }) {
   const locale = await getLocale();
   const { formCopy, visitCard, contactUi } = contactContent[locale];
@@ -63,6 +65,7 @@ export async function ContactSection({
               <div className="border-t border-white/15 pt-4">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/75">{contactUi.social}</p>
                 <SocialLinks socials={socials} locale={locale} className="mt-3" />
+                <EmailLink email={email} locale={locale} className="mt-2" />
               </div>
             </div>
 

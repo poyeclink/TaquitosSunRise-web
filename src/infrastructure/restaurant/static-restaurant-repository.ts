@@ -61,13 +61,19 @@ const LOCATIONS: readonly Location[] = [
 ];
 
 /**
- * Redes oficiales confirmadas (dic 2026). Facebook muestra los datos de la sucursal Spring y
- * enlaza al sitio anterior; Instagram enlaza a thesunrisetaquitos.com (el dominio de este sitio).
+ * Redes oficiales enviadas por la clienta (dic 2026), sin parámetros de rastreo.
+ * Facebook es el enlace para compartir que ella mandó: redirige al perfil
+ * `facebook.com/profile.php?id=61597789564708` (no tiene usuario público, así que va sin `handle`).
+ * Instagram enlaza a thesunrisetaquitos.com (el dominio de este sitio).
  */
 const SOCIALS: readonly SocialLink[] = [
-  { network: "facebook", handle: "@sunrisetaquitos", url: "https://www.facebook.com/sunrisetaquitos/" },
+  { network: "facebook", url: "https://www.facebook.com/share/18opWZNKEi/" },
   { network: "instagram", handle: "@sunrisetaquitos", url: "https://www.instagram.com/sunrisetaquitos/" },
+  { network: "tiktok", handle: "@sunrisetaquitos", url: "https://www.tiktok.com/@sunrisetaquitos" },
 ];
+
+/** Correo oficial de contacto, enviado por la clienta (dic 2026). */
+const EMAIL = "homemade@thesunrisetaquitos.com";
 
 /**
  * Contenido institucional tomado de docs/brand/01-concepto.md (Brand Guidelines, ago 2026).
@@ -78,6 +84,7 @@ const SHARED = {
   tagline: "Good taquitos, good days. The homemade way.",
   foundedYear: 1988,
   locations: LOCATIONS,
+  email: EMAIL,
   socials: SOCIALS,
 } as const;
 

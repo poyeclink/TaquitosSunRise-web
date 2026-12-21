@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import logo from "@brand/logos/svg/logo-principal-full-color.svg";
 import iconoSol from "@brand/iconos/icono-sol.svg";
+import type { SocialLink } from "@/core/domain/restaurant/restaurant";
 import type { Locale } from "@/core/domain/shared/locale";
 import { LanguageSwitch } from "@/presentation/components/language-switch";
 import { MobileMenuButton, MobileMenuPanel, type PhoneLine } from "@/presentation/components/mobile-menu";
@@ -27,7 +28,17 @@ const HIDE_AFTER = 480;
  *   documento, así el contenido no salta).
  * - En móvil y tablet, botón que abre el menú a pantalla completa.
  */
-export function SiteHeader({ phones, locale }: { phones: readonly PhoneLine[]; locale: Locale }) {
+export function SiteHeader({
+  phones,
+  socials,
+  email,
+  locale,
+}: {
+  phones: readonly PhoneLine[];
+  socials: readonly SocialLink[];
+  email: string;
+  locale: Locale;
+}) {
   const pathname = publicPathname(usePathname());
   const { header, menuLink, navLinks } = siteContent[locale];
   const links = localizeLinks(locale, navLinks);
@@ -169,7 +180,7 @@ export function SiteHeader({ phones, locale }: { phones: readonly PhoneLine[]; l
       </div>
 
       {/* Fuera de la barra principal: su `backdrop-blur` rompería el `position: fixed` del panel. */}
-      <MobileMenuPanel open={menuOpen} onClose={closeMenu} pathname={pathname} phones={phones} locale={locale} />
+      <MobileMenuPanel open={menuOpen} onClose={closeMenu} pathname={pathname} phones={phones} socials={socials} email={email} locale={locale} />
     </header>
   );
 }

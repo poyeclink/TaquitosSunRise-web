@@ -13,7 +13,7 @@ import { LocationsDirectory } from "@/presentation/components/locations/location
 import motion from "@/presentation/components/motion/motion.module.css";
 import { siteContent } from "@/presentation/components/site-content";
 import { localizeLinks } from "@/presentation/components/site-links";
-import { SocialLinks } from "@/presentation/components/social-links";
+import { EmailLink, SocialLinks } from "@/presentation/components/social-links";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -85,6 +85,7 @@ export async function SiteFooter({ profile }: { profile: RestaurantProfile }) {
           <Image src={logoTagline} alt={footer.logoAlt(profile.name)} className="h-auto w-36" />
           <p className="max-w-xs text-lg leading-relaxed text-white/90">{footer.about(profile.foundedYear)}</p>
           <SocialLinks socials={profile.socials} locale={locale} />
+          <EmailLink email={profile.email} locale={locale} />
         </div>
 
         <nav aria-label={footer.nav} className={motion.stagger} style={order(1)}>

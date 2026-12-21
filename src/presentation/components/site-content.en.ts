@@ -78,6 +78,14 @@ export const footer = {
   copyright: (name: string, year: number) => `© ${name} · Est. ${year} · The homemade way.`,
 };
 
+/** Official social links and email (footer, mobile menu, and contact page). */
+export const social = {
+  list: "Social media",
+  link: (network: string, handle?: string) =>
+    `Sunrise Taquitos on ${network}${handle ? ` (${handle})` : ""}, opens in a new tab`,
+  email: (address: string) => `Email Sunrise Taquitos: ${address}`,
+};
+
 export const backToTop = "Back to top";
 
 /** Alt text of the image shown when a page is shared on social media. */
